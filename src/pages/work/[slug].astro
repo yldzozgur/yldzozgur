@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Clip from '@/components/Clip.astro';
 import Arrow from '@/components/Arrow.astro';
 import { caseStudies } from '@/data/caseStudies';
 
@@ -33,6 +34,7 @@ const other = caseStudies.find((c) => c.slug !== study.slug)!;
                 ))}
               </ol>
             )}
+            {i === 1 && study.clip && <div class="clip"><Clip {...study.clip} /></div>}
           </>
         ))}
         <p class="next">Next: <a href={`/work/${other.slug}`}>{other.name} <Arrow /></a></p>
@@ -60,6 +62,7 @@ const other = caseStudies.find((c) => c.slug !== study.slug)!;
   .flow strong, .flow span { display: block; }
   .flow span { font-size: 0.9375rem; line-height: 1.4; margin-top: 0.25rem; color: var(--ink-muted); }
   .flow em { flex: none; padding: 0 0.6rem 0.2rem; margin-inline: 0.3rem; font-style: normal; font-size: 0.8125rem; border-bottom: 2px solid var(--accent); }
+  .clip { margin-top: 2.5rem; }
   .text .next { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-strong); }
   @media (max-width: 860px) {
     .body { grid-template-columns: minmax(0, 1fr); }

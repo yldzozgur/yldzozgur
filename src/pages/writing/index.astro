@@ -40,6 +40,10 @@ const postsData = posts.map(p => ({
   </section>
 
   <section class="container">
+    <div class="search">
+      <label for="post-search">Search {posts.length} posts</label>
+      <input id="post-search" type="search" placeholder="postgres, react hooks, caching" autocomplete="off" />
+    </div>
     <div class="filters">
       <select id="filter-year" class="mono filter-select">
         <option value="">All years</option>
@@ -54,7 +58,7 @@ const postsData = posts.map(p => ({
         {allTags.map(t => <option value={t}>{t}</option>)}
       </select>
       <button id="filter-reset" class="mono filter-reset">Reset</button>
-      <span id="filter-count" class="mono filter-count"></span>
+      <span id="filter-count" class="mono filter-count" role="status"></span>
     </div>
 
     <ul class="post-list" id="post-list">
@@ -84,11 +88,12 @@ const postsData = posts.map(p => ({
         </li>
       ))}
     </ul>
-    <p id="no-results" class="mono dim no-results" style="display:none">No posts match this filter.</p>
+    <p id="no-results" class="mono dim no-results" style="display:none">No posts match. Try fewer words, or reset the filters.</p>
   </section>
 </BaseLayout>
 
 <script>
+  const search = document.getElementById('post-search') as HTMLInputElement;
   const yearSel = document.getElementById('filter-year') as HTMLSelectElement;
   const monthSel = document.getElementById('filter-month') as HTMLSelectElement;
   const tagSel = document.getElementById('filter-tag') as HTMLSelectElement;
@@ -97,16 +102,20 @@ const postsData = posts.map(p => ({
   const noResults = document.getElementById('no-results') as HTMLParagraphElement;
   const rows = Array.from(document.querySelectorAll<HTMLLIElement>('#post-list .post-row'));
 
+  const texts = rows.map((row) => row.querySelector('.post-row-body')!.textContent!.toLowerCase());
+
   function applyFilters() {
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
     const year = yearSel.value;
     const month = monthSel.value;
     const tag = tagSel.value;
     let visible = 0;
-    for (const row of rows) {
+    for (const [i, row] of rows.entries()) {
+      const matchText = words.every((word) => texts[i].includes(word));
       const matchYear = !year || row.dataset.year === year;
       const matchMonth = !month || row.dataset.month === month;
       const matchTag = !tag || (row.dataset.tags || '').split(',').includes(tag);
-      const show = matchYear && matchMonth && matchTag;
+      const show = matchText && matchYear && matchMonth && matchTag;
       row.style.display = show ? '' : 'none';
       if (show) visible++;
     }
@@ -114,15 +123,19 @@ const postsData = posts.map(p => ({
     noResults.style.display = visible === 0 ? '' : 'none';
   }
 
+  search.addEventListener('input', applyFilters);
   yearSel.addEventListener('change', applyFilters);
   monthSel.addEventListener('change', applyFilters);
   tagSel.addEventListener('change', applyFilters);
   resetBtn.addEventListener('click', () => {
+    search.value = '';
     yearSel.value = '';
     monthSel.value = '';
     tagSel.value = '';
     applyFilters();
   });
+  // The browser may bring back what was typed before.
+  applyFilters();
 </script>
 
 <style>
@@ -146,6 +159,10 @@ const postsData = posts.map(p => ({
   }
   .page-meta a { color: var(--ink-muted); border-bottom: none; }
   .page-meta a:hover { color: var(--accent); }
+
+  .search { display: grid; gap: 0.4rem; max-width: 34rem; }
+  .search label { font-weight: 500; color: var(--ink); }
+  .search input { width: 100%; padding: 0.75rem 1rem; border: 1px solid #8fa39a; border-radius: var(--radius-sm); background: #fff; color: var(--ink); font: 400 1.0625rem/1.5 var(--font-body); }
 
   .filters {
     display: flex;

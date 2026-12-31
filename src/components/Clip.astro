@@ -1,0 +1,45 @@
+---
+// A short silent recording. Plays while it is on screen, and only on request when motion is reduced.
+interface Props {
+  name: string;
+  label: string;
+  caption?: string;
+}
+const { name, label, caption } = Astro.props;
+---
+
+<figure>
+  <video src={`/videos/${name}.mp4`} poster={`/videos/${name}.webp`} width="1440" height="900" aria-label={label} muted loop playsinline controls preload="none"></video>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const stoppedByVisitor = new WeakSet<Element>();
+  const seen = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      const video = target as HTMLVideoElement;
+      if (isIntersecting) {
+        if (!still.matches && !stoppedByVisitor.has(video)) video.play().catch(() => {});
+      } else if (!video.paused) {
+        video.dataset.auto = 'true';
+        video.pause();
+      }
+    }
+  }, { threshold: 0.4 });
+  document.querySelectorAll('figure > video').forEach((video) => {
+    video.addEventListener('pause', () => {
+      const el = video as HTMLVideoElement;
+      if (el.dataset.auto) delete el.dataset.auto;
+      else stoppedByVisitor.add(el);
+    });
+    video.addEventListener('play', () => stoppedByVisitor.delete(video));
+    seen.observe(video);
+  });
+</script>
+
+<style>
+  figure { margin: 0; }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: var(--radius); background: var(--bg-soft); }
+  figcaption { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.45; color: var(--ink-muted); }
+</style>

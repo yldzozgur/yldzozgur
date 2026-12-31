@@ -10,6 +10,13 @@
     "global_fetch_strictly_public",
     "nodejs_compat"
   ],
+  "ai": {
+    "binding": "AI"
+  },
+  "ratelimits": [
+    { "name": "ASK_VISITOR", "namespace_id": "4101", "simple": { "limit": 6, "period": 60 } },
+    { "name": "ASK_TOTAL", "namespace_id": "4102", "simple": { "limit": 20, "period": 60 } }
+  ],
   "assets": {
     "binding": "ASSETS",
     "directory": "dist"

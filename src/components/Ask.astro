@@ -1,0 +1,137 @@
+---
+import Icon from '@/components/Icon.astro';
+import { profile } from '@/data/site';
+const examples = ['What did he build for the survey boat?', 'Has he worked with Python?', 'What volunteer work does he do?'];
+---
+
+<button id="ask-open" class="open" type="button" aria-haspopup="dialog"><Icon name="ask" /><span>Ask<span class="rest"> about my work</span></span></button>
+
+<dialog id="ask" aria-labelledby="ask-title" data-email={profile.email}>
+  <header>
+    <h2 id="ask-title">Ask about my work</h2>
+    <button id="ask-close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </header>
+  <div id="ask-log" class="log" role="log" tabindex="0" aria-label="Questions and answers">
+    <p class="note">An AI answers from what’s on this site. It can make mistakes, so check anything important with me.</p>
+    <div id="ask-examples" class="examples">{examples.map((e) => <button type="button">{e}</button>)}</div>
+  </div>
+  <form id="ask-form">
+    <input name="question" aria-label="Your question" placeholder="Your question" maxlength="300" autocomplete="off" required />
+    <button type="submit">Ask</button>
+  </form>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('ask') as HTMLDialogElement;
+  const log = document.getElementById('ask-log')!;
+  const form = document.getElementById('ask-form') as HTMLFormElement;
+  const input = form.elements.namedItem('question') as HTMLInputElement;
+  const send = form.querySelector('button')!;
+  const email = dialog.dataset.email!;
+  const history: { role: string; content: string }[] = [];
+
+  document.getElementById('ask-open')!.addEventListener('click', () => {
+    dialog.showModal();
+    input.focus();
+  });
+  document.getElementById('ask-close')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  // Answers are plain text. Only addresses on this site, my known links and my email become links.
+  const linkable = /(https:\/\/[^\s)]+|\/(?:work|volunteering|writing|about)(?:\/[\w-]+)*\b|[\w.]+@yldzozgur\.com)/g;
+  const allowed = /^(\/|https:\/\/([\w-]+\.)*(yldzozgur\.com|github\.com|linkedin\.com|calendar\.app\.google|harmonylens\.app|ascndx\.ai|moontower\.live|akademiyaciziri\.com|kasaus\.org|vercel\.app)(\/|$))/;
+  function write(el: HTMLElement, text: string) {
+    el.textContent = '';
+    for (const part of text.split(linkable)) {
+      const target = part.replace(/[.,;:!?]+$/, '');
+      const href = target === email ? `mailto:${email}` : allowed.test(target) && /^(https:|\/\w)/.test(target) ? target : '';
+      if (!href) {
+        el.append(part);
+        continue;
+      }
+      const a = document.createElement('a');
+      a.href = href;
+      a.textContent = target;
+      el.append(a, part.slice(target.length));
+    }
+  }
+  function add(kind: 'question' | 'answer', text: string) {
+    const p = document.createElement('p');
+    p.className = kind;
+    write(p, text);
+    log.append(p);
+    p.scrollIntoView({ block: 'nearest' });
+    return p;
+  }
+
+  async function ask(question: string) {
+    document.getElementById('ask-examples')?.remove();
+    send.disabled = true;
+    add('question', question);
+    const p = add('answer', 'Looking…');
+    try {
+      const res = await fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ question, history }),
+      });
+      if (res.status === 429) {
+        write(p, 'That’s a lot of questions at once. Try again in a minute.');
+      } else if (!res.ok) {
+        throw new Error(String(res.status));
+      } else {
+        const { answer } = await res.json();
+        write(p, answer);
+        history.push({ role: 'user', content: question }, { role: 'assistant', content: answer });
+      }
+    } catch {
+      write(p, `I can’t answer right now. Please email ${email} instead.`);
+    }
+    p.scrollIntoView({ block: 'nearest' });
+    send.disabled = false;
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const question = input.value.trim();
+    if (!question || send.disabled) return;
+    input.value = '';
+    ask(question);
+  });
+  document.getElementById('ask-examples')!.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest('button');
+    if (button) {
+      input.focus();
+      ask(button.textContent!);
+    }
+  });
+</script>
+
+<style>
+  .open { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60; display: inline-flex; align-items: center; gap: 0.5rem; height: 3rem; padding-inline: 1.1rem 1.3rem; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 500 1rem/1 var(--font-body); box-shadow: 0 0 0 1.5px #fff; cursor: pointer; }
+  .open:hover { background: var(--accent); }
+  @media (max-width: 640px) { .rest { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+  dialog { position: fixed; inset: auto 1.25rem 1.25rem auto; width: min(25rem, calc(100vw - 2.5rem)); height: min(34rem, calc(100dvh - 2.5rem)); max-height: none; margin: 0; padding: 0; border: 0; border-radius: var(--radius); background: #fff; color: var(--ink); overflow: hidden; }
+  dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  dialog::backdrop { background: rgb(13 48 38 / 0.35); }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 0.75rem 0.9rem 1.25rem; background: var(--sky); }
+  h2 { font-size: 1.25rem; }
+  header button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+  header button:hover { background: rgb(255 255 255 / 0.55); }
+  .log { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: 1.25rem; overflow-y: auto; }
+  .log :global(p) { margin: 0; font-size: 1.0625rem; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+  .log .note { font-size: 0.9375rem; color: var(--ink-muted); }
+  .log :global(.question) { align-self: flex-end; max-width: 85%; padding: 0.55rem 0.9rem; border-radius: var(--radius) var(--radius) 4px var(--radius); background: var(--bg-soft); }
+  .examples { display: grid; gap: 0.5rem; justify-items: start; }
+  .examples button { padding: 0.6rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: #fff; color: var(--ink); font: 400 1rem/1.3 var(--font-body); text-align: left; cursor: pointer; }
+  .examples button:hover { border-color: var(--accent); color: var(--accent); }
+  form { display: flex; gap: 0.5rem; padding: 0.9rem; border-top: 1px solid var(--border); }
+  input { flex: 1; min-width: 0; padding: 0.65rem 0.85rem; border: 1px solid #8fa39a; border-radius: var(--radius-sm); background: #fff; color: var(--ink); font: 400 1rem/1.5 var(--font-body); }
+  form button { padding-inline: 1.2rem; border: 0; border-radius: var(--radius-sm); background: var(--ink); color: #fff; font: 500 1rem/1 var(--font-body); cursor: pointer; }
+  form button:hover { background: var(--accent); }
+  form button:disabled { opacity: 0.6; cursor: default; }
+</style>

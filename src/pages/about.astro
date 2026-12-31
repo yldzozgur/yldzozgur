@@ -5,12 +5,13 @@ import { profile, jobs, education, skills } from '@/data/site';
 
 <BaseLayout title="About | Ozgur Yildiz" description="Work history, education and tools of Ozgur Yildiz, a full-stack software engineer in Austin, Texas.">
   <section class="wide head">
-    <h1>About</h1>
     <div class="intro">
+      <h1>About</h1>
       <p>I’m a full-stack software engineer in Austin, Texas. I build products end to end: the web or mobile app, the server behind it and, when there is one, the device it talks to.</p>
       <p>I have more than three years of professional experience, a degree in computer engineering and an MBA. I’m authorized to work in the U.S. without visa sponsorship.</p>
       <p><a href={profile.resume} download>Download my resume (PDF)</a></p>
     </div>
+    <img class="me" src="/ozgur-yildiz.webp" alt="Ozgur Yildiz" width="460" height="460" />
   </section>
 
   <section class="wide row" id="experience">
@@ -54,8 +55,10 @@ import { profile, jobs, education, skills } from '@/data/site';
 </BaseLayout>
 
 <style>
-  .head { padding-block: 4rem 3.5rem; }
-  .intro { max-width: 44rem; margin-top: 1.75rem; }
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; padding-block: 4rem 3.5rem; }
+  .me { display: block; width: clamp(14rem, 27vw, 21rem); height: auto; border-radius: var(--radius); }
+  .intro { max-width: 44rem; }
+  .intro h1 { margin-bottom: 1.75rem; }
   .intro p { font-size: 1.25rem; line-height: 1.55; color: var(--ink); }
   .intro p + p { margin-top: 1rem; }
   .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.5rem 2rem; padding-block: 3.5rem 0; }
@@ -72,6 +75,6 @@ import { profile, jobs, education, skills } from '@/data/site';
   dt { font-weight: 600; }
   dd { color: var(--ink-muted); }
   @media (max-width: 860px) {
-    .row, dl > div { grid-template-columns: minmax(0, 1fr); }
+    .head, .row, dl > div { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

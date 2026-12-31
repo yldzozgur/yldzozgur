@@ -10,6 +10,7 @@ export interface CaseStudy {
   flow: { name: string; detail: string; via?: string }[];
   sections: { title: string; text: string[] }[];
   link?: { label: string; href: string };
+  clip?: { name: string; label: string; caption: string };
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -30,6 +31,11 @@ export const caseStudies: CaseStudy[] = [
       { name: 'Python gateway', detail: 'Checks the operator’s key and translates', via: 'MAVLink' },
       { name: 'Survey boat', detail: 'Runs ArduPilot' },
     ],
+    clip: {
+      name: 'survey',
+      label: 'Recording of a map on which the boat’s track fills in, line by line, across a lake',
+      caption: 'A recorded survey by the boat, replayed on the map of the Moontower dashboard.',
+    },
     sections: [
       {
         title: 'The problem',
@@ -73,6 +79,11 @@ export const caseStudies: CaseStudy[] = [
       { name: 'Node.js server', detail: 'Streams, speech and AI services', via: 'WebSocket' },
       { name: 'iPhone app', detail: 'Live transcript and replies' },
     ],
+    clip: {
+      name: 'harmony',
+      label: 'Recording of the HarmonyLens app during a session, with the transcript appearing as two people talk',
+      caption: 'A session in the app, as shown on harmonylens.app.',
+    },
     sections: [
       {
         title: 'The problem',

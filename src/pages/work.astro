@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Clip from '@/components/Clip.astro';
 import Arrow from '@/components/Arrow.astro';
 import { featured, volunteer, more } from '@/data/site';
 
@@ -14,7 +15,7 @@ const demoNote = 'To try the open source demos, sign in with demo@demo.com and D
       {group.title && <h2>{group.title}</h2>}
       {group.list.map((p) => (
         <article class="project" id={p.id}>
-          <img src={p.image} alt={p.imageAlt} width={p.imageSize?.[0]} height={p.imageSize?.[1]} loading="lazy" />
+          {p.clip ? <Clip {...p.clip} /> : <img src={p.image} alt={p.imageAlt} width={p.imageSize?.[0]} height={p.imageSize?.[1]} loading="lazy" />}
           <div>
             <h3>{p.name}</h3>
             <p class="summary">{p.summary}</p>

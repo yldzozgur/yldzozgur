@@ -2,6 +2,7 @@
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import Ask from '@/components/Ask.astro';
 
 interface Props {
   title?: string;
@@ -87,6 +88,7 @@ const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
       <slot />
     </main>
     <Footer />
+    <Ask />
 
     <button id="to-top" class="to-top" aria-label="Back to top" type="button">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -97,8 +99,8 @@ const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     <style>
       .to-top {
         position: fixed;
-        right: 1.5rem;
-        bottom: 1.5rem;
+        right: 1.45rem;
+        bottom: 5rem;
         z-index: 60;
         width: 2.6rem;
         height: 2.6rem;

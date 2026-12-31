@@ -22,6 +22,7 @@ export interface Project {
   imageSize?: [number, number];
   links: { label: string; href: string }[];
   caseStudy?: string;
+  clip?: { name: string; label: string; caption: string };
 }
 
 export const featured: Project[] = [
@@ -68,12 +69,20 @@ export const featured: Project[] = [
     name: 'Moontower',
     short: 'Product website for fleet telemetry.',
     summary:
-      'The product site for a fleet telemetry platform, with a Claude-powered assistant, demo booking, checkout and serverless contact forms.',
+      'The product site for a fleet telemetry platform, with a Claude-powered assistant, demo booking, checkout and serverless contact forms. I also work on the interface of its dashboard.',
     stack: ['Next.js', 'TypeScript', 'Claude API', 'Cal.com', 'Stripe', 'Vercel'],
     image: '/projects/moontower.webp',
     imageAlt: 'Moontower home page',
     imageSize: [1440, 900],
-    links: [{ label: 'moontower.live', href: 'https://moontower.live' }],
+    links: [
+      { label: 'Try the live demo', href: 'https://demo.moontower.live' },
+      { label: 'moontower.live', href: 'https://moontower.live' },
+    ],
+    clip: {
+      name: 'dashboard',
+      label: 'Recording of the Moontower dashboard: alerts, a survey track, battery and temperature charts',
+      caption: 'The Moontower dashboard, open to try with sample data.',
+    },
   },
 ];
 
