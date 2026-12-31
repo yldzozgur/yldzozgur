@@ -1,6 +1,5 @@
 ---
 import Arrow from '@/components/Arrow.astro';
-import Icon from '@/components/Icon.astro';
 import { profile } from '@/data/site';
 ---
 
@@ -11,8 +10,8 @@ import { profile } from '@/data/site';
       <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
       <p>Pick a time that suits you, or write me a message. I read every one.</p>
       <p class="actions">
-        <a class="button" href={profile.booking}><Icon name="calendar" />Book a 30-minute call</a>
-        <a href={profile.resume} download><Icon name="download" />Download resume</a>
+        <a class="button" href={profile.booking}><img class="ic" src="/icons/call.webp" width="128" height="128" alt="" />Book a 30-minute call</a>
+        <a href={profile.resume} download><img class="ic" src="/icons/resume.webp" width="128" height="128" alt="" />Download resume</a>
       </p>
       <div class="links">
         <a href={profile.github}>GitHub <Arrow /></a>
@@ -74,6 +73,7 @@ import { profile } from '@/data/site';
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.5rem; font-weight: 500; }
   .actions a:not(.button) { border-bottom-color: currentColor; }
   .actions a { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .ic { width: 1.75rem; height: 1.75rem; }
   .button { display: inline-block; padding: 0.75rem 1.4rem; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 500 1.0625rem/1.4 var(--font-body); cursor: pointer; }
   .button:hover { background: var(--accent); }
   .button:disabled { opacity: 0.6; cursor: default; }
