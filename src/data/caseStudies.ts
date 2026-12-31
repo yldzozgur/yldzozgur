@@ -10,7 +10,8 @@ export interface CaseStudy {
   flow: { name: string; detail: string; via?: string }[];
   sections: { title: string; text: string[] }[];
   link?: { label: string; href: string };
-  clip?: { name: string; label: string; caption: string };
+  demo?: { label: string; href: string };
+  clips?: { name: string; label: string; caption: string; size?: [number, number] }[];
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -31,11 +32,19 @@ export const caseStudies: CaseStudy[] = [
       { name: 'Python gateway', detail: 'Checks the operator’s key and translates', via: 'MAVLink' },
       { name: 'Survey boat', detail: 'Runs ArduPilot' },
     ],
-    clip: {
-      name: 'survey',
-      label: 'Recording of a map on which the boat’s track fills in, line by line, across a lake',
-      caption: 'A recorded survey by the boat, replayed on the map of the Moontower dashboard.',
-    },
+    demo: { label: 'Try it in your browser', href: '/demo/wavedrone/' },
+    clips: [
+      {
+        name: 'wavedrone-web',
+        label: 'Recording of the web app: taking control, arming, the boat running a survey line on the map, driving by hand and coming home',
+        caption: 'The web app with the pretend boat from the demo: take control, arm, run the survey, drive by hand, come home. Sped up.',
+      },
+      {
+        name: 'survey',
+        label: 'Recording of a map on which the boat’s track fills in, line by line, across a lake',
+        caption: 'A recorded survey by the boat, replayed on the map of the Moontower dashboard.',
+      },
+    ],
     sections: [
       {
         title: 'The problem',
@@ -58,7 +67,10 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: 'Where it stands',
-        text: ['The full path from app to vehicle works against ArduPilot’s simulator, so new features can be tried without putting a boat in the water.'],
+        text: [
+          'The full path from app to vehicle works against ArduPilot’s simulator, so new features can be tried without putting a boat in the water.',
+          'The apps are not in an app store. To try the web app, open the demo: a pretend boat runs in your browser and answers the same messages as the gateway.',
+        ],
       },
     ],
   },
@@ -79,11 +91,13 @@ export const caseStudies: CaseStudy[] = [
       { name: 'Node.js server', detail: 'Streams, speech and AI services', via: 'WebSocket' },
       { name: 'iPhone app', detail: 'Live transcript and replies' },
     ],
-    clip: {
-      name: 'harmony',
-      label: 'Recording of the HarmonyLens app during a session, with the transcript appearing as two people talk',
-      caption: 'A session in the app, as shown on harmonylens.app.',
-    },
+    clips: [
+      {
+        name: 'harmony',
+        label: 'Recording of the HarmonyLens app during a session, with the transcript appearing as two people talk',
+        caption: 'A session in the app, as shown on harmonylens.app.',
+      },
+    ],
     sections: [
       {
         title: 'The problem',
