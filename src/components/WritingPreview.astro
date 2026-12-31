@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import Arrow from '@/components/Arrow.astro';
+
+// Posts to show on the homepage, first one largest.
+const picks = [
+  'query-planner-same-query-different-data',
+  'webrtc-peer-to-peer-connections',
+  'cursor-based-pagination-implementation',
+];
+const topicCount = 6;
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const shown = picks.map((id) => {
+  const post = posts.find((p) => p.id === id);
+  if (!post) throw new Error(`Homepage post not found: ${id}`);
+  const words = (post.body ?? '').trim().split(/\s+/).length;
+  return {
+    id,
+    title: post.data.title.replace(/\.$/, ''),
+    description: post.data.description,
+    topic: post.data.tags[0].replace('-', ' '),
+    minutes: Math.max(1, Math.round(words / 220)),
+  };
+});
+
+const counts = new Map<string, number>();
+for (const tag of posts.flatMap((p) => p.data.tags)) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+const topics = [...counts].sort((a, b) => b[1] - a[1]).slice(0, topicCount);
+---
+
+<section class="wide writing" id="writing">
+  <div class="head">
+    <h2>Writing</h2>
+    <p>Notes on things I’ve worked through and wanted to write down.</p>
+  </div>
+  <div class="cards">
+    {shown.map((p) => (
+      <a href={`/writing/${p.id}`}>
+        <span class="topic">{p.topic}</span>
+        <h3>{p.title}</h3>
+        <p>{p.description}</p>
+        <span class="read">{p.minutes} min read <Arrow /></span>
+      </a>
+    ))}
+  </div>
+  <div class="foot">
+    <ul>
+      {topics.map(([tag, n]) => <li><a href={`/writing/tags/${tag}`}>{tag.replace('-', ' ')} <span>{n}</span></a></li>)}
+    </ul>
+    <a class="all" href="/writing">Read all {posts.length} posts <Arrow /></a>
+  </div>
+</section>
+
+<style>
+  .writing { padding-top: 6rem; }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem 3rem; }
+  h2 { font-size: clamp(2rem, 4.4vw, 3.5rem); }
+  .head p { max-width: 27rem; font-size: 1.125rem; }
+  .cards { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; gap: 1rem; margin-top: 2.25rem; }
+  .cards a { display: flex; flex-direction: column; padding: clamp(1.5rem, 2.8vw, 2.5rem); border: 0; border-radius: var(--radius); color: var(--ink); background: #ecd9c4; }
+  .cards a:first-child { grid-row: span 2; background: var(--sky); }
+  .cards a:last-child { background: #dbe8d9; }
+  .topic { font-weight: 500; }
+  .cards h3 { margin-top: 0.6rem; font-size: clamp(1.35rem, 2vw, 1.75rem); font-weight: 400; line-height: 1.18; text-wrap: balance; }
+  .cards a:first-child h3 { font-size: clamp(2rem, 4.6vw, 4.1rem); line-height: 1.06; letter-spacing: -0.025em; }
+  .cards p { margin-top: 0.8rem; color: var(--ink); }
+  .cards a:first-child p { max-width: 30rem; font-size: 1.1875rem; }
+  .read { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: auto; padding-top: 1.5rem; font-weight: 500; }
+  .cards a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; margin-top: 1.75rem; }
+  ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  li a { display: inline-block; padding: 0.45rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--ink); }
+  li a:hover { border-color: var(--ink); }
+  li span { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .all { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.5rem; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 500; }
+  .all:hover { background: var(--accent); }
+  @media (max-width: 760px) {
+    .cards { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+    .cards a:first-child { grid-row: auto; }
+  }
+</style>

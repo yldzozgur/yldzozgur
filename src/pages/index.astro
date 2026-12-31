@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Arrow from '@/components/Arrow.astro';
 import Icon from '@/components/Icon.astro';
 import { profile, featured, jobs } from '@/data/site';
+import WritingPreview from '@/components/WritingPreview.astro';
 import Recommendations from '@/components/Recommendations.astro';
 import { organizations, builds } from '@/data/volunteering';
 ---
@@ -65,6 +66,8 @@ import { organizations, builds } from '@/data/volunteering';
       ))}
     </ol>
   </section>
+
+  <WritingPreview />
 
   <Recommendations />
 </BaseLayout>
