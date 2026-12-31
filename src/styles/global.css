@@ -1,57 +1,4 @@
-/* ===========================================================
-   yldzozgur.com - modern light theme (bento)
-   =========================================================== */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700;800;900&display=swap');
-
-:root {
-  /* Palette - warm light */
-  --bg: #fafaf6;
-  --bg-soft: #f4f3ed;
-  --bg-card: #ffffff;
-  --bg-card-hover: #fafaf6;
-
-  --border: #e8e6df;
-  --border-strong: #d4d1c8;
-
-  --ink: #18181b;
-  --ink-muted: #52525b;
-  --ink-faint: #a1a1aa;
-
-  --primary: #4f46e5;
-  --primary-soft: #eef2ff;
-  --warm: #f97316;
-  --warm-soft: #fff7ed;
-  --success: #10b981;
-  --grad: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
-
-  /* Legacy var aliases (for older pages using --accent etc.) */
-  --bg-elevated: var(--bg-card);
-  --bg-subtle: var(--bg-soft);
-  --ink-faint-old: var(--ink-faint);
-  --accent: var(--primary);
-  --accent-dim: #6366f1;
-  --accent-glow: rgba(99, 102, 241, 0.12);
-  --link: var(--primary);
-  --code-bg: var(--bg-soft);
-
-  /* Typography */
-  --font-display: 'Onest', 'Inter', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
-
-  /* Layout */
-  --content-width: 72rem;
-  --reading-width: 56rem;
-  --gutter: 1.5rem;
-
-  /* Effects */
-  --radius: 16px;
-  --radius-sm: 10px;
-  --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.04);
-  --shadow: 0 6px 24px -8px rgba(24, 24, 27, 0.08);
-  --shadow-lg: 0 24px 60px -20px rgba(24, 24, 27, 0.12);
-}
+@import './theme.css';
 
 * {
   box-sizing: border-box;
@@ -80,15 +27,15 @@ body {
 /* Typography hierarchy */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
   line-height: 1.1;
   color: var(--ink);
 }
 
-h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: -0.035em; font-weight: 900; }
-h2 { font-size: clamp(1.75rem, 3.5vw, 2.75rem); letter-spacing: -0.03em; }
-h3 { font-size: clamp(1.125rem, 1.8vw, 1.375rem); letter-spacing: -0.015em; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+h2 { font-size: clamp(1.75rem, 3.5vw, 2.75rem); }
+h3 { font-size: clamp(1.125rem, 1.8vw, 1.375rem); }
 
 p { font-size: 1rem; color: var(--ink-muted); }
 
@@ -113,7 +60,7 @@ code {
 }
 
 pre {
-  background: #18181b;
+  background: var(--pre-bg);
   color: #e4e4e7;
   padding: 1.25rem;
   border-radius: 10px;
@@ -130,11 +77,10 @@ pre code {
   color: inherit;
 }
 
-/* Mono utility - for tags, dates, metadata */
+/* Dates, tags and other small metadata */
 .mono {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
   color: var(--ink-muted);
 }
 
@@ -146,6 +92,13 @@ pre code {
   padding: 0 var(--gutter);
   position: relative;
   z-index: 2;
+}
+
+.wide {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
 .prose {
@@ -205,7 +158,7 @@ pre code {
 
 ::selection {
   background: var(--primary);
-  color: white;
+  color: var(--on-accent);
 }
 
 :focus-visible {
@@ -234,21 +187,9 @@ pre code {
   border-bottom: none;
 }
 
-/* On-load reveal */
-@keyframes reveal-up {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-[data-reveal] { animation: reveal-up 0.6s ease-out 0.1s both; }
-[data-reveal-2] { animation: reveal-up 0.6s ease-out 0.25s both; }
-[data-reveal-3] { animation: reveal-up 0.6s ease-out 0.4s both; }
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-  [data-reveal],
-  [data-reveal-2],
-  [data-reveal-3] { animation: none; }
 }

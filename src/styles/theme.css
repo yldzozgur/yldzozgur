@@ -1,0 +1,38 @@
+/* Design 2, night: near-black water, one orange taken from the boat */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0d0e;
+  --bg-soft: #15181a;
+  --border: #25292b;
+  --border-strong: #3a3f42;
+  --ink: #f5f2ed;
+  --ink-muted: #b9b6b0;
+  --ink-faint: #96938d;
+  --accent: #ff6417;
+  --on-accent: #0b0d0e;
+  --pre-bg: #15181a;
+
+  --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', Menlo, monospace;
+  --heading-weight: 700;
+  --heading-tracking: -0.02em;
+  --brand-weight: 800;
+  --radius: 0;
+  --radius-sm: 0;
+
+  /* names used by the blog pages */
+  --primary: var(--accent);
+  --accent-dim: var(--accent);
+  --bg-subtle: var(--bg-soft);
+  --bg-card: var(--bg-soft);
+  --link: var(--accent);
+
+  --content-width: 80rem;
+  --reading-width: 46rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+h1, h2, .brand { font-stretch: 125%; }

@@ -19,7 +19,6 @@ const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeComp
   description="All topics covered on the Ozgur Yildiz writing archive."
 >
   <section class="page-header container">
-    <span class="mono dim">/ writing / tags</span>
     <h1>Tags</h1>
     <p class="page-lede">
       Browse posts by topic. {posts.length} {posts.length === 1 ? 'post' : 'posts'} across {tags.length} {tags.length === 1 ? 'tag' : 'tags'}.
@@ -48,7 +47,7 @@ const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeComp
   .page-header {
     padding-top: 4rem;
     padding-bottom: 2.5rem;
-    max-width: 48rem;
+    
   }
   .page-header .dim { color: var(--ink-faint); }
   .page-header h1 { margin: 0.5rem 0 1.25rem; }
@@ -56,7 +55,6 @@ const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeComp
     font-family: var(--font-display);
     font-size: 1.1875rem;
     color: var(--ink-muted);
-    font-style: italic;
   }
   .empty { padding: 2rem 0; color: var(--ink-faint); }
   .tag-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; max-width: 38rem; }

@@ -8,14 +8,16 @@ interface Props {
   description?: string;
   image?: string;
   type?: 'website' | 'article';
+  overlayHeader?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title = 'Ozgur Yildiz',
-  description = 'Notes on TypeScript, Node.js, React, and the messy reality of shipping software.',
+  description = 'Ozgur Yildiz is a full-stack software engineer in Austin, Texas.',
   image = '/og-default.png',
   type = 'website',
+  overlayHeader = false,
   jsonLd,
 } = Astro.props;
 
@@ -27,7 +29,7 @@ const personLd = {
   '@type': 'Person',
   name: 'Ozgur Yildiz',
   url: 'https://yldzozgur.com',
-  jobTitle: 'Software Engineer',
+  jobTitle: 'Full-Stack Software Engineer',
   sameAs: [
     'https://github.com/yldzozgur',
     'https://linkedin.com/in/yldzozgur',
@@ -80,7 +82,7 @@ const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
-    <Header />
+    <Header overlay={overlayHeader} />
     <main id="main">
       <slot />
     </main>
@@ -108,7 +110,7 @@ const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
         background: var(--ink);
         color: var(--bg);
         cursor: pointer;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+        
         opacity: 0;
         transform: translateY(0.5rem);
         pointer-events: none;
