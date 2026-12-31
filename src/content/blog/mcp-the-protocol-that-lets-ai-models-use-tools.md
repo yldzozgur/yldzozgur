@@ -3,7 +3,7 @@ title: "MCP: the protocol that lets AI models use tools."
 description: "What the Model Context Protocol is, how it works, and how to build an MCP server that exposes tools to AI models."
 pubDate: 2025-09-01
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 AI models are more useful when they can take actions - search the web, read files, query databases, call APIs. The challenge is that every application that embeds an AI model needs to implement its own tool integration layer. MCP (Model Context Protocol) is a standardized protocol that defines how models communicate with external tools, so that tools built once work with any MCP-compatible model client.

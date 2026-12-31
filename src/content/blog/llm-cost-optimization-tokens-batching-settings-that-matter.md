@@ -3,7 +3,7 @@ title: "LLM cost optimization: tokens, batching, and the settings that matter."
 description: "Practical techniques for reducing LLM API costs without degrading output quality."
 pubDate: 2025-09-04
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 LLM API costs are token costs. Input tokens and output tokens are priced per million. For applications with significant volume, unoptimized token usage translates directly to unnecessary spend. The optimizations available are practical and concrete.

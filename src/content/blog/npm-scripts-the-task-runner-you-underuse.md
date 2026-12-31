@@ -3,7 +3,7 @@ title: "npm scripts: the task runner you already have but probably underuse."
 description: "How npm scripts work, the lifecycle hooks available, and patterns that replace external task runners for most projects."
 pubDate: 2026-01-08
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Before you reach for Gulp, Grunt, or a custom Makefile, consider what's already in your `package.json`. npm scripts can handle most build automation tasks, they run in a shell with your local `node_modules/.bin` on the PATH, and every Node.js developer already knows how to run them.

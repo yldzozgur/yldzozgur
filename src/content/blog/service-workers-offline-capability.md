@@ -3,7 +3,7 @@ title: "Service workers: offline capability without a native app."
 description: "How service workers intercept network requests to enable offline functionality, background sync, and push notifications."
 pubDate: 2025-10-20
 tags: ["JavaScript", "Performance"]
-draft: false
+draft: true
 ---
 
 A service worker is a script that runs in the background, separate from your web page, and acts as a programmable network proxy. It can intercept every network request the page makes and decide how to handle it: fetch from the network, serve from cache, or generate a response entirely.

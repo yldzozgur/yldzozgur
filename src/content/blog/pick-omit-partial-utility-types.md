@@ -3,7 +3,7 @@ title: "Pick, Omit, Partial: 3 utility types that cover 80% of cases."
 description: "TypeScript's built-in utility types let you transform existing types without rewriting them. Pick, Omit, and Partial cover most daily needs."
 pubDate: 2024-02-15
 tags: ["TypeScript"]
-draft: false
+draft: true
 ---
 
 TypeScript ships with a set of built-in utility types that transform existing types. Instead of defining every variation of a type from scratch, you derive what you need from what you already have. Three utility types cover the vast majority of everyday use: `Partial`, `Pick`, and `Omit`.

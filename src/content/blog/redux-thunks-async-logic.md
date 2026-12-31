@@ -3,7 +3,7 @@ title: "Redux thunks: async logic without an extra library."
 description: "How createAsyncThunk from Redux Toolkit handles async operations like API calls, manages loading and error states automatically, and integrates with extraReducers."
 pubDate: 2024-12-26
 tags: ["Redux Toolkit"]
-draft: false
+draft: true
 ---
 
 Redux reducers are synchronous and pure. They receive state and an action, return new state. No API calls, no timers, no side effects. Thunks are the mechanism for putting async logic into Redux without breaking these rules.

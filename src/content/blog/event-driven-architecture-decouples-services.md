@@ -3,7 +3,7 @@ title: "Event-driven architecture: the pattern that decouples services."
 description: "How event-driven architecture works, when to use it, and how to implement it with a message broker versus direct event emission."
 pubDate: 2025-11-10
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 In a synchronous system, Service A calls Service B directly and waits for a response. If Service B is slow, Service A is slow. If Service B is down, Service A fails. Event-driven architecture breaks this dependency.

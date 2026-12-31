@@ -3,7 +3,7 @@ title: "WebSocket on mobile: what the OS does to your connection in the backgrou
 description: "Mobile operating systems aggressively manage connections when an app is backgrounded. What iOS and Android do to your WebSocket and how to handle it."
 pubDate: 2025-04-03
 tags: ["WebSocket", "React-Native", "Mobile", "iOS"]
-draft: false
+draft: true
 ---
 
 ## The mobile OS is not a passive host

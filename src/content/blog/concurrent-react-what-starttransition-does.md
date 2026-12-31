@@ -3,7 +3,7 @@ title: "Concurrent React: what startTransition actually does."
 description: "How React's concurrent features work, what startTransition is for, and the difference between urgent and non-urgent state updates."
 pubDate: 2026-03-23
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 React 18 introduced concurrent rendering: the ability to interrupt, pause, and resume rendering work. The most developer-facing part of this is `startTransition`. Understanding what it does requires understanding why it exists.

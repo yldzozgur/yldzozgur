@@ -3,7 +3,7 @@ title: "Prisma vs raw SQL: what you give up and what you gain."
 description: "Prisma trades SQL control for developer ergonomics. Understanding exactly what that trade looks like helps you decide when each approach is appropriate."
 pubDate: 2026-04-23
 tags: ["Databases", "TypeScript"]
-draft: false
+draft: true
 ---
 
 Every ORM makes the same pitch: write less SQL, get more type safety, move faster. Prisma makes that pitch more convincingly than most. But "write less SQL" always means "give up some SQL control." The question is whether the tradeoff is worth it for your use case.

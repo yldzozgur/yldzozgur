@@ -3,7 +3,7 @@ title: "API keys vs OAuth: which auth model to use for which integration."
 description: "The mechanics of API keys and OAuth, when each is appropriate, and how to implement them securely."
 pubDate: 2025-08-04
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 Every API that requires authentication uses either API keys or OAuth. They look similar on the surface - both involve a token sent with each request - but they have fundamentally different security models and different use cases.

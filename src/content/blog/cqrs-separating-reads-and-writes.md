@@ -3,7 +3,7 @@ title: "CQRS: separating reads and writes when they have different needs."
 description: "CQRS splits your application into two models — one optimized for commands, one for queries. Here's when that separation earns its complexity."
 pubDate: 2025-12-25
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Most applications read data far more often than they write it. Yet traditional architectures use the same model for both operations. CQRS — Command Query Responsibility Segregation — challenges that assumption by splitting the system into two explicit sides: one for commands (writes) and one for queries (reads).

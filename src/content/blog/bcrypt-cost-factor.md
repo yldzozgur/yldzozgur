@@ -3,7 +3,7 @@ title: "bcrypt's cost factor: what changing that number actually does."
 description: "The cost factor in bcrypt is not arbitrary — it controls exactly how long hashing takes and why that slowness is the entire point of the algorithm."
 pubDate: 2024-07-11
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 When you call `bcrypt.hash(password, 12)`, that `12` is not a salt length or an iteration count in any straightforward sense. It's a work factor, and understanding what it does explains why bcrypt has remained a solid password hashing choice for decades while faster algorithms like SHA-256 are completely wrong for passwords.

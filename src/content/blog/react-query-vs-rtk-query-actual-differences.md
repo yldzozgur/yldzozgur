@@ -3,7 +3,7 @@ title: "React Query vs RTK Query: the actual differences."
 description: "A concrete comparison of TanStack Query and RTK Query -- what each does well, where they diverge, and how to choose."
 pubDate: 2026-04-09
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 React Query (TanStack Query) and RTK Query solve the same problem: managing server state in React -- fetching, caching, and synchronizing remote data. They're both good. The differences matter when you're choosing one for a project.

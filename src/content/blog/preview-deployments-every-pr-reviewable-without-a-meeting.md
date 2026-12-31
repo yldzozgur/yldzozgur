@@ -3,7 +3,7 @@ title: "Preview deployments: every PR reviewable without a meeting."
 description: "How preview deployments work, why they replace synchronous review sessions, and how to set them up with modern CI pipelines."
 pubDate: 2025-06-30
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 Every time a developer opens a pull request, their changes exist in a vacuum. Reviewers read the diff, try to mentally simulate the behavior, and often schedule a meeting or screen share to see it running. Preview deployments break that cycle by giving every PR its own live URL.

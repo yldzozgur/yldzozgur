@@ -3,7 +3,7 @@ title: "Immutability in JavaScript without a library."
 description: "You don't need Immutable.js or Immer for most immutability needs. Native JavaScript gives you the tools."
 pubDate: 2024-02-01
 tags: ["JavaScript"]
-draft: false
+draft: true
 ---
 
 Immutability is a useful property: if data cannot be changed after creation, a whole class of bugs disappears. Shared mutable state is the source of many hard-to-trace bugs. Immutable data does not have this problem.

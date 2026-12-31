@@ -3,7 +3,7 @@ title: "JSON mode in the OpenAI API: getting structured output you can actually 
 description: "Getting consistent, parseable JSON from LLMs requires more than asking nicely. JSON mode, structured outputs, and the patterns that make LLM output reliable."
 pubDate: 2025-04-24
 tags: ["AI", "OpenAI"]
-draft: false
+draft: true
 ---
 
 ## The problem with asking for JSON

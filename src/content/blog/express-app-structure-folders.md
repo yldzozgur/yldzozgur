@@ -3,7 +3,7 @@ title: "Express app structure: the folders that keep a growing codebase navigabl
 description: "A flat Express project works until it doesn't. Here's a folder structure that separates concerns, scales with the project, and stays readable for new contributors."
 pubDate: 2024-05-27
 tags: ["Express", "Node.js"]
-draft: false
+draft: true
 ---
 
 Express is unopinionated about folder structure. That's a feature, but it means every project starts fresh. Most tutorials put everything in `index.js`, which works for demos but creates problems as the app grows. Here's a structure that handles a real application.

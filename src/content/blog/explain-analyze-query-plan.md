@@ -3,7 +3,7 @@ title: "EXPLAIN ANALYZE: reading a query plan to find the slow part."
 description: "EXPLAIN ANALYZE runs a query and shows exactly how PostgreSQL executed it — which indexes were used, how many rows were scanned, and where the time was spent."
 pubDate: 2024-09-26
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 When a query is slow, guessing at the cause is inefficient. `EXPLAIN ANALYZE` eliminates guessing — it executes the query and annotates every step with actual row counts and timing. Once you can read a query plan, slow queries become diagnosable in minutes.

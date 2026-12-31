@@ -3,7 +3,7 @@ title: "Streams in Node: the only way to handle files bigger than RAM."
 description: "Node.js streams process data incrementally. They are the right tool for large files, network data, and any situation where you can't load everything into memory."
 pubDate: 2024-04-01
 tags: ["Node.js"]
-draft: false
+draft: true
 ---
 
 The naive way to read a file in Node.js:

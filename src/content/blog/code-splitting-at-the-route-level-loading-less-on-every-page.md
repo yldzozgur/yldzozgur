@@ -3,7 +3,7 @@ title: "Code splitting at the route level: loading less on every page."
 description: "What code splitting is, how route-level splitting works in React, and how to measure whether it's reducing your initial load."
 pubDate: 2025-09-29
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 A single-page application bundled without code splitting ships all of your code to every user on the first page load. A user visiting the homepage downloads the code for the admin dashboard, the settings panel, and every other route - code they may never use in that session.

@@ -3,7 +3,7 @@ title: "Semantic versioning: what the 3 numbers mean and when to bump each."
 description: "A practical guide to semver -- MAJOR.MINOR.PATCH -- with real rules for when to increment each and how package managers use it."
 pubDate: 2026-01-05
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Semantic versioning (semver) is a convention for version numbers that encodes meaning into the number itself. The format is `MAJOR.MINOR.PATCH` -- for example, `2.4.1`. Each number communicates something specific about what changed.

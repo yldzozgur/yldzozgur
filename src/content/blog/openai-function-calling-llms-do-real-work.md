@@ -3,7 +3,7 @@ title: "OpenAI function calling: the feature that makes LLMs do real work."
 description: "How OpenAI function calling works, how to define tools, and how to wire the model's output back into your application."
 pubDate: 2025-05-01
 tags: ["AI", "OpenAI"]
-draft: false
+draft: true
 ---
 
 Large language models are good at generating text. But generating text is not the same as doing something. Function calling is the bridge between the two.

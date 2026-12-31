@@ -3,7 +3,7 @@ title: "Mapped types: building a new type from an existing one, automatically."
 description: "Mapped types iterate over the keys of a type and transform them. They are the foundation of most TypeScript utility types."
 pubDate: 2024-03-14
 tags: ["TypeScript"]
-draft: false
+draft: true
 ---
 
 Utility types like `Partial`, `Readonly`, and `Record` are convenient, but they are built from a more primitive feature: mapped types. Understanding mapped types lets you build your own transformations and understand what the built-in utilities actually do.

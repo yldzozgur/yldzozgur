@@ -3,7 +3,7 @@ title: "Refresh tokens: the rotation pattern that lets you kick stolen sessions.
 description: "Refresh token rotation solves the core problem with stateless JWTs: you can detect and invalidate stolen tokens without a server-side session store."
 pubDate: 2024-07-08
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 Short-lived access tokens solve the "can't invalidate a JWT" problem — but only partially. If your access token expires in 15 minutes, a user has to log in again every 15 minutes, which is unusable. Refresh tokens bridge this gap, and the rotation pattern makes them detectable when stolen.

@@ -3,7 +3,7 @@ title: "Platform-specific code: .ios.js files vs Platform.OS."
 description: "React Native offers two ways to write platform-specific code: file extensions that the bundler resolves automatically, and the Platform API for inline branching."
 pubDate: 2025-02-20
 tags: ["React-Native", "Mobile", "iOS"]
-draft: false
+draft: true
 ---
 
 ## Two mechanisms, different use cases

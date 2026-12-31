@@ -3,7 +3,7 @@ title: "Docker images vs containers: the mental model in 3 sentences."
 description: "Developers often conflate Docker images and containers. The distinction is simple but important — getting it right makes every other Docker concept easier to understand."
 pubDate: 2024-10-03
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 The image/container distinction trips up nearly every developer new to Docker. Once the mental model is clear, commands like `docker run`, `docker build`, `docker ps`, and `docker images` all make immediate sense.

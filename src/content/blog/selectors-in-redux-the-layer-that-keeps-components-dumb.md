@@ -3,7 +3,7 @@ title: "Selectors in Redux: the layer that keeps components dumb about state sha
 description: "How selector functions decouple your components from your Redux state structure, and why memoized selectors with Reselect belong in every Redux codebase."
 pubDate: 2025-01-02
 tags: ["Redux", "React"]
-draft: false
+draft: true
 ---
 
 ## The problem with reading state directly in components

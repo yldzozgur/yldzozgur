@@ -3,7 +3,7 @@ title: "TypeScript strict mode turns on 7 flags. Here's what each one catches."
 description: "strict: true in tsconfig is not one setting. It enables 7 independent checks. Understanding each one helps you know what you're getting."
 pubDate: 2024-02-29
 tags: ["TypeScript"]
-draft: false
+draft: true
 ---
 
 `"strict": true` in your `tsconfig.json` is a shorthand. It enables seven separate compiler flags. Knowing what each one does helps you understand the errors you see and decide what to turn on in a migration.

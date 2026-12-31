@@ -3,7 +3,7 @@ title: "Image optimization: format, lazy loading, and the 5 minutes that pay off
 description: "The image optimization techniques with the best effort-to-impact ratio, with concrete implementation examples."
 pubDate: 2025-09-22
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 Images are typically the largest assets on a web page. On an unoptimized page, images often account for 60-80% of total page weight. The optimizations that move the needle the most take under an hour to implement and compound across every page load.

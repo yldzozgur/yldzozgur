@@ -3,7 +3,7 @@ title: "Server actions: mutations without an API endpoint."
 description: "How Next.js Server Actions work, what they replace, the security model, and when they're the right choice over a dedicated API route."
 pubDate: 2026-03-26
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Server Actions are async functions that run on the server and can be called directly from client components. They look like regular function calls in your component, but the function body executes on the server -- with direct database access, no API endpoint required.

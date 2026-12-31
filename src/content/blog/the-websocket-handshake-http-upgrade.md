@@ -3,7 +3,7 @@ title: "The WebSocket handshake: what's happening in that HTTP upgrade."
 description: "WebSocket connections start as HTTP requests. The upgrade handshake is the mechanism that switches protocols. What each header means and how the switch works."
 pubDate: 2025-03-13
 tags: ["WebSocket", "Networking", "HTTP"]
-draft: false
+draft: true
 ---
 
 ## Why the handshake starts as HTTP

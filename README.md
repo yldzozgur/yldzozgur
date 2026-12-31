@@ -4,7 +4,7 @@
 
 Full-stack software engineer in Austin, Texas. I build products end to end: the web or mobile app, the server behind it and, when there is one, the device it talks to.
 
-I have more than three years of professional experience, a degree in computer engineering and an MBA. Right now I work on drone and telemetry products at Ascendant AI. Before that I built REST APIs and dashboards for a point-of-sale platform at Ameza Solutions.
+I have five years of professional experience, a degree in computer engineering and an MBA. Right now I work on drone and telemetry products at Ascendant AI. Before that I built REST APIs and dashboards for a point-of-sale platform at Ameza Solutions.
 
 **[Portfolio](https://yldzozgur.com)** &nbsp; **[Resume (PDF)](https://yldzozgur.com/Ozgur-Yildiz-Resume.pdf)** &nbsp; **[Book a call](https://calendar.app.google/v2vpsiPHGjs5vFVeA)** &nbsp; **[LinkedIn](https://linkedin.com/in/yldzozgur)** &nbsp; **[Email](mailto:ozgur@yldzozgur.com)**
 
@@ -22,7 +22,7 @@ Web and iPhone apps for an autonomous survey boat, and the Python gateway that c
 <td width="50%" valign="top">
 <a href="https://yldzozgur.com/work/harmonylens"><img src="assets/harmonylens.jpg" alt="HarmonyLens home page with the iPhone app" width="100%"/></a>
 <h3><a href="https://yldzozgur.com/work/harmonylens">HarmonyLens</a></h3>
-A Raspberry Pi device and an iOS app, in TestFlight beta, that transcribe a conversation, tell the speakers apart and reply out loud.
+A Raspberry Pi device and an iOS app, in TestFlight beta, for relationship coaching. They transcribe a conversation, tell the speakers apart and reply out loud.
 <br/><br/>
 <sub>React Native, Node.js, WebSocket, Raspberry Pi, Deepgram, Claude API</sub>
 </td>
@@ -45,7 +45,7 @@ The product website for a fleet telemetry platform. I also work on the interface
 </tr>
 </table>
 
-These are company projects, so their code is private. [How I built the first two](https://yldzozgur.com/work) is on my website.
+These are company projects, so their code is private. [How I built them](https://yldzozgur.com/work) is on my website.
 
 ## Code you can read here
 

@@ -3,7 +3,7 @@ title: "Message queues: why you'd send a job to a queue instead of handling inli
 description: "What message queues are, the problems they solve, and when adding a queue is the right architectural decision."
 pubDate: 2025-08-14
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 Some operations do not need to finish before an HTTP response is sent. Sending a welcome email, generating a report, resizing an uploaded image, processing a webhook - these are work that can happen after the response. Doing them inline makes the user wait for no benefit. Message queues are the mechanism for deferring that work.

@@ -3,7 +3,7 @@ title: "Database replication: read replicas and why they help."
 description: "How PostgreSQL replication works, when read replicas make sense, and how to route reads and writes in your application."
 pubDate: 2025-12-04
 tags: ["PostgreSQL", "Databases"]
-draft: false
+draft: true
 ---
 
 A single database server handles both reads and writes. As traffic grows, the CPU and I/O of that single server become the bottleneck. Database replication distributes the load by creating copies of the primary that can serve read queries.

@@ -3,7 +3,7 @@ title: "Template literal types: string manipulation before your code runs."
 description: "Template literal types let TypeScript reason about string values at the type level. They enable precise typing of string unions and event names."
 pubDate: 2024-03-18
 tags: ["TypeScript"]
-draft: false
+draft: true
 ---
 
 TypeScript 4.1 added template literal types, which let you construct new string types by combining existing string types using template syntax. They run at the type level — before your code executes.

@@ -3,7 +3,7 @@ title: "Mongoose populate vs $lookup: same result, very different performance."
 description: "Mongoose's populate() runs multiple queries in application code. $lookup joins in the database. Understanding the difference prevents N+1 query problems at scale."
 pubDate: 2024-08-22
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 Both `populate()` and `$lookup` let you resolve references between collections, but they work completely differently at the database level. Choosing the wrong one is one of the most common MongoDB performance mistakes.

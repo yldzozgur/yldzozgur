@@ -3,7 +3,7 @@ title: "Express routing patterns that don't turn into spaghetti at scale."
 description: "A flat routes file works for 5 endpoints. Here are the patterns that keep an Express app navigable at 50 or 500 endpoints."
 pubDate: 2024-04-29
 tags: ["Node.js", "Express"]
-draft: false
+draft: true
 ---
 
 Most Express tutorials show all routes defined in `app.js`. That works for examples but falls apart when the application grows. Here are the patterns that keep routing maintainable.

@@ -3,7 +3,7 @@ title: "CDN architecture: what edge nodes do and how cache invalidation works."
 description: "How CDN edge nodes cache and serve content, the difference between push and pull CDNs, and how cache invalidation propagates."
 pubDate: 2025-10-27
 tags: ["Performance", "DevOps"]
-draft: false
+draft: true
 ---
 
 A CDN (Content Delivery Network) is a distributed network of servers positioned geographically close to users. Instead of every request traveling to your origin server, most requests are served from an edge node nearby. The result is lower latency, reduced origin load, and better availability.

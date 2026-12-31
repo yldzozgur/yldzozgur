@@ -3,7 +3,7 @@ title: "Container networking: how two containers find each other by name."
 description: "A practical look at Docker networks, DNS resolution between containers, and why your API container can't reach 'localhost' from inside another container."
 pubDate: 2024-10-21
 tags: ["Docker"]
-draft: false
+draft: true
 ---
 
 When you run two containers and try to make them talk to each other, the first instinct is to use `localhost`. It doesn't work. Understanding why requires a quick mental model of how Docker handles networking.

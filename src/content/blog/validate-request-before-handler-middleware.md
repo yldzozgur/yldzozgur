@@ -3,7 +3,7 @@ title: "Validate the request before it reaches your handler."
 description: "Putting validation logic inside route handlers pollutes business logic and lets bad input reach your database. Here's how to intercept it earlier with middleware."
 pubDate: 2024-05-13
 tags: ["Express", "Security"]
-draft: false
+draft: true
 ---
 
 The most common place developers write input validation is inside the route handler — right before or mixed in with business logic. It works, but it creates handlers that do two things at once: they validate input and they execute business logic. Separating these into middleware makes both cleaner.

@@ -3,7 +3,7 @@ title: "Error boundaries: the component that keeps one crash from killing the pa
 description: "How error boundaries work, how to implement one, and where to place them so a single component crash doesn't take down the entire React application."
 pubDate: 2024-12-02
 tags: ["React"]
-draft: false
+draft: true
 ---
 
 When a React component throws an error during rendering, the entire component tree unmounts by default. The user sees a blank page. Error boundaries are class components that catch errors from their children and render a fallback UI instead of propagating the crash.

@@ -3,7 +3,7 @@ title: "MVCC: how PostgreSQL lets reads and writes coexist."
 description: "PostgreSQL's MVCC keeps multiple versions of each row so readers never block writers and writers never block readers. Here's how the mechanism works."
 pubDate: 2026-06-11
 tags: ["PostgreSQL"]
-draft: false
+draft: true
 ---
 
 In most database systems, reads and writes to the same row compete. A read that arrives during a write must wait for the write to finish, or the write must wait for the read. PostgreSQL avoids this contention through Multi-Version Concurrency Control (MVCC) — a system where each transaction sees a consistent snapshot of the database without blocking other transactions.

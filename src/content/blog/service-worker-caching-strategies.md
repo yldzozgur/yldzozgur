@@ -3,7 +3,7 @@ title: "Service worker caching: the strategies that make apps load faster."
 description: "The five service worker caching strategies, when to use each, and how to implement them with Workbox."
 pubDate: 2026-03-09
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 A service worker is a script that runs in the browser background, separate from the page. It can intercept network requests and respond from cache, making apps load instantly even on slow connections. The trick is choosing the right caching strategy for each type of resource.

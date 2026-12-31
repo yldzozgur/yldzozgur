@@ -3,7 +3,7 @@ title: "Optimistic concurrency: handling conflicts without locking rows."
 description: "Pessimistic locking serializes access to data and creates contention. Optimistic concurrency lets transactions proceed freely and detects conflicts only when they actually occur."
 pubDate: 2026-06-01
 tags: ["Databases", "PostgreSQL"]
-draft: false
+draft: true
 ---
 
 When multiple users or processes can modify the same data concurrently, you need a strategy for handling conflicts. Pessimistic locking (selecting rows `FOR UPDATE`) prevents conflicts by blocking other transactions from touching the row until you're done. Optimistic concurrency takes the opposite approach: allow concurrent access, detect conflicts at write time, and handle them explicitly.

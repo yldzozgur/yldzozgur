@@ -3,7 +3,7 @@ title: "Networking in React Native: the fetch quirks nobody documents."
 description: "React Native supports fetch and XMLHttpRequest, but there are platform-specific quirks around SSL, timeouts, and iOS App Transport Security that catch developers off guard."
 pubDate: 2025-02-17
 tags: ["React-Native", "Mobile", "Networking"]
-draft: false
+draft: true
 ---
 
 ## fetch works, mostly

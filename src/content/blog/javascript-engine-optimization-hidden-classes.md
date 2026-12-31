@@ -3,7 +3,7 @@ title: "JavaScript engine optimization: the hidden classes that matter."
 description: "How V8 and other JS engines optimize objects using hidden classes, and the coding patterns that keep your code on the fast path."
 pubDate: 2026-01-26
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 JavaScript is a dynamic language. Objects can have properties added or removed at any time. Naively implemented, property access would require a hash table lookup on every read or write. V8 avoids this by tracking the "shape" of objects with a structure called hidden classes (also called shapes or maps).

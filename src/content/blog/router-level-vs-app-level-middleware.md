@@ -3,7 +3,7 @@ title: "Router-level vs app-level middleware: picking the wrong one breaks auth.
 description: "App-level and router-level middleware behave differently in ways that aren't obvious until auth stops working. Here's what each one does and when to use it."
 pubDate: 2024-05-09
 tags: ["Express"]
-draft: false
+draft: true
 ---
 
 Express has two scopes for middleware: the application level and the router level. They look almost identical in code, which makes it easy to choose the wrong one — and when auth middleware ends up in the wrong scope, it either runs on every route when it shouldn't, or silently skips protected routes.

@@ -3,7 +3,7 @@ title: "Redux without the boilerplate: what createSlice actually removes."
 description: "How createSlice from Redux Toolkit eliminates the action types, action creators, and switch statements that made classic Redux painful to maintain."
 pubDate: 2024-12-23
 tags: ["Redux Toolkit"]
-draft: false
+draft: true
 ---
 
 Classic Redux requires three separate pieces for every feature: action type constants, action creator functions, and a reducer with a switch statement. For a simple counter, that's thirty lines of boilerplate before you write any business logic. `createSlice` from Redux Toolkit collapses all three into one declaration.

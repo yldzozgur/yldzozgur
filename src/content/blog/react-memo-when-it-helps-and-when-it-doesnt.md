@@ -3,7 +3,7 @@ title: "React.memo: when it helps and when it makes things worse."
 description: "How React.memo works, the cases where it actually improves performance, and the common misuse that wastes memory without helping."
 pubDate: 2026-03-19
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 `React.memo` is a higher-order component that skips re-rendering if props haven't changed. It sounds like a straightforward optimization. In practice, it's overused, often does nothing useful, and can occasionally make things slower.

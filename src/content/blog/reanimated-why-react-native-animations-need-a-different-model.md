@@ -3,7 +3,7 @@ title: "Reanimated: why React Native animations need a different model."
 description: "React Native's built-in Animated API has limitations that Reanimated solves by running animations on the UI thread. The core concepts and when the difference matters."
 pubDate: 2025-02-24
 tags: ["React-Native", "Mobile", "Animation"]
-draft: false
+draft: true
 ---
 
 ## The JavaScript thread problem

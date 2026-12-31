@@ -3,7 +3,7 @@ title: "Web performance budgets: setting numbers before you regress past them."
 description: "How to define performance budgets, integrate them into CI, and use them to keep Core Web Vitals from degrading over time."
 pubDate: 2026-02-26
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Performance regressions rarely happen in one big change. They accumulate: a new image here, a heavier dependency there, an unoptimized font. Each change seems fine in isolation. Six months later, your Time to Interactive has grown from 2 seconds to 6 seconds and no one knows why.

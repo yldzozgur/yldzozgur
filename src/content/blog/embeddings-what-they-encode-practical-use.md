@@ -3,7 +3,7 @@ title: "Embeddings: what they encode and a practical use case."
 description: "What embedding vectors represent, how to generate them with the OpenAI API, and how to use them for semantic search."
 pubDate: 2025-05-26
 tags: ["AI"]
-draft: false
+draft: true
 ---
 
 Embeddings are one of those concepts that sounds abstract until you build something with them. Once you have, they feel indispensable.

@@ -3,7 +3,7 @@ title: "child_process: running shell commands from Node without shooting yoursel
 description: "Node's child_process module lets you run shell commands, but the API choices matter. Here's how to use it safely and correctly."
 pubDate: 2024-04-04
 tags: ["Node.js"]
-draft: false
+draft: true
 ---
 
 Node.js can spawn child processes to run shell commands, other programs, or other Node scripts. The `child_process` module provides several functions, each suited for different situations. Using the wrong one can lead to security vulnerabilities or subtle bugs.

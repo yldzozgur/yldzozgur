@@ -3,7 +3,7 @@ title: "API error responses: the format that makes frontend error handling not m
 description: "Inconsistent error responses force frontend developers to write brittle parsing code. A predictable error format makes client-side error handling straightforward."
 pubDate: 2024-06-20
 tags: ["REST-API"]
-draft: false
+draft: true
 ---
 
 Error handling in a frontend app is only as easy as the API makes it. When every endpoint returns errors in a different format â€” some with `message`, some with `error`, some with arrays, some with strings â€” the client code becomes a pile of conditional checks. A consistent error format eliminates that.

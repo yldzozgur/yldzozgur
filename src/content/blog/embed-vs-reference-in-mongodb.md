@@ -3,7 +3,7 @@ title: "Embed vs reference in MongoDB: the decision that's hard to undo."
 description: "MongoDB gives you the choice to embed related data or reference it. The wrong choice causes either performance problems or query complexity that's expensive to reverse later."
 pubDate: 2024-08-05
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 MongoDB doesn't enforce a schema, which means data modeling decisions are entirely on you. The most consequential decision is whether to embed related data inside a document or store it separately and reference it. This choice affects query performance, write complexity, and document size — and changing it later requires a migration.

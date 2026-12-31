@@ -3,7 +3,7 @@ title: "Branded types: making string IDs impossible to mix up."
 description: "Branded types add nominal typing to TypeScript's structural system, preventing assignment between semantically different types with the same structure."
 pubDate: 2024-02-19
 tags: ["TypeScript"]
-draft: false
+draft: true
 ---
 
 TypeScript uses structural typing. Two types are compatible if they have the same shape. This is usually convenient, but sometimes it lets you assign a `UserId` where a `PostId` is expected because both are `string`.

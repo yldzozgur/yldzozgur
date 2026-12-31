@@ -3,7 +3,7 @@ title: "OpenAI Whisper API: what the response actually looks like and how to use
 description: "A practical look at the Whisper transcription API response format, the verbose JSON mode with timestamps, and how to use the output in real applications."
 pubDate: 2025-04-14
 tags: ["AI", "OpenAI", "Audio", "Whisper"]
-draft: false
+draft: true
 ---
 
 ## The basic transcription call

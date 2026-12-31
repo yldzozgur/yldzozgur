@@ -3,7 +3,7 @@ title: "LLM context windows: why length limits change how you design prompts."
 description: "What context windows are, how they constrain LLM application design, and the practical patterns for working within and around the limits."
 pubDate: 2025-08-18
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 Every LLM processes text within a context window - a maximum number of tokens it can see at once. This limit is not a detail. It is a fundamental constraint that shapes how you design LLM-based applications, what you can and cannot do with a single prompt, and what architectural decisions you have to make.

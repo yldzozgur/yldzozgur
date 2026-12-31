@@ -4,7 +4,7 @@ import { profile } from '@/data/site';
 const examples = ['What did he build for the survey boat?', 'Has he worked with Python?', 'What volunteer work does he do?'];
 ---
 
-<button id="ask-open" class="open" type="button" aria-haspopup="dialog"><Icon name="ask" /><span>Ask<span class="rest"> about my work</span></span></button>
+<button id="ask-open" class="open" type="button" aria-haspopup="dialog" aria-label="Ask about my work" title="Ask about my work"><Icon name="ask" /></button>
 
 <dialog id="ask" aria-labelledby="ask-title" data-email={profile.email}>
   <header>
@@ -36,6 +36,13 @@ const examples = ['What did he build for the survey boat?', 'Has he worked with 
     dialog.showModal();
     input.focus();
   });
+  const opener = document.getElementById('ask-open')!;
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    if (Math.abs(scrollY - last) < 12) return;
+    opener.classList.toggle('away', innerWidth <= 820 && scrollY > last && scrollY > 200);
+    last = scrollY;
+  }, { passive: true });
   document.getElementById('ask-close')!.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
@@ -112,26 +119,28 @@ const examples = ['What did he build for the survey boat?', 'Has he worked with 
 </script>
 
 <style>
-  .open { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60; display: inline-flex; align-items: center; gap: 0.5rem; height: 3rem; padding-inline: 1.1rem 1.3rem; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 500 1rem/1 var(--font-body); box-shadow: 0 0 0 1.5px #fff; cursor: pointer; }
-  .open:hover { background: var(--accent); }
-  @media (max-width: 640px) { .rest { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+  .open { position: fixed; right: max(0.25rem, calc(var(--gutter) / 2 - 1.375rem)); bottom: 1rem; z-index: 40; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: var(--ink); color: #fff; cursor: pointer; transition: transform 0.25s ease, opacity 0.25s ease; }
+  .open:hover { background: #3a3a38; }
+  /* Out of the way while someone is reading down the page */
+  .open.away { transform: translateY(5rem); opacity: 0; pointer-events: none; }
+  .open:focus-visible { transform: none; opacity: 1; }
   dialog { position: fixed; inset: auto 1.25rem 1.25rem auto; width: min(25rem, calc(100vw - 2.5rem)); height: min(34rem, calc(100dvh - 2.5rem)); max-height: none; margin: 0; padding: 0; border: 0; border-radius: var(--radius); background: #fff; color: var(--ink); overflow: hidden; }
   dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
-  dialog::backdrop { background: rgb(13 48 38 / 0.35); }
-  header { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 0.75rem 0.9rem 1.25rem; background: var(--sky); }
+  dialog::backdrop { background: rgb(20 20 20 / 0.4); }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 0.75rem 0.9rem 1.25rem; border-bottom: 1px solid var(--border); }
   h2 { font-size: 1.25rem; }
   header button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
-  header button:hover { background: rgb(255 255 255 / 0.55); }
+  header button:hover { background: var(--bg-soft); }
   .log { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: 1.25rem; overflow-y: auto; }
   .log :global(p) { margin: 0; font-size: 1.0625rem; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
   .log .note { font-size: 0.9375rem; color: var(--ink-muted); }
-  .log :global(.question) { align-self: flex-end; max-width: 85%; padding: 0.55rem 0.9rem; border-radius: var(--radius) var(--radius) 4px var(--radius); background: var(--bg-soft); }
+  .log :global(.question) { align-self: flex-end; max-width: 85%; padding: 0.55rem 0.9rem; border-radius: var(--radius); background: var(--bg-soft); }
   .examples { display: grid; gap: 0.5rem; justify-items: start; }
-  .examples button { padding: 0.6rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: #fff; color: var(--ink); font: 400 1rem/1.3 var(--font-body); text-align: left; cursor: pointer; }
-  .examples button:hover { border-color: var(--accent); color: var(--accent); }
+  .examples button { padding: 0.6rem 0.95rem; border: 1px solid var(--border-strong); border-radius: var(--radius); background: #fff; color: var(--ink); font: 400 1rem/1.3 var(--font-body); text-align: left; cursor: pointer; }
+  .examples button:hover { border-color: var(--ink); }
   form { display: flex; gap: 0.5rem; padding: 0.9rem; border-top: 1px solid var(--border); }
-  input { flex: 1; min-width: 0; padding: 0.65rem 0.85rem; border: 1px solid #8fa39a; border-radius: var(--radius-sm); background: #fff; color: var(--ink); font: 400 1rem/1.5 var(--font-body); }
+  input { flex: 1; min-width: 0; padding: 0.65rem 0.85rem; border: 1px solid var(--field); border-radius: var(--radius-sm); background: #fff; color: var(--ink); font: 400 1rem/1.5 var(--font-body); }
   form button { padding-inline: 1.2rem; border: 0; border-radius: var(--radius-sm); background: var(--ink); color: #fff; font: 500 1rem/1 var(--font-body); cursor: pointer; }
-  form button:hover { background: var(--accent); }
+  form button:hover { background: #3a3a38; }
   form button:disabled { opacity: 0.6; cursor: default; }
 </style>

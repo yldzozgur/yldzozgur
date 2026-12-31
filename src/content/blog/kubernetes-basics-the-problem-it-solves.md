@@ -3,7 +3,7 @@ title: "Kubernetes basics: the problem it solves and the concepts you need first
 description: "What Kubernetes actually does, the core abstractions you need to understand, and when it's overkill."
 pubDate: 2026-02-05
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Kubernetes has a reputation for being complicated. Some of that reputation is deserved -- it is genuinely complex. But the complexity exists to solve real problems, and understanding those problems makes the concepts click.

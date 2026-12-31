@@ -3,7 +3,7 @@ title: "React.lazy and Suspense: loading code only when you need it."
 description: "How code splitting with React.lazy and Suspense works, how to apply it to routes and heavy components, and what to watch out for."
 pubDate: 2024-12-16
 tags: ["React"]
-draft: false
+draft: true
 ---
 
 By default, a React application bundles all of its JavaScript into a single file (or a few files). Users download the entire bundle upfront, including code for pages they may never visit. Code splitting lets you break the bundle into smaller pieces that load on demand. `React.lazy` and `Suspense` are React's built-in tools for this.

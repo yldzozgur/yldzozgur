@@ -3,7 +3,7 @@ title: "Backpressure: what happens when your consumer is slower than your produc
 description: "Understanding backpressure in data pipelines, streams, and message queues -- and the patterns that prevent your system from falling over."
 pubDate: 2026-01-01
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Imagine a garden hose connected to a fire hydrant. The hydrant produces water faster than the hose can carry it. Something has to give: the hose bursts, or the hydrant is throttled back, or water spills everywhere. This is the backpressure problem, and it shows up constantly in software systems.

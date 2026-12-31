@@ -3,7 +3,7 @@ title: "RBAC: the middleware pattern that scales from 2 roles to 20."
 description: "Role-based access control implemented as Express middleware — a clean pattern that keeps authorization logic out of route handlers and scales without becoming unmanageable."
 pubDate: 2024-07-15
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 Authorization is the part of authentication that most tutorials skip. They show you how to verify a token but not how to decide what the verified user is allowed to do. Role-based access control (RBAC) is the most common pattern, and a middleware-based implementation keeps it maintainable as your role set grows.

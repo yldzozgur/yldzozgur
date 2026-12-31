@@ -3,7 +3,7 @@ title: "Serverless functions on Vercel: the Node model and what it can't do."
 description: "How Vercel serverless functions work under the Node.js runtime, including execution model, limits, and what patterns don't fit."
 pubDate: 2025-06-23
 tags: ["Vercel", "Node.js"]
-draft: false
+draft: true
 ---
 
 Vercel serverless functions are good at handling HTTP requests quickly and scaling to zero when idle. They are not good at long-running processes, maintaining state, or background work. Understanding the execution model tells you when to use them and when not to.

@@ -3,7 +3,7 @@ title: "Offset pagination breaks at scale. Here's how cursor pagination fixes it
 description: "OFFSET-based pagination is easy to implement but produces inconsistent results as data changes. Cursor pagination is stable, performant, and the right default for most APIs."
 pubDate: 2024-06-13
 tags: ["REST-API", "PostgreSQL"]
-draft: false
+draft: true
 ---
 
 Pagination is one of those features that works fine in development and shows its problems in production. Offset pagination is easy to understand and implement, but it has two issues that become real at scale: performance and consistency. Cursor pagination fixes both.

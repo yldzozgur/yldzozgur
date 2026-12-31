@@ -3,7 +3,7 @@ title: "Idempotency: why your PUT endpoint should be safe to call twice."
 description: "Idempotency is a property of HTTP methods that makes distributed systems more reliable. Here's what it means, which methods must have it, and how to implement it for POST."
 pubDate: 2024-06-17
 tags: ["REST-API"]
-draft: false
+draft: true
 ---
 
 Idempotency means that calling an operation multiple times produces the same result as calling it once. In the context of APIs, it means a client can safely retry a request without worrying about duplicate side effects.

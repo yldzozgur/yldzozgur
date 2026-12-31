@@ -3,7 +3,7 @@ title: "Connection pooling at scale: why PgBouncer exists."
 description: "How PgBouncer pools database connections to handle high concurrency, the three pooling modes, and how to configure it."
 pubDate: 2025-12-08
 tags: ["PostgreSQL", "Performance"]
-draft: false
+draft: true
 ---
 
 PostgreSQL forks a new OS process for every client connection. At 100 connections, you have 100 processes. At 1,000 connections, PostgreSQL is spending more memory on connection overhead than on serving queries. PgBouncer solves this by sitting between your application and PostgreSQL, multiplexing thousands of application connections onto a small pool of real PostgreSQL connections.

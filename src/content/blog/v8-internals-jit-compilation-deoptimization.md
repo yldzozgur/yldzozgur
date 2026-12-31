@@ -3,7 +3,7 @@ title: "V8 internals: JIT compilation and what deoptimizes your hot paths."
 description: "How V8 moves from interpreted bytecode to optimized machine code, and the specific conditions that cause it to throw that work away."
 pubDate: 2026-01-29
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 V8 doesn't compile JavaScript to machine code once and call it done. It runs code through multiple tiers of execution, promoting hot code to higher optimization tiers and demoting it back when its assumptions prove wrong. Understanding this pipeline helps you write code that stays in the fast tier.

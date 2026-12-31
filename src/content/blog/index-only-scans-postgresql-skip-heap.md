@@ -3,7 +3,7 @@ title: "Index-only scans: the PostgreSQL optimization that skips the heap."
 description: "When all the columns a query needs are in an index, PostgreSQL can answer the query from the index alone — without touching the table at all."
 pubDate: 2026-06-15
 tags: ["PostgreSQL", "Performance"]
-draft: false
+draft: true
 ---
 
 A regular index scan in PostgreSQL involves two steps: finding the matching index entries, then fetching the actual rows from the table (the "heap") to get the full row data. An index-only scan skips the second step entirely — if the index contains all the columns the query needs, PostgreSQL reads just the index and returns the results without a single heap access.

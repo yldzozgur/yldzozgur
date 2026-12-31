@@ -3,7 +3,7 @@ title: "Graceful shutdown: the signal handler every production Node app needs."
 description: "Without a shutdown handler, your Node process drops active connections when it stops. Here's how to finish in-flight requests before exiting."
 pubDate: 2024-04-18
 tags: ["Node.js"]
-draft: false
+draft: true
 ---
 
 When you deploy a new version of your application, the old process needs to stop. If you kill it abruptly, active connections are dropped, in-flight database transactions may be left incomplete, and users get errors. Graceful shutdown finishes what is in progress before exiting.

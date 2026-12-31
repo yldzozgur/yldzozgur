@@ -3,7 +3,7 @@ title: "Helmet adds 11 security headers in one line. Here's what each does."
 description: "Helmet is a collection of Express middleware that sets HTTP security headers. Here's what each header actually does and why you want it enabled."
 pubDate: 2024-05-20
 tags: ["Security", "Express"]
-draft: false
+draft: true
 ---
 
 Security headers are HTTP response headers that tell browsers how to behave when handling your content. They're not hard to add manually, but Helmet bundles the most important ones into a single package with sensible defaults.

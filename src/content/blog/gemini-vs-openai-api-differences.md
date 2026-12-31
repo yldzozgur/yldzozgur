@@ -3,7 +3,7 @@ title: "Gemini vs OpenAI: the API differences that matter when you use both."
 description: "A practical comparison of the Gemini and OpenAI APIs covering authentication, message format, tool calling, and streaming."
 pubDate: 2025-05-05
 tags: ["AI"]
-draft: false
+draft: true
 ---
 
 If you have worked with the OpenAI API and then picked up Gemini, or vice versa, the conceptual model is similar enough to feel familiar but different enough to cause bugs. Here are the differences that actually bite you.

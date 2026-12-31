@@ -3,7 +3,7 @@ title: "The browser rendering pipeline: DOM, CSSOM, layout, paint, composite."
 description: "How the browser turns HTML and CSS into pixels on screen, and what that means for writing performant web code."
 pubDate: 2026-01-19
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Every time you change a DOM element or CSS property, you're triggering some portion of the browser's rendering pipeline. Understanding what triggers what helps you write code that doesn't make the browser do unnecessary work.

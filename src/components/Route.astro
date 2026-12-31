@@ -1,0 +1,145 @@
+---
+// A boat's track down the homepage. It leaves the screen in the hero, keeps to the margins beside
+// the text, crosses between sections and ends at the "Book a call" button. One crossing runs in
+// parallel lanes, the way the WaveDrone boat surveys a lake.
+---
+
+<svg id="route" aria-hidden="true">
+  <path class="track" />
+  <path class="boat" d="M9 0 C5 -4.5 -2 -5 -7 -4.5 L-7 4.5 C-2 5 5 4.5 9 0Z" />
+</svg>
+
+<script>
+  const svg = document.getElementById('route') as unknown as SVGSVGElement;
+  const track = svg.querySelector<SVGPathElement>('.track')!;
+  const boat = svg.querySelector<SVGPathElement>('.boat')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const STEP = 10;
+  let total = 0;
+  let depth: number[] = []; // how far down the page the track has reached, every STEP pixels of its length
+  let endY = 0;
+  let at = -1;
+  let frame = 0;
+
+  const box = (el: Element) => {
+    const r = el.getBoundingClientRect();
+    return { left: r.left + scrollX, right: r.right + scrollX, top: r.top + scrollY, bottom: r.bottom + scrollY, height: r.height };
+  };
+
+  function plot() {
+    const start = box(document.querySelector('[data-route-start]')!);
+    const end = box(document.querySelector('[data-route-end]')!);
+    const endMid = end.top + end.height / 2;
+    const width = document.documentElement.clientWidth;
+    const narrow = width <= 820;
+    const offset = Math.min(start.left ? end.left * 0.55 : 20, 44);
+    const left = end.left - offset;
+    const right = start.right + offset;
+    let d = '';
+
+    if (narrow) {
+      const y = start.top + start.height / 2;
+      d = `M${start.left} ${y} Q${left} ${y} ${left} ${y + 18} V${endMid - 18} Q${left} ${endMid} ${end.left} ${endMid}`;
+    } else {
+      const R = 26;
+      const y = start.top + start.height * 0.62;
+      let x = right;
+      d = `M${start.right} ${y} Q${right} ${y} ${right} ${y + R}`;
+      const cross = (from: number, to: number, y0: number, y1: number) => {
+        const s = Math.sign(to - from);
+        d += ` V${y0 - R} Q${from} ${y0} ${from + s * R} ${y0}`;
+        const a = from + s * R;
+        const b = to - s * R;
+        const waves = 5;
+        for (let i = 0; i < waves; i++) {
+          const x0 = a + ((b - a) * i) / waves;
+          const x1 = a + ((b - a) * (i + 1)) / waves;
+          const h0 = y0 + ((y1 - y0) * i) / waves;
+          const h1 = y0 + ((y1 - y0) * (i + 1)) / waves;
+          const swell = i % 2 ? -9 : 9;
+          d += ` C${x0 + (x1 - x0) * 0.36} ${h0 + swell} ${x0 + (x1 - x0) * 0.64} ${h1 + swell} ${x1} ${h1}`;
+        }
+        d += ` Q${to} ${y1} ${to} ${y1 + R}`;
+      };
+      document.querySelectorAll<HTMLElement>('[data-route-gap]').forEach((gap) => {
+        const g = box(gap);
+        const lanes = Number(gap.dataset.routeGap);
+        for (let i = 0; i < lanes; i++) {
+          const to = x === right ? left : right;
+          const mid = g.top + (g.height * (i + 1)) / (lanes + 1);
+          cross(x, to, mid - 5, mid + 5);
+          x = to;
+        }
+      });
+      d += ` V${endMid - R} Q${left} ${endMid} ${end.left} ${endMid}`;
+    }
+
+    endY = endMid;
+    svg.setAttribute('width', String(width));
+    svg.setAttribute('height', String(Math.ceil(endMid + 20)));
+    track.setAttribute('d', d);
+    total = track.getTotalLength();
+    depth = [];
+    let deepest = 0;
+    for (let l = 0; l <= total; l += STEP) {
+      deepest = Math.max(deepest, track.getPointAtLength(l).y);
+      depth.push(deepest);
+    }
+    track.style.strokeDasharray = String(total);
+    svg.classList.add('ready');
+    if (at < 0) at = goal();
+    at = Math.min(at, total);
+    draw();
+    wake();
+  }
+
+  function goal() {
+    if (still.matches || scrollY + innerHeight * 0.92 >= endY) return total;
+    const y = scrollY + innerHeight * 0.68;
+    let lo = 0;
+    let hi = depth.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (depth[mid] < y) lo = mid + 1;
+      else hi = mid;
+    }
+    return Math.min(lo * STEP, total);
+  }
+
+  function draw() {
+    track.style.strokeDashoffset = String(total - at);
+    const p = track.getPointAtLength(at);
+    const q = track.getPointAtLength(Math.max(0, at - 6));
+    const angle = (Math.atan2(p.y - q.y, p.x - q.x) * 180) / Math.PI;
+    boat.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${angle})`);
+    boat.style.opacity = at > 8 && at < total - 8 ? '1' : '0';
+  }
+
+  function tick() {
+    const target = goal();
+    const gap = target - at;
+    if (Math.abs(gap) < 0.6) {
+      at = target;
+      frame = 0;
+      draw();
+      return;
+    }
+    at += gap * 0.1;
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+  function wake() {
+    if (!frame) frame = requestAnimationFrame(tick);
+  }
+
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', wake);
+  new ResizeObserver(plot).observe(document.body);
+</script>
+
+<style>
+  #route { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; overflow: visible; visibility: hidden; }
+  #route.ready { visibility: visible; }
+  .track { fill: none; stroke: var(--signal); stroke-width: 2; }
+  .boat { fill: var(--signal); }
+</style>

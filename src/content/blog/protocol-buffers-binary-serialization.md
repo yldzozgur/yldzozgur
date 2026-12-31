@@ -3,7 +3,7 @@ title: "Protocol buffers: binary serialization that's smaller and faster than JS
 description: "Protocol Buffers encode structured data into a compact binary format. Here's how the encoding works and why it's significantly more efficient than JSON."
 pubDate: 2026-05-07
 tags: ["gRPC", "Performance"]
-draft: false
+draft: true
 ---
 
 JSON is readable and universal, but it carries overhead that adds up at scale: field names are repeated in every message, numbers are encoded as strings of characters, and the format has no schema enforcement. Protocol Buffers (protobuf) solve these problems with a compact binary encoding and a strict schema definition.

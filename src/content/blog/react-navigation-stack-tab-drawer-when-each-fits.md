@@ -3,7 +3,7 @@ title: "React Navigation: Stack, Tab, Drawer and when each one fits."
 description: "The three core navigators in React Navigation, what each one renders natively, and the patterns that work well for real mobile apps."
 pubDate: 2025-02-03
 tags: ["React-Native", "Mobile", "Navigation"]
-draft: false
+draft: true
 ---
 
 ## Navigation as a hierarchy

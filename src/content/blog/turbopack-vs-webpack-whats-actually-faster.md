@@ -3,7 +3,7 @@ title: "Turbopack vs webpack: what's actually faster."
 description: "What Turbopack is, how it differs from webpack architecturally, what the benchmarks measure, and where it stands today."
 pubDate: 2026-03-16
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Turbopack is a JavaScript/TypeScript bundler written in Rust, built by the Vercel team. It's positioned as the successor to webpack and ships as the default bundler in Next.js 13+. The claims are impressive. The benchmarks require some interpretation.

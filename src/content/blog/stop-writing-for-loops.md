@@ -3,7 +3,7 @@ title: "Stop writing for loops. These 7 array methods do it better."
 description: "For loops are verbose, error-prone, and harder to read. Modern array methods express intent and reduce bugs."
 pubDate: 2024-01-01
 tags: ["JavaScript"]
-draft: false
+draft: true
 ---
 
 If you are still writing `for (let i = 0; i < arr.length; i++)` for every array operation, you are doing more work than necessary. JavaScript has had higher-order array methods since ES5, and they are not just syntactic sugar. They express intent, eliminate off-by-one errors, and compose cleanly.

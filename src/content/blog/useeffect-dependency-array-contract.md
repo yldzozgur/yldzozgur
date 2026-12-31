@@ -3,7 +3,7 @@ title: "useEffect's dependency array is a contract. Breaking it causes silent bu
 description: "Why the useEffect dependency array is not a performance optimization but a correctness requirement, and what happens when you leave things out of it."
 pubDate: 2024-11-11
 tags: ["React"]
-draft: false
+draft: true
 ---
 
 The dependency array in `useEffect` is widely misunderstood. Developers treat it as a way to control how often the effect runs. That framing leads to incorrect code. The dependency array is a declaration of what values the effect reads. React uses that declaration to know when to re-run the effect. If your declaration is wrong, your effect is wrong.

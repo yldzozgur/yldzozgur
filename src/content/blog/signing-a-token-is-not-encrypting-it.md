@@ -3,7 +3,7 @@ title: "Signing a token is not encrypting it. The difference matters."
 description: "Signing proves integrity and authenticity. Encryption provides confidentiality. Confusing the two leads to real security vulnerabilities in authentication systems."
 pubDate: 2024-07-04
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 These two operations are often conflated, and the confusion shows up in production systems. A developer puts a user's email address in a JWT payload assuming it's "encrypted" because the token looks like random characters. It isn't. Understanding the difference between signing and encrypting is not academic — it changes what you put in tokens, how you store keys, and what threats your system is actually protected against.

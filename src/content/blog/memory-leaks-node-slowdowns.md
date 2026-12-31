@@ -3,7 +3,7 @@ title: "Memory leaks in Node look like slowdowns. Here's how to find them."
 description: "Memory leaks in Node.js cause gradual performance degradation. Here's how to identify common patterns and use heap snapshots to find them."
 pubDate: 2024-04-25
 tags: ["Node.js"]
-draft: false
+draft: true
 ---
 
 A Node.js memory leak is when the process retains memory that should have been released. The garbage collector cannot free it because something still holds a reference. The symptom is a process that starts fast and slows down over hours or days, eventually running out of memory or getting restarted by a process manager.

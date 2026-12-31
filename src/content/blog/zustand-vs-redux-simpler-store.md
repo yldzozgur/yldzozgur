@@ -3,7 +3,7 @@ title: "Zustand vs Redux: when the simpler store is the right choice."
 description: "What Zustand does differently from Redux, the concrete cases where each is the better fit, and what you actually give up going simpler."
 pubDate: 2026-04-06
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Redux has been the default state management library for React for a decade. Zustand has grown to be a genuine alternative. The question isn't which is better -- it's which fits your situation.

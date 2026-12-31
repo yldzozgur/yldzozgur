@@ -3,7 +3,7 @@ title: "Soft deletes: why you almost never want to actually delete data."
 description: "Hard deletes are irreversible and break foreign key references. The soft delete pattern marks records as deleted while keeping them in the database, enabling recovery and audit trails."
 pubDate: 2024-09-02
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 When a user clicks "delete," most applications should not actually remove the row from the database. The soft delete pattern — marking a record as deleted without removing it — solves several real problems that hard deletes create.

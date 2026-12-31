@@ -3,7 +3,7 @@ title: "The 12-factor app: principles that make deployment not a surprise."
 description: "A practical walkthrough of the 12-factor app methodology and how each factor prevents the common failure modes of deployment."
 pubDate: 2025-11-13
 tags: ["DevOps", "Architecture"]
-draft: false
+draft: true
 ---
 
 The 12-factor app methodology, developed at Heroku, is a set of practices for building software-as-a-service applications that are portable, scalable, and maintainable. Each factor addresses a specific category of operational pain.

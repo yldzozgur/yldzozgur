@@ -14,12 +14,12 @@ const demoNote = 'To try the open source demos, sign in with demo@demo.com and D
     <section class="wide group">
       {group.title && <h2>{group.title}</h2>}
       {group.list.map((p) => (
-        <article class="project" id={p.id}>
+        <article class="project" id={p.id} style={p.caseStudy ? `--shot: shot-${p.id}` : undefined}>
           {p.clip ? <Clip {...p.clip} /> : <img src={p.image} alt={p.imageAlt} width={p.imageSize?.[0]} height={p.imageSize?.[1]} loading="lazy" />}
           <div>
             <h3>{p.name}</h3>
             <p class="summary">{p.summary}</p>
-            <p class="stack">{p.stack.join(', ')}</p>
+            <p class="stack">{p.stack.join(' · ')}</p>
             {p.caseStudy && <p><a class="out" href={p.caseStudy}>How I built it</a></p>}
             {p.links.map((l) => <p><a class="out" href={l.href}>{l.label} <Arrow /></a></p>)}
           </div>
@@ -36,7 +36,7 @@ const demoNote = 'To try the open source demos, sign in with demo@demo.com and D
         <li>
           <h3>{p.name}</h3>
           <p>{p.summary}</p>
-          <p class="stack">{p.stack.join(', ')}</p>
+          <p class="stack">{p.stack.join(' · ')}</p>
           {p.links.length > 0 && (
             <p class="links">{p.links.map((l) => <a class="out" href={l.href}>{l.label} <Arrow /></a>)}</p>
           )}
@@ -51,12 +51,13 @@ const demoNote = 'To try the open source demos, sign in with demo@demo.com and D
   .group { padding-top: 4rem; }
   .group h2 { margin-bottom: 2rem; }
   .note { margin-top: -1rem; margin-bottom: 2rem; }
-  .project { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding-bottom: 3.5rem; scroll-margin-top: 2rem; }
-  .project img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 65%; border-radius: var(--radius); }
+  .project { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding-bottom: 3.5rem;  }
+  .project img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 65%; border: 1px solid var(--border-strong); border-radius: var(--radius); }
   .project h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
   .summary { margin-top: 0.9rem; color: var(--ink); }
-  .stack { margin-top: 0.75rem; font-size: 0.9375rem; }
-  .out { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.9rem; font-weight: 600; color: var(--ink); border-bottom-color: var(--accent); }
+  .stack { margin-top: 0.9rem; font: 400 0.8125rem/1.6 var(--font-mono); letter-spacing: -0.01em; }
+  .project > :first-child { view-transition-name: var(--shot, none); }
+  .out { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.9rem; font-weight: 600; color: var(--ink); border-bottom-color: var(--border-strong); }
   .out:hover { color: var(--accent); }
   .more { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem clamp(1.5rem, 4vw, 3.5rem); }
   .more li { border-top: 1px solid var(--border-strong); padding-top: 1.25rem; }

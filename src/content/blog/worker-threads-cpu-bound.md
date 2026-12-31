@@ -3,7 +3,7 @@ title: "Worker threads: CPU-bound work that doesn't block your server."
 description: "Node.js is single-threaded, but worker threads let you run CPU-intensive code in parallel without blocking the event loop."
 pubDate: 2024-04-15
 tags: ["Node.js"]
-draft: false
+draft: true
 ---
 
 Node.js is excellent for I/O-bound work. Thousands of concurrent requests reading from databases or calling APIs work well because they spend most of their time waiting, not computing. CPU-bound work is different.

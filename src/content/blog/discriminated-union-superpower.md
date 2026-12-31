@@ -3,7 +3,7 @@ title: "TypeScript's discriminated union is the closest thing it has to a superp
 description: "Discriminated unions model state that cannot be invalid. They eliminate impossible states by making them unrepresentable."
 pubDate: 2024-02-12
 tags: ["TypeScript"]
-draft: false
+draft: true
 ---
 
 The phrase "make illegal states unrepresentable" comes from functional programming. It means designing types so that invalid states cannot be constructed in the first place. TypeScript's discriminated unions are the primary way to do this.

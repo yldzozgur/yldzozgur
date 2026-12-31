@@ -3,7 +3,7 @@ title: "Broadcasting to multiple clients: the pub/sub pattern."
 description: "When a WebSocket server needs to send a message to many clients, pub/sub is the natural model. How to implement channels, subscriptions, and broadcasts in Node.js."
 pubDate: 2025-03-27
 tags: ["WebSocket", "Networking", "Architecture"]
-draft: false
+draft: true
 ---
 
 ## The broadcast requirement

@@ -3,7 +3,7 @@ title: "Swagger UI without polluting your app: CDN-hosted docs in 10 lines."
 description: "Swagger UI can be served from a CDN with a single HTML file and no npm packages. Here's how to wire it to your OpenAPI spec without adding dependencies to your app."
 pubDate: 2024-06-27
 tags: ["REST-API", "Swagger"]
-draft: false
+draft: true
 ---
 
 Swagger UI provides an interactive browser interface for your OpenAPI spec. The standard approach installs `swagger-ui-express` and mounts it on your Express app, which adds a dependency and serves the UI from the same process as your API. A simpler alternative: serve a single HTML file from a CDN build, with no npm packages required.

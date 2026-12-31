@@ -3,7 +3,7 @@ title: "Blue-green deployments: zero-downtime releases."
 description: "How blue-green deployments eliminate downtime during releases, how to implement them, and what to watch out for."
 pubDate: 2025-12-01
 tags: ["DevOps", "CI-CD"]
-draft: false
+draft: true
 ---
 
 Every deployment is a risk. The code might have a bug. The migration might take longer than expected. The new version might behave differently under production load. Blue-green deployments reduce this risk by keeping the old version running while the new one starts, with instant rollback capability.

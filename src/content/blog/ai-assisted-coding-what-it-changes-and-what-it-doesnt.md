@@ -3,7 +3,7 @@ title: "AI-assisted coding: what it changes and what it doesn't."
 description: "A grounded look at what AI coding tools actually change about software development workflows and where the limits are."
 pubDate: 2025-09-11
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 AI coding assistants have become a standard part of many developers' workflows. The speed at which they generate boilerplate, complete repetitive patterns, and explain unfamiliar code is real. So is the overhype. Understanding what actually changes - and what does not - leads to better decisions about how to use these tools.

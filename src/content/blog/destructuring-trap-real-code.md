@@ -3,7 +3,7 @@ title: "Destructuring looks simple. It has one trap that breaks real code."
 description: "Destructuring is convenient, but renaming, defaults, and nested patterns have edge cases that catch everyone at some point."
 pubDate: 2024-01-08
 tags: ["JavaScript"]
-draft: false
+draft: true
 ---
 
 Destructuring is one of those features that looks like pure convenience. Pull values out of objects and arrays with less code. No footguns. Except there is one trap that breaks real code more often than it should.

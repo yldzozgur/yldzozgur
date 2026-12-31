@@ -3,7 +3,7 @@ title: "Dark mode in Tailwind: class strategy vs media query."
 description: "Tailwind supports two dark mode strategies. Here is what each one does, how to implement both, and when to choose one over the other."
 pubDate: 2025-01-20
 tags: ["Tailwind", "CSS", "Dark Mode"]
-draft: false
+draft: true
 ---
 
 ## Two strategies for dark mode

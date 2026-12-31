@@ -3,7 +3,7 @@ title: "The CAP theorem: what distributed systems can and can't guarantee."
 description: "What the CAP theorem actually says, how real databases position themselves, and what this means when choosing a data store."
 pubDate: 2025-12-22
 tags: ["Architecture", "Databases"]
-draft: false
+draft: true
 ---
 
 The CAP theorem states that a distributed data store can provide at most two of three guarantees: Consistency, Availability, and Partition tolerance. Understanding what these words actually mean in context makes the theorem useful rather than abstract.

@@ -3,7 +3,7 @@ title: "Long polling: the technique that works when WebSockets don't."
 description: "Long polling simulates real-time updates using regular HTTP requests held open until data is available. It's a reliable fallback and sometimes the right primary approach."
 pubDate: 2026-05-14
 tags: ["HTTP", "JavaScript"]
-draft: false
+draft: true
 ---
 
 WebSockets and server-sent events require persistent connections. Some environments — certain proxies, load balancers, or corporate firewalls — terminate idle connections or don't support upgraded protocols. Long polling works in all of these environments because it's just HTTP.

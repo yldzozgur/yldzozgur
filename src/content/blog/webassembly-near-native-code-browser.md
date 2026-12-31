@@ -3,7 +3,7 @@ title: "WebAssembly: running near-native code in the browser."
 description: "How WebAssembly works, how to compile Rust and C to Wasm, and when it makes sense to reach for it."
 pubDate: 2025-11-20
 tags: ["JavaScript", "Performance"]
-draft: false
+draft: true
 ---
 
 JavaScript is interpreted (or JIT-compiled), runs in a single thread, and has overhead from dynamic typing. For most web applications, this is fine. For computation-intensive tasks -- image processing, video encoding, cryptography, scientific simulations -- JavaScript can be 10-100x slower than native code. WebAssembly is the standard that brings near-native performance to the browser.

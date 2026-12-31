@@ -3,7 +3,7 @@ title: "Load balancing: distributing traffic without a single point of failure."
 description: "How load balancers distribute traffic across server instances, the algorithms they use, and how health checks keep traffic away from failed instances."
 pubDate: 2025-11-27
 tags: ["DevOps", "Architecture"]
-draft: false
+draft: true
 ---
 
 A single server is a single point of failure. When it goes down, everything goes down. A load balancer distributes traffic across multiple server instances, so no single instance is critical and capacity can grow by adding instances.

@@ -3,7 +3,7 @@ title: "Express error handling has one rule everyone gets wrong: the 4-arg signa
 description: "Error handling in Express works differently from regular middleware. One wrong function signature and your errors silently pass through. Here's how it actually works."
 pubDate: 2024-05-06
 tags: ["Express"]
-draft: false
+draft: true
 ---
 
 Express has a dedicated error-handling layer. It works, but it has one non-obvious requirement that catches almost every developer the first time: the error handler function must accept exactly four arguments.

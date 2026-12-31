@@ -3,7 +3,7 @@ title: "Automated Vercel deploys: preview environments without any manual step."
 description: "How Vercel's Git integration creates preview deployments automatically, and how to configure and control them."
 pubDate: 2025-06-09
 tags: ["CI-CD", "Vercel"]
-draft: false
+draft: true
 ---
 
 Every pull request gets its own URL. That's the promise of Vercel's Git integration. No branch deployments to manage, no staging environment to keep in sync. Here's how it actually works and how to configure it for production use.

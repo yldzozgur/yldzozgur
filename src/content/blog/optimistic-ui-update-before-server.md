@@ -3,7 +3,7 @@ title: "Optimistic UI: updating the screen before the server responds."
 description: "How optimistic UI works, how to implement it in React, and how to roll back cleanly when the server request fails."
 pubDate: 2024-12-12
 tags: ["React"]
-draft: false
+draft: true
 ---
 
 Optimistic UI is the pattern where you update the interface immediately when a user takes an action, before waiting for the server to confirm the change. If the server succeeds, nothing more is needed. If the server fails, you roll back the UI to its previous state and show an error.

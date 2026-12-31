@@ -3,7 +3,7 @@ title: "Normalized state in Redux: why flat beats nested."
 description: "Nested arrays in Redux state cause duplication and painful updates. Normalization flattens the structure so updates are simple and lookups are O(1)."
 pubDate: 2025-01-06
 tags: ["Redux"]
-draft: false
+draft: true
 ---
 
 ## The nested state problem

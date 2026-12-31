@@ -3,7 +3,7 @@ title: "Typed Express: req, res, next with types that don't lie."
 description: "Express's default TypeScript types are loose. Here's how to get accurate types on req.body, req.params, res.json, and custom middleware."
 pubDate: 2024-03-07
 tags: ["TypeScript", "Node.js"]
-draft: false
+draft: true
 ---
 
 Express ships with TypeScript definitions, but the defaults are deliberately loose. `req.body` is typed as `any`. `req.params` is `Record<string, string>`. This is necessary for a general framework, but it means TypeScript cannot help you inside route handlers without some extra work.

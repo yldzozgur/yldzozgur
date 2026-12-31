@@ -3,7 +3,7 @@ title: "The middleware chain is everything in Express. Here's how requests move.
 description: "Understanding how a request flows through Express middleware is the foundation of every feature you'll build. Here's how the chain actually works."
 pubDate: 2024-05-02
 tags: ["Express", "Node.js"]
-draft: false
+draft: true
 ---
 
 Every Express application is a pipeline. A request enters at one end, passes through a sequence of functions, and eventually gets a response — or doesn't, if something goes wrong. That pipeline is the middleware chain.

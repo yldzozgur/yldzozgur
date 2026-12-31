@@ -3,7 +3,7 @@ title: "Drizzle ORM: the type-safe query builder that stays close to SQL."
 description: "Drizzle gives you TypeScript types over your database queries without hiding the SQL. The mental model stays SQL — the ergonomics become TypeScript."
 pubDate: 2026-04-27
 tags: ["Databases", "TypeScript"]
-draft: false
+draft: true
 ---
 
 Most ORMs try to abstract SQL away. Drizzle takes the opposite stance: stay close to SQL, but make it fully typed. The result is a query builder that feels familiar to anyone who knows SQL, while catching schema mismatches at compile time.

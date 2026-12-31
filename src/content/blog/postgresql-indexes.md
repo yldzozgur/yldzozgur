@@ -3,7 +3,7 @@ title: "PostgreSQL indexes: B-tree, partial, composite and which queries need ea
 description: "Not every index type is right for every query. PostgreSQL offers B-tree, partial, and composite indexes with different cost profiles. Here's how to match index type to query pattern."
 pubDate: 2024-09-09
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 PostgreSQL's default index type is a B-tree, and it handles most queries well. But using a B-tree for everything misses opportunities: a partial index on a filtered subset can be 10x smaller and faster; a composite index can satisfy multi-column queries that a single-column index can't. Understanding the types prevents both missing indexes (causing full scans) and redundant indexes (slowing down writes).

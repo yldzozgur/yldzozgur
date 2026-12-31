@@ -3,7 +3,7 @@ title: "Union types sound simple. They eliminate entire bug categories."
 description: "Union types in TypeScript are more than a list of allowed values. They enforce handling every case at compile time."
 pubDate: 2024-02-05
 tags: ["TypeScript"]
-draft: false
+draft: true
 ---
 
 A union type says "this value can be one of these types." That sounds like a minor convenience, but the real power is what the compiler can do with that information: force you to handle every case.

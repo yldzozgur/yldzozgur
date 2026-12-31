@@ -3,7 +3,7 @@ title: "Atlas Search: full-text search without adding Elasticsearch to your stac
 description: "MongoDB Atlas Search provides Lucene-powered full-text search natively in MongoDB, eliminating the need for a separate Elasticsearch cluster for most search use cases."
 pubDate: 2024-08-29
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 Full-text search is the one feature that traditionally forced developers to add Elasticsearch to their stack. MongoDB's `$text` operator supports basic text search but lacks relevance scoring, fuzzy matching, and faceted search. Atlas Search adds Lucene-based full-text search directly into MongoDB's aggregation pipeline, available on any Atlas cluster.

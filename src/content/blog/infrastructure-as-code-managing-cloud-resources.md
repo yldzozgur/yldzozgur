@@ -3,7 +3,7 @@ title: "Infrastructure as code: managing cloud resources from version control."
 description: "What infrastructure as code is, why it matters, and how Terraform and Pulumi approach the problem differently."
 pubDate: 2026-02-02
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Before infrastructure as code, provisioning a server meant logging into a cloud console, clicking through a wizard, and hoping you remembered what you did when you needed to do it again. Infrastructure as code (IaC) replaces that with files that describe what infrastructure should exist, which you commit to version control like any other code.

@@ -3,7 +3,7 @@ title: "Dependency audits: finding vulnerabilities before they become your probl
 description: "How npm audit works, what the output means, and a practical workflow for keeping your dependency tree clean."
 pubDate: 2026-01-12
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Your application has a lot of code you didn't write. The average Node.js project has hundreds of transitive dependencies -- packages that your direct dependencies depend on. Each one is a potential attack surface, and vulnerabilities in them are regularly discovered. `npm audit` exists to surface those vulnerabilities before they surface in a breach.

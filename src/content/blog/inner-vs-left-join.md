@@ -3,7 +3,7 @@ title: "INNER vs LEFT JOIN: the one you reach for 90% of the time and why."
 description: "INNER JOIN returns only matching rows. LEFT JOIN returns all rows from the left table. Choosing wrong silently drops data or inflates result sets — here's how to think about it."
 pubDate: 2024-09-12
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 JOIN type is one of those SQL decisions that's easy to get wrong silently. An INNER JOIN that should be a LEFT JOIN drops rows without an error. A LEFT JOIN that should be INNER clutters result sets with nulls. The distinction matters and is worth getting right by reasoning, not by trial and error.

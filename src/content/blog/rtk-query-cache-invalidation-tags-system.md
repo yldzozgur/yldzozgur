@@ -3,7 +3,7 @@ title: "RTK Query cache invalidation: the tags system that keeps UI in sync."
 description: "How RTK Query's tag-based cache invalidation works, how to configure it, and the patterns for keeping your UI consistent after mutations."
 pubDate: 2026-04-02
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 RTK Query is Redux Toolkit's built-in data fetching and caching library. Its cache invalidation model -- based on tags -- is one of its most distinctive features, and getting it right is what separates a UI that stays in sync from one that shows stale data after mutations.

@@ -3,7 +3,7 @@ title: "Form libraries: when Formik, React Hook Form, and none are each correct.
 description: "A practical comparison of form handling approaches in React -- uncontrolled forms, React Hook Form, and Formik -- with guidance on when each makes sense."
 pubDate: 2026-04-13
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Forms are where simple React state management meets validation, error handling, submission, and UX concerns. The range of approaches -- from plain HTML to full form libraries -- reflects that there's no universal right answer.

@@ -11,7 +11,7 @@ import { organizations, builds, consultations } from '@/data/volunteering';
     <div class="wide">
       <h1>Volunteering</h1>
       <p>I build websites and tools, teach, answer questions and lend a hand in person, for organizations that do good work. So far that’s {organizations} of them.</p>
-      <a class="button" href={profile.catchafire}>See my Catchafire profile <Arrow /></a>
+      <a class="btn" href={profile.catchafire}>See my Catchafire profile <Arrow /></a>
     </div>
   </section>
 
@@ -22,7 +22,7 @@ import { organizations, builds, consultations } from '@/data/volunteering';
         <li id={b.id} class:list={{ pictured: b.image }}>
           {b.image && <img src={b.image} alt={b.imageAlt} width="1440" height="900" loading="lazy" />}
           <div>
-            <p class="when">{b.when}</p>
+            <p class="when mono">{b.when}</p>
             <h3>{b.org}</h3>
             <p class="title">{b.title}</p>
             <p>{b.text}</p>
@@ -33,7 +33,7 @@ import { organizations, builds, consultations } from '@/data/volunteering';
     </ul>
   </section>
 
-  <Recommendations />
+  <div class="said"><Recommendations /></div>
 
   <section class="wide block advice">
     <div>
@@ -45,24 +45,23 @@ import { organizations, builds, consultations } from '@/data/volunteering';
 </BaseLayout>
 
 <style>
-  .top { padding-block: 4rem 4.5rem; background: var(--warm); }
+  .top { padding-top: 4rem; }
   .top p { max-width: 42rem; margin-block: 1.5rem 2rem; font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.45; color: var(--ink); }
-  .button { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.9rem 1.6rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: 1.125rem; font-weight: 500; }
-  .button:hover { background: #fff; color: var(--ink); }
   .block { padding-top: 5rem; }
+  .said { padding-top: 7rem; }
+  .advice { padding-top: 7rem; }
   .builds { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 2.5rem; }
-  .builds li { scroll-margin-top: 2rem; }
+  .builds li { }
   .builds li:not(.pictured) { border-top: 1px solid var(--border-strong); padding-top: 1.5rem; }
   .builds li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .builds img { display: block; width: 100%; height: auto; border-radius: var(--radius); margin-bottom: 1.5rem; }
-  .when { font-size: 1rem; }
-  .builds h3 { margin-top: 0.2rem; font-size: 1.75rem; font-weight: 400; }
+  .builds img { display: block; width: 100%; height: auto; border: 1px solid var(--border-strong); border-radius: var(--radius); margin-bottom: 1.5rem; }
+  .builds h3 { margin-top: 0.2rem; font-size: 1.625rem; }
   .title { margin-block: 0.4rem 0.8rem; color: var(--ink); font-weight: 500; }
-  .out { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.9rem; font-weight: 500; color: var(--ink); border-bottom-color: var(--accent); }
+  .out { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.9rem; font-weight: 500; color: var(--ink); border-bottom-color: var(--border-strong); }
   .advice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem clamp(1.5rem, 5vw, 5rem); }
   .advice p { margin-top: 1rem; }
   dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0.2rem 1.5rem; padding-block: 0.9rem; border-top: 1px solid var(--border-strong); }
-  dt { font-weight: 500; }
+  dt { font-weight: 600; }
   dd { color: var(--ink-muted); }
   @media (max-width: 760px) { .builds, .advice, dl > div { grid-template-columns: minmax(0, 1fr); } }
 </style>

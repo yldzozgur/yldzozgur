@@ -3,7 +3,7 @@ title: "Text-to-speech: latency, voice selection, and streaming audio back."
 description: "How TTS APIs work, how to pick voices, and how to stream audio to the client before the full synthesis is done."
 pubDate: 2025-05-08
 tags: ["AI", "Speech"]
-draft: false
+draft: true
 ---
 
 Text-to-speech has gone from robotic to surprisingly natural in a short time. OpenAI's TTS API and ElevenLabs are the two most commonly integrated options. Understanding how they work under the hood changes how you design around them.

@@ -3,7 +3,7 @@ title: "Feature flags: shipping incomplete code without breaking anything."
 description: "How feature flags work, the different types, and how to use them to decouple deployment from release."
 pubDate: 2025-07-21
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 The classic deployment fear: you have been working on a large feature for three weeks. It is almost done. There is one edge case left, and the UI needs a final design pass. But main is accumulating other changes that need to ship. Do you hold main, or do you ship your incomplete feature?

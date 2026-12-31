@@ -3,7 +3,7 @@ title: "gRPC: when REST isn't the right protocol."
 description: "gRPC trades REST's universality for performance, strict contracts, and bidirectional streaming. Here's what that trade buys you and when it's worth making."
 pubDate: 2026-05-04
 tags: ["gRPC", "Architecture"]
-draft: false
+draft: true
 ---
 
 REST has won the API design debate for most web applications. It's simple, HTTP-native, and supported by every tool in existence. But REST makes assumptions — stateless requests, text-based JSON payloads, resource-oriented URLs — that aren't always the right fit. gRPC starts from different assumptions and excels in the contexts where REST struggles.

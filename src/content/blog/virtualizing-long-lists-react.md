@@ -3,7 +3,7 @@ title: "Virtualizing long lists: rendering 10,000 rows without freezing the brow
 description: "How virtualization works, how to implement it with react-window or TanStack Virtual, and what to consider when your list has variable-height items."
 pubDate: 2024-12-19
 tags: ["React"]
-draft: false
+draft: true
 ---
 
 Rendering 10,000 rows in React creates 10,000 DOM nodes. Browsers can handle creating them, but the performance cost shows up in scrolling jank, slow initial renders, and high memory usage. Virtualization solves this by only rendering the rows currently visible in the viewport, plus a small buffer. The rest of the rows are not in the DOM at all.

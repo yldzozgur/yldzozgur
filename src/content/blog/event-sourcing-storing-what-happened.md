@@ -3,7 +3,7 @@ title: "Event sourcing: storing what happened instead of the current state."
 description: "How event sourcing works, why it gives you a complete audit log, and when the complexity is worth it."
 pubDate: 2025-12-29
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Most applications store the current state of data. A user's balance is 240. An order's status is "shipped". You update that row and the previous value is gone. Event sourcing flips this model: instead of storing the current state, you store every event that led to it.

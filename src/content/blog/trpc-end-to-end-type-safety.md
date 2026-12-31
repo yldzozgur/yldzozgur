@@ -3,7 +3,7 @@ title: "tRPC: end-to-end type safety without writing an API spec."
 description: "tRPC lets your frontend call backend procedures with full TypeScript types â€” no REST spec, no codegen, no type drift between client and server."
 pubDate: 2026-04-20
 tags: ["TypeScript", "REST-API"]
-draft: false
+draft: true
 ---
 
 The typical TypeScript API setup has a gap: your backend has types, your frontend has types, but nothing enforces they match. You write a fetch call, cast the response to some interface, and hope the backend hasn't changed. tRPC closes that gap by making the server's type definitions directly available to the client.

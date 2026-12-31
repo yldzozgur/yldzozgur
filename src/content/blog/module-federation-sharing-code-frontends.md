@@ -3,7 +3,7 @@ title: "Module federation: sharing code between independently deployed frontends
 description: "How Webpack Module Federation works, when micro-frontends make sense, and the pitfalls of sharing code across deployment boundaries."
 pubDate: 2026-02-23
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Module Federation is a Webpack 5 feature that lets one JavaScript application load code from another at runtime. It's the technical mechanism behind micro-frontend architectures, but it has a sharper set of tradeoffs than the name suggests.

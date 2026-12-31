@@ -3,7 +3,7 @@ title: "Google sign-in with OAuth 2.0: what happens in those 6 redirects."
 description: "Step through the complete OAuth 2.0 authorization code flow that powers Google sign-in, explaining each redirect and what's being exchanged at each step."
 pubDate: 2024-07-18
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 "Sign in with Google" feels like magic — click a button, confirm on Google, come back logged in. Under the hood it's a specific sequence of HTTP redirects defined by the OAuth 2.0 Authorization Code flow. Understanding the sequence tells you what can go wrong, why certain security parameters exist, and how to implement it correctly.

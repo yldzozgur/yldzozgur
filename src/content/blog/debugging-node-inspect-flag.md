@@ -3,7 +3,7 @@ title: "Debugging Node: the --inspect flag and when console.log is the last reso
 description: "Node.js has a full debugger accessible from Chrome DevTools. --inspect gives you breakpoints, call stacks, and memory inspection."
 pubDate: 2024-04-22
 tags: ["Node.js"]
-draft: false
+draft: true
 ---
 
 `console.log` debugging works, but it scales badly. Adding log statements, re-running, removing them, adding more — it is slow. Node.js has a built-in debugging protocol that connects to Chrome DevTools and gives you breakpoints, call stacks, variable inspection, and memory profiling.

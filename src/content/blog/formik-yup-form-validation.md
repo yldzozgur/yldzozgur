@@ -3,7 +3,7 @@ title: "Formik + Yup: form validation that doesn't require 50 lines of state."
 description: "How to use Formik for form state management and Yup for declarative validation schemas, replacing boilerplate useState and error-tracking logic with a clean, structured approach."
 pubDate: 2024-12-09
 tags: ["React"]
-draft: false
+draft: true
 ---
 
 Building forms from scratch in React means tracking field values, touched state, validation errors, and submit state separately. For a form with five fields, that's easily twenty `useState` calls and several `useEffect` hooks for validation. Formik manages all of this. Yup provides a declarative schema for the validation rules.

@@ -3,7 +3,7 @@ title: "URL design: naming conventions that prevent bikeshedding on every PR."
 description: "URL structure debates slow down teams. Establishing consistent naming conventions up front eliminates the recurring arguments and makes your API predictable."
 pubDate: 2024-06-03
 tags: ["REST-API"]
-draft: false
+draft: true
 ---
 
 URL naming is one of the most-argued topics in API design, which is unfortunate because the actual rules are simple and have been stable for years. The debates mostly happen because teams don't write down their conventions early. Here's a set of conventions that's worth adopting and encoding in a linter or review checklist.

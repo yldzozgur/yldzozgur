@@ -3,7 +3,7 @@ title: "OpenAPI spec: the minimum you need to write and what it unlocks."
 description: "OpenAPI specs enable auto-generated docs, client SDK generation, and request validation. Here's the minimum viable spec and what you get from writing it."
 pubDate: 2024-06-24
 tags: ["REST-API", "Swagger"]
-draft: false
+draft: true
 ---
 
 OpenAPI (formerly Swagger) is a specification format for describing REST APIs. A spec is a YAML or JSON file that defines your endpoints, request parameters, request bodies, and response shapes. Writing one is optional, but it unlocks several things that would otherwise require manual effort.

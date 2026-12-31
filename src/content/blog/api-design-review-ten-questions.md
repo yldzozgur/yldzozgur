@@ -3,7 +3,7 @@ title: "API design review: 10 questions before you call an endpoint done."
 description: "A checklist of design decisions that are easy to skip when building an endpoint and painful to change after consumers depend on it."
 pubDate: 2026-05-21
 tags: ["REST-API", "Architecture"]
-draft: false
+draft: true
 ---
 
 API design decisions are hard to reverse. Consumers build against your contracts, and breaking changes require coordination, versioning, and migration paths. Running through a short review before an endpoint ships catches most of the issues that become expensive to fix later.

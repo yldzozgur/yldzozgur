@@ -3,7 +3,7 @@ title: "Type narrowing: how the compiler gets smarter as your code runs."
 description: "TypeScript tracks which types are possible at each point in your code. Understanding narrowing lets you write more precise types and fewer casts."
 pubDate: 2024-02-22
 tags: ["TypeScript"]
-draft: false
+draft: true
 ---
 
 TypeScript does not just check types at function boundaries. It tracks what is possible at every point inside your code. When you write an if statement, TypeScript knows that one branch can only be reached with certain types. This is narrowing.

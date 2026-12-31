@@ -3,7 +3,7 @@ title: "Next.js app router: what changed and why it matters."
 description: "The key differences between Next.js pages router and app router -- React Server Components, layouts, streaming, and the new data fetching model."
 pubDate: 2026-03-12
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Next.js 13 introduced the app router as an alternative to the pages router, and Next.js 14 made it the recommended default. The shift is bigger than a new directory structure. It's a fundamentally different model for how components render, how data is fetched, and how layouts work.

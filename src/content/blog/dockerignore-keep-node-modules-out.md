@@ -3,7 +3,7 @@ title: ".dockerignore: the file that keeps node_modules out of your image."
 description: "What .dockerignore does, why it matters for build speed and image size, and what to put in it for a typical Node.js project."
 pubDate: 2024-10-31
 tags: ["Docker"]
-draft: false
+draft: true
 ---
 
 When Docker builds an image, the first thing it does is send your project directory to the Docker daemon as the "build context." Every file in that directory gets transferred, even if your Dockerfile never references most of them. For a Node.js project with a `node_modules` folder, that context can be hundreds of megabytes. A `.dockerignore` file tells Docker which files to leave out of the context entirely.

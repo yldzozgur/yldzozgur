@@ -3,7 +3,7 @@ title: "Monorepo basics: when one repo actually makes sense."
 description: "What monorepos solve, the tooling that makes them workable, and the tradeoffs you accept when you put everything in one place."
 pubDate: 2026-01-15
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 A monorepo is a single version control repository that contains multiple projects. This sounds simple, and the idea itself is -- but the tradeoffs and tooling around it are worth understanding before you move your whole organization into one.

@@ -3,7 +3,7 @@ title: "A Dockerfile for a Node app that actually works in production."
 description: "A production-ready Node.js Dockerfile with a non-root user, proper signal handling, layer caching optimization, and a minimal base image."
 pubDate: 2024-10-07
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 Most Dockerfile tutorials show the minimum to get something running. Production requires more: a non-root user for security, correct signal handling so the container stops cleanly, layer ordering for build cache efficiency, and a small final image. Here's a Dockerfile that covers all of this.

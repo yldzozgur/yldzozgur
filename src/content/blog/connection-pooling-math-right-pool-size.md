@@ -3,7 +3,7 @@ title: "Connection pooling math: how to calculate the right pool size."
 description: "More connections isn't always better. Database connections are expensive resources, and the optimal pool size has a formula — here's how to work it out."
 pubDate: 2026-06-22
 tags: ["PostgreSQL", "Performance"]
-draft: false
+draft: true
 ---
 
 Opening a database connection is expensive: it involves a TCP handshake, authentication, process spawning (PostgreSQL forks a backend process per connection), and memory allocation on the database server. Connection pooling keeps a set of connections open and reuses them across application requests. But how large should that pool be?

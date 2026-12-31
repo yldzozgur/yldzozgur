@@ -3,7 +3,7 @@ title: "Vector search: finding similar content without keyword matching."
 description: "How vector databases work, how to query them efficiently, and when to use them instead of traditional search."
 pubDate: 2025-05-29
 tags: ["AI", "Databases"]
-draft: false
+draft: true
 ---
 
 Keyword search breaks when users describe something without using the exact words it's indexed under. Vector search fixes that by matching on meaning instead of text. Here's how it works and how to use it.

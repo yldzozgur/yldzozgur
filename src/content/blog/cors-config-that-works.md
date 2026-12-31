@@ -3,7 +3,7 @@ title: "CORS: the config that works and the one that silently breaks everything.
 description: "CORS errors happen in the browser, not the server, which makes them confusing to debug. Here's how CORS actually works and the Express config that gets it right."
 pubDate: 2024-05-16
 tags: ["Express", "Security"]
-draft: false
+draft: true
 ---
 
 CORS errors are browser errors, not server errors. Your server sends a response; the browser looks at the response headers; if those headers don't permit the requesting origin, the browser blocks the response before JavaScript sees it. The server never knew anything was wrong.

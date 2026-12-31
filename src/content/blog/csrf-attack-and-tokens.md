@@ -3,7 +3,7 @@ title: "CSRF is not just a checkbox. Here's the attack and why tokens stop it."
 description: "Walk through a real CSRF attack against a cookie-based session, then understand exactly why the synchronizer token pattern defeats it at the HTTP level."
 pubDate: 2024-07-22
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 CSRF protection gets added to forms because frameworks require it, but most developers couldn't explain the actual attack. That matters because misunderstanding the threat leads to misapplying the fix — using CSRF tokens on endpoints that don't need them, or skipping them on endpoints that do.

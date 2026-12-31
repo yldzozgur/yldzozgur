@@ -3,7 +3,7 @@ title: "Secrets management: the patterns that don't leak credentials."
 description: "Why .env files are not enough, and the tools and patterns that keep database passwords, API keys, and certificates out of your git history."
 pubDate: 2026-02-12
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Leaked credentials are one of the most common causes of security incidents. A database password committed to a git repo, even briefly, is compromised -- git history is forever, forks exist, and GitHub's search is thorough. Secrets management is the set of practices that keeps credentials out of places attackers can reach them.

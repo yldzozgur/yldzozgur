@@ -3,7 +3,7 @@ title: "Custom hooks: the extraction rule that keeps them actually reusable."
 description: "When to extract a custom hook, how to name and structure it for genuine reusability, and the mistakes that make custom hooks more complex than the code they replaced."
 pubDate: 2024-11-21
 tags: ["React"]
-draft: false
+draft: true
 ---
 
 Custom hooks are functions that start with `use` and can call other hooks. The naming convention is not cosmetic: it tells React's linter to apply hook rules to the function, and it signals to other developers that this function manages React state or effects.

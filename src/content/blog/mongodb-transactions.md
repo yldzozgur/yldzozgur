@@ -3,7 +3,7 @@ title: "MongoDB transactions: what they cost and when they're worth it."
 description: "MongoDB supports multi-document ACID transactions since version 4.0, but they carry overhead. Understand when you genuinely need them and when document modeling eliminates the need."
 pubDate: 2024-08-19
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 MongoDB added multi-document ACID transactions in version 4.0, which surprised developers who had learned "MongoDB doesn't support transactions." The common advice was to model your data such that all related changes fit in a single document — which is still good advice. But some operations genuinely span multiple documents, and for those, transactions are now available.

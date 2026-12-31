@@ -3,7 +3,7 @@ title: "Tree shaking: why your bundle is larger than it should be."
 description: "What tree shaking is, how it works, what breaks it, and how to verify it's actually happening in your build."
 pubDate: 2025-09-25
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 Tree shaking is the process by which a bundler removes unused code from your JavaScript bundle. When it works correctly, importing one function from a library that has 200 functions includes only that one function in your output. When it fails, you ship the entire library even though you used 3% of it.

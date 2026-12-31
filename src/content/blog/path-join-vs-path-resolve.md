@@ -3,7 +3,7 @@ title: "path.join vs path.resolve: not interchangeable. The difference matters."
 description: "path.join concatenates path segments. path.resolve builds an absolute path. Using the wrong one produces different results depending on environment."
 pubDate: 2024-04-08
 tags: ["Node.js"]
-draft: false
+draft: true
 ---
 
 `path.join` and `path.resolve` are both in Node's `path` module, they both handle path segments, and they both normalize the result. Many developers use them interchangeably, but they behave differently in ways that produce real bugs.

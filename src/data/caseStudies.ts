@@ -1,4 +1,4 @@
-// Longer write-ups for two projects. Facts come from the resume and the projects' own READMEs.
+// Longer write-ups of the main projects. Facts come from the resume and the projects' own code.
 export interface CaseStudy {
   slug: string;
   name: string;
@@ -65,7 +65,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'harmonylens',
     name: 'HarmonyLens',
-    intro: 'A device for the living room and an iOS app that listen to a conversation and respond.',
+    intro: 'Relationship coaching for couples: a device for the living room and an iOS app that listen and respond.',
     image: '/projects/harmonylens.webp',
     imageAlt: 'HarmonyLens home page with the iPhone app',
     imageSize: [1440, 900],
@@ -110,5 +110,90 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     link: { label: 'harmonylens.app', href: 'https://harmonylens.app' },
+  },
+  {
+    slug: 'ascendant-ai',
+    name: 'Ascendant AI',
+    intro: 'The website of a drone engineering and manufacturing company, from first question to paid order.',
+    image: '/projects/ascendant.webp',
+    imageAlt: 'Ascendant AI home page',
+    imageSize: [1440, 900],
+    facts: [
+      ['My role', 'The whole website, front to back'],
+      ['Built with', 'Next.js 16, React 19, TypeScript, Tailwind CSS, Claude API, Stripe, Cal.com, Leaflet'],
+      ['Tested with', 'Vitest and Playwright'],
+    ],
+    flow: [
+      { name: 'Website', detail: 'Products, assistant, basket', via: 'HTTPS' },
+      { name: 'Server routes', detail: 'Hold the keys, set the prices', via: 'APIs' },
+      { name: 'Claude and Stripe', detail: 'Answers and payments' },
+    ],
+    sections: [
+      {
+        title: 'The problem',
+        text: ['People who buy drones arrive with specific questions: what a product can do, what it costs and how to order it. The website has to answer them, and then take the order.'],
+      },
+      {
+        title: 'What I built',
+        text: [
+          'The site shows the company’s products and engineering work. A visitor can book a call, find locations on a map and pay for an order online.',
+          'An assistant answers questions from the site’s own published content. Its answer appears as it is written, so nobody looks at an empty chat box, and the API key never leaves the server.',
+        ],
+      },
+      {
+        title: 'Never trusting the browser with a price',
+        text: ['The basket only sends which products and how many. The server looks up every price itself. An order is reported once the payment provider’s signature checks out and the money has been paid, so a made-up request can’t pass for a sale.'],
+      },
+      {
+        title: 'Where it stands',
+        text: ['The site is live. Automated tests check the pages, the links, the products and the order flow.'],
+      },
+    ],
+    link: { label: 'ascndx.ai', href: 'https://ascndx.ai' },
+  },
+  {
+    slug: 'moontower',
+    name: 'Moontower',
+    intro: 'A product website for fleet telemetry, and the dashboard behind it.',
+    image: '/projects/moontower.webp',
+    imageAlt: 'Moontower home page',
+    imageSize: [1440, 900],
+    facts: [
+      ['My role', 'Product website, dashboard interface'],
+      ['Built with', 'Next.js, TypeScript, Claude API, Stripe, Cal.com, Vercel'],
+      ['Status', 'Live, with an open demo'],
+    ],
+    flow: [
+      { name: 'Product website', detail: 'Pages, assistant, demo booking', via: 'HTTPS' },
+      { name: 'Vercel functions', detail: 'Forms, checkout, answers', via: 'APIs' },
+      { name: 'Claude and Stripe', detail: 'Answers and payments' },
+    ],
+    clip: {
+      name: 'dashboard',
+      label: 'Recording of the Moontower dashboard: alerts, a survey track, battery and temperature charts',
+      caption: 'The Moontower dashboard, open to try with sample data.',
+    },
+    sections: [
+      {
+        title: 'The problem',
+        text: ['Moontower shows how machines in the field are doing. The website has to explain that to someone who has never seen it, and let them try it, book a demo or buy.'],
+      },
+      {
+        title: 'What I built',
+        text: [
+          'The product site, with demo booking, checkout and contact forms that run as serverless functions. A Claude-powered assistant answers visitors from the site’s own content.',
+          'I also work on the interface of the dashboard itself: alerts, live charts, and maps on which a recorded survey can be played back.',
+        ],
+      },
+      {
+        title: 'Small limits that matter',
+        text: ['Each visitor can only send the assistant so many messages an hour, and the server only answers requests that come from the site. Prices are set on the server, and a test fails if they ever differ from the ones on the page.'],
+      },
+      {
+        title: 'Where it stands',
+        text: ['The website is live, and anyone can open the dashboard demo with sample data.'],
+      },
+    ],
+    link: { label: 'Try the live demo', href: 'https://demo.moontower.live' },
   },
 ];

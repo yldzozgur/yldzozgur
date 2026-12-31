@@ -3,7 +3,7 @@ title: "Parameterized queries are the only SQL injection fix that works. No exce
 description: "SQL injection persists because developers reach for string sanitization instead of parameterized queries. Here's why sanitization fails and how parameters work at the driver level."
 pubDate: 2024-07-25
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 SQL injection has been in the OWASP Top 10 for two decades. It's not there because it's exotic — it's there because the broken pattern is easy to write and the correct pattern requires understanding why it works, not just what to type.

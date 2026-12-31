@@ -3,7 +3,7 @@ title: "ESLint + Prettier in CI: enforcing style without arguments."
 description: "How to configure ESLint and Prettier to work together, and how to run them in CI so style violations block merges."
 pubDate: 2025-06-16
 tags: ["CI-CD", "Tooling"]
-draft: false
+draft: true
 ---
 
 Style discussions in code review waste time. ESLint and Prettier eliminate them by enforcing rules automatically. Running them in CI makes the rules mandatory.

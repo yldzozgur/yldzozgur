@@ -3,7 +3,7 @@ title: "React Router nested routes: the layout pattern that removes repeated cod
 description: "How to use nested routes in React Router v6 to share layouts across pages, eliminating duplicated navigation and wrapper components."
 pubDate: 2024-11-28
 tags: ["React"]
-draft: false
+draft: true
 ---
 
 Every multi-page React application has layouts: a navigation bar at the top, a sidebar, a footer, an authenticated wrapper. The naive approach repeats these in every page component. React Router's nested routes provide a better model: define the layout once, render child routes inside it, and let the router handle the composition.

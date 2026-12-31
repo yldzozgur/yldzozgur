@@ -3,7 +3,7 @@ title: "Server-sent events: one-way streaming without WebSocket complexity."
 description: "Server-sent events push data from server to client over a persistent HTTP connection. For many real-time use cases they're simpler and more appropriate than WebSockets."
 pubDate: 2026-05-11
 tags: ["HTTP", "JavaScript"]
-draft: false
+draft: true
 ---
 
 WebSockets get reached for whenever "real-time" comes up, but most real-time use cases only need data to flow one way: from server to client. Live notifications, progress updates, activity feeds, log streaming — all of these are server-to-client pushes. WebSockets add bidirectional complexity that these use cases don't need.

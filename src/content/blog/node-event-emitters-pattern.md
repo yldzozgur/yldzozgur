@@ -3,7 +3,7 @@ title: "Node event emitters: the pattern under half of the ecosystem."
 description: "EventEmitter is the backbone of Node.js streams, HTTP servers, and many popular packages. Understanding it makes the rest of Node.js click."
 pubDate: 2024-03-28
 tags: ["Node.js"]
-draft: false
+draft: true
 ---
 
 If you have used Node.js streams, the HTTP module, or many npm packages, you have used `EventEmitter` without necessarily knowing it. Streams emit `data` and `end`. HTTP servers emit `request`. The file watcher emits `change`. Understanding `EventEmitter` directly makes all of these easier to work with.

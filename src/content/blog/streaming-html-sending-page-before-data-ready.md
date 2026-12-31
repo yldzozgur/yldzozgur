@@ -3,7 +3,7 @@ title: "Streaming HTML: sending the page before all the data is ready."
 description: "How HTTP streaming works with React and Next.js, the role of Suspense boundaries, and why it improves Time to First Byte."
 pubDate: 2026-03-30
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Traditional server-rendered pages have a waterfall: the server waits for all data to load, renders the complete HTML, and sends it in one response. If one query takes 500ms, the browser waits 500ms before it sees anything. Streaming HTML sends the page in chunks as data becomes available.

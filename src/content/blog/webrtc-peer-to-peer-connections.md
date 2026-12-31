@@ -3,7 +3,7 @@ title: "WebRTC: peer-to-peer connections from the browser."
 description: "WebRTC enables direct browser-to-browser communication for video, audio, and data — without routing media through a server. Here's how the connection setup actually works."
 pubDate: 2026-04-30
 tags: ["WebRTC", "JavaScript"]
-draft: false
+draft: true
 ---
 
 WebRTC lets two browsers communicate directly with each other. Video, audio, and arbitrary data can flow peer-to-peer without passing through your application server. The result is lower latency and less server bandwidth — but the connection setup process is more involved than a typical HTTP request.

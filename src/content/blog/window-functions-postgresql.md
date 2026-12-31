@@ -3,7 +3,7 @@ title: "Window functions in PostgreSQL: running totals without a subquery."
 description: "Window functions compute values across rows related to the current row without collapsing them into groups. They're the clean solution to running totals, rankings, and row comparisons."
 pubDate: 2024-09-16
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 Before window functions, computing a running total or ranking in SQL required self-joins or correlated subqueries that were both slow and hard to read. Window functions express these computations directly, run efficiently, and don't collapse rows like GROUP BY does.

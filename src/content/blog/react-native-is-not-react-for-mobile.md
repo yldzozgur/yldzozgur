@@ -3,7 +3,7 @@ title: "React Native is not React for mobile. Here's what actually changes."
 description: "React Native shares React's component model but runs in a fundamentally different environment. The differences that trip up web developers most often."
 pubDate: 2025-01-27
 tags: ["React-Native", "Mobile"]
-draft: false
+draft: true
 ---
 
 ## Same model, different platform

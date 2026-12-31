@@ -3,7 +3,7 @@ title: "A JWT is three base64 strings. Here's what's actually inside yours."
 description: "Decode a real JWT and understand what each of the three parts contains, why they're base64url encoded, and what you can and cannot trust."
 pubDate: 2024-07-01
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 A JSON Web Token looks like random noise — three chunks of characters separated by dots. But it's completely readable. Every JWT you've ever issued can be decoded in seconds at jwt.io or with a one-liner in Node. Understanding what's inside changes how you think about authentication.

@@ -3,7 +3,7 @@ title: "HTTP/2 and HTTP/3: what changes for your app."
 description: "How HTTP/2 multiplexing and HTTP/3's QUIC transport improve performance, and what these protocol changes mean for your application design."
 pubDate: 2025-11-24
 tags: ["HTTP", "Performance"]
-draft: false
+draft: true
 ---
 
 HTTP/1.1 has been the web's backbone since 1997. HTTP/2 arrived in 2015 and HTTP/3 in 2022. Both address real bottlenecks in HTTP/1.1. Understanding the changes tells you which performance patterns are obsolete and which new capabilities to use.

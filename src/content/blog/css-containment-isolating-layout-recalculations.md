@@ -3,7 +3,7 @@ title: "CSS containment: the property that isolates layout recalculations."
 description: "How the CSS contain property works, what containment types exist, and how content-visibility accelerates rendering of off-screen content."
 pubDate: 2026-03-05
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 When you change a DOM element's size or content, the browser potentially needs to recalculate layout for the entire page -- because any element could affect any other. CSS containment lets you tell the browser that a subtree is isolated, so changes inside it can't affect anything outside.

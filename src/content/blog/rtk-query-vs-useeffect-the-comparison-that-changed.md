@@ -3,7 +3,7 @@ title: "RTK Query vs useEffect: the comparison that changed how I fetch data."
 description: "A side-by-side look at fetching data with useEffect versus RTK Query, and why the latter eliminates entire categories of bugs."
 pubDate: 2024-12-30
 tags: ["Redux", "RTK Query", "React"]
-draft: false
+draft: true
 ---
 
 ## The useEffect approach and its hidden costs

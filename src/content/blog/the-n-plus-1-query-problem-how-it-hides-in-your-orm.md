@@ -3,7 +3,7 @@ title: "The N+1 query problem: how it hides in your ORM."
 description: "What the N+1 query problem is, how ORMs generate it invisibly, and the techniques to detect and fix it before it hits production."
 pubDate: 2025-07-03
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 The N+1 query problem is one of the most common performance issues in database-backed applications. It is subtle because the code looks completely reasonable and the problem only becomes visible under load or with large datasets.

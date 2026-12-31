@@ -3,7 +3,7 @@ title: "Debugging React Native: the tools that actually tell you what's wrong."
 description: "A practical overview of the debugging tools available in React Native -- the built-in debugger, Flipper, React DevTools, and logging strategies that work in production."
 pubDate: 2025-02-27
 tags: ["React-Native", "Mobile", "Debugging"]
-draft: false
+draft: true
 ---
 
 ## The debugging landscape

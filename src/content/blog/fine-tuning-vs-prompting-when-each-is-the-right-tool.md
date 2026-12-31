@@ -3,7 +3,7 @@ title: "Fine-tuning vs prompting: when each one is the right tool."
 description: "What fine-tuning actually does, when it outperforms prompting, and when prompting is the better choice."
 pubDate: 2025-09-08
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 Fine-tuning and prompting are both ways to control LLM behavior. They work differently, cost differently, and are appropriate for different problems. Choosing between them without understanding the distinction leads to spending months fine-tuning when a better prompt would have worked, or writing elaborate prompts when fine-tuning would produce better results with less ongoing effort.

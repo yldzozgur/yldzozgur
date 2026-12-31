@@ -3,7 +3,7 @@ title: "Scaling WebSocket servers: why sticky sessions aren't the only answer."
 description: "WebSockets make horizontal scaling harder than stateless HTTP. Sticky sessions are the simple solution. Redis pub/sub is the scalable one. When each approach is right."
 pubDate: 2025-04-07
 tags: ["WebSocket", "Networking", "Architecture", "Backend"]
-draft: false
+draft: true
 ---
 
 ## The stateful scaling problem

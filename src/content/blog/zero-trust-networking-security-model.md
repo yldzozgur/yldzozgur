@@ -3,7 +3,7 @@ title: "Zero-trust networking: the security model that assumes breach."
 description: "What zero-trust means in practice, why the perimeter model failed, and the concrete controls that implement it."
 pubDate: 2026-02-09
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 The traditional network security model is built on a perimeter: everything inside the corporate network is trusted, everything outside is not. Once you're on the VPN, you can reach internal services. This model has two problems. First, once an attacker gets inside the perimeter -- through a phishing attack, a compromised endpoint, or a malicious insider -- they can move freely. Second, the perimeter itself has dissolved: employees work from home, services run in cloud providers, and SaaS tools live entirely outside any corporate network.

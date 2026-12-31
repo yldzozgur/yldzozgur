@@ -3,7 +3,7 @@ title: "Microphone permission on iOS: the request flow and the edge cases."
 description: "How iOS microphone permissions work, when the system dialog appears, what happens when users deny it, and how to handle all the states in a React Native app."
 pubDate: 2025-02-10
 tags: ["React-Native", "Mobile", "iOS"]
-draft: false
+draft: true
 ---
 
 ## iOS permissions are one-shot

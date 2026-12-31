@@ -3,7 +3,7 @@ title: "GraphQL vs REST: the actual tradeoff, not the hype."
 description: "A realistic comparison of GraphQL and REST covering over-fetching, type safety, tooling, caching, and when each approach wins."
 pubDate: 2025-11-06
 tags: ["REST-API", "GraphQL"]
-draft: false
+draft: true
 ---
 
 GraphQL was introduced as a solution to REST's over-fetching and under-fetching problems. It solved those problems and introduced new ones. The right choice depends on your specific situation, not on which technology is trending.

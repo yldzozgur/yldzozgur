@@ -3,7 +3,7 @@ title: "Multi-stage Docker builds: the technique that cuts image size by 60%."
 description: "Multi-stage builds compile or bundle your application in one stage and copy only the artifacts to a minimal production image, leaving build tools and dev dependencies behind."
 pubDate: 2024-10-17
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 A Node.js application's production image doesn't need TypeScript, webpack, test frameworks, or build tools. But a naive Dockerfile installs everything and leaves it all in the final image. Multi-stage builds let you use multiple `FROM` instructions, keeping build tools in early stages and copying only final artifacts to a minimal production image.

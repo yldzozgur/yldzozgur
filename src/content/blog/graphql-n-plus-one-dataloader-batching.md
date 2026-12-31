@@ -3,7 +3,7 @@ title: "The N+1 problem in GraphQL: DataLoader and the batching fix."
 description: "Every GraphQL resolver that fetches related data naively creates N+1 database queries. DataLoader solves this with batching and caching within a request."
 pubDate: 2026-05-25
 tags: ["GraphQL", "Performance"]
-draft: false
+draft: true
 ---
 
 The N+1 problem is one of the first performance issues you hit with GraphQL. It occurs when resolving a list of N items, and each item triggers an additional query to fetch related data — resulting in 1 query for the list and N queries for the relations, for a total of N+1.

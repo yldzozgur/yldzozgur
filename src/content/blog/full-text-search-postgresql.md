@@ -3,7 +3,7 @@ title: "Full-text search in PostgreSQL: no extra service required."
 description: "PostgreSQL's built-in full-text search uses tsvector and tsquery to support ranked, stemmed, stop-word-filtered search without adding Elasticsearch or another service."
 pubDate: 2024-09-23
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 Elasticsearch is often added to a stack for full-text search when PostgreSQL can handle the same use cases natively. For most applications — content search, product search, user search — PostgreSQL's tsvector/tsquery engine is sufficient, doesn't require another service to operate, and is transactionally consistent with your data.

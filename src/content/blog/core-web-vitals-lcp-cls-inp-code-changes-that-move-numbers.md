@@ -3,7 +3,7 @@ title: "Core Web Vitals: LCP, CLS, INP and the code changes that move the number
 description: "What each Core Web Vital measures, why it matters for user experience, and the specific code changes that improve each metric."
 pubDate: 2025-09-18
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 Core Web Vitals are three metrics that measure user experience: how fast the main content loads (LCP), how much the page shifts while loading (CLS), and how quickly the page responds to interaction (INP). They affect search ranking and, more importantly, actual user experience. These are the code changes that move the numbers.

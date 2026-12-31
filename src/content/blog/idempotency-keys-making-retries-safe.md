@@ -3,7 +3,7 @@ title: "Idempotency keys: making retries safe."
 description: "What idempotency keys are, why they matter for distributed systems, and how to implement them on both the client and server side."
 pubDate: 2025-07-10
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 Networks fail. Servers restart. Load balancers time out. When a client sends a request and does not receive a response, it cannot tell whether the server processed the request successfully or not. Without idempotency, retrying the request risks duplicating a side effect: charging a customer twice, sending two confirmation emails, creating two orders.

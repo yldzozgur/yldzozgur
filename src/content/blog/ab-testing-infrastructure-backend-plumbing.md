@@ -3,7 +3,7 @@ title: "A/B testing infrastructure: the backend plumbing for controlled experime
 description: "How to build reliable experiment assignment, the data pipeline for measuring results, and the guardrails that prevent experiments from breaking production."
 pubDate: 2026-02-16
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Running an A/B test sounds simple: show half your users version A and half version B, measure which converts better. The product concept is simple. The engineering required to do it reliably -- consistent assignment, accurate measurement, statistical validity, and safe rollout -- is not.

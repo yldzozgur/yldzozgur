@@ -3,7 +3,7 @@ title: "Write migrations that can run twice without breaking anything."
 description: "Idempotent migrations don't fail if they've already been applied. This property makes deployments safer and CI pipelines more reliable."
 pubDate: 2024-09-30
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 A migration that fails because it already ran is worse than no migration at all — it blocks deployments and requires manual intervention. Writing idempotent migrations (ones that produce the same result whether run once or ten times) eliminates an entire category of deployment failures.

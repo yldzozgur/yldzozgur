@@ -3,7 +3,7 @@ title: "Structured logs: why JSON beats printf in production."
 description: "What structured logging is, why plain text logs break down at scale, and how to implement structured logging in common languages."
 pubDate: 2025-07-14
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 Logs are the primary debugging tool for production systems. When something breaks at 2am, the log is what you have. The format of those logs determines whether you spend 5 minutes or 45 minutes finding the problem.

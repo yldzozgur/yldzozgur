@@ -3,7 +3,7 @@ title: "Context API performance: the provider pattern that doesn't re-render eve
 description: "Why Context causes unexpected re-renders, and how to structure your providers to limit re-renders to only the components that actually consume the changed value."
 pubDate: 2024-11-25
 tags: ["React"]
-draft: false
+draft: true
 ---
 
 Context is React's built-in way to share data across a component tree without prop drilling. It works well for data that changes infrequently. For data that changes often, naive Context usage causes every consumer to re-render whenever any part of the context value changes, even if that component only cares about a part that didn't change.

@@ -3,7 +3,7 @@ title: "Observability: logs, metrics, traces and how they differ."
 description: "The three pillars of observability -- logs, metrics, and distributed traces -- what each tells you, and how they work together."
 pubDate: 2025-12-11
 tags: ["DevOps", "Monitoring"]
-draft: false
+draft: true
 ---
 
 When something breaks in production, you need to answer three questions: what happened, how severe is it, and where in the system did it originate? Logs, metrics, and traces are three different tools for answering those questions, and they're most useful when you have all three.

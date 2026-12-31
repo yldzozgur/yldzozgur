@@ -3,7 +3,7 @@ title: "Never hardcode a secret. Here's how Node env variables actually work."
 description: "Environment variables are the standard way to configure Node.js applications without hardcoding secrets. Here's how they work end to end."
 pubDate: 2024-04-11
 tags: ["Node.js"]
-draft: false
+draft: true
 ---
 
 Hardcoding a database password, API key, or JWT secret in source code is one of the most common and consequential security mistakes. Environment variables are the standard solution. Here is how they actually work in Node.js.

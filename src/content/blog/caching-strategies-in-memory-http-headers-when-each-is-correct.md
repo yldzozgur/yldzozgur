@@ -3,7 +3,7 @@ title: "Caching strategies: in-memory, HTTP headers, and when each is correct."
 description: "A practical guide to the main caching layers available to web applications and the decision logic for choosing between them."
 pubDate: 2025-07-07
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 Caching is not one thing. It is a family of techniques that operate at different layers of the stack, with different invalidation models, different failure modes, and different costs. Picking the wrong layer for the job wastes effort. Picking the right one can cut infrastructure costs and latency simultaneously.

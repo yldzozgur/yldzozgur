@@ -15,6 +15,11 @@ export interface Project {
   id: string;
   name: string;
   short: string;
+  // Homepage: what it is, what I did, a few tools and the recording beside it.
+  what?: string;
+  did?: string;
+  tools?: string[];
+  close?: { video?: string; image?: string; alt: string; note?: string };
   summary: string;
   stack: string[];
   image?: string;
@@ -30,6 +35,10 @@ export const featured: Project[] = [
     id: 'wavedrone',
     name: 'WaveDrone Control',
     short: 'Web and iPhone apps for an autonomous survey boat.',
+    what: 'Survey boat control.',
+    did: 'I built the web app, iPhone app and Python gateway.',
+    tools: ['React', 'SwiftUI', 'Python', 'MAVLink'],
+    close: { video: 'close-wavedrone', alt: 'The boat’s survey track filling in on a map of a lake', note: 'A recorded survey, replayed in the Moontower dashboard.' },
     summary:
       'An operator plans a mission on a live map, watches the camera feeds, takes over with a joystick and edits vehicle parameters, from a browser or an iPhone. I built the React web app, the native SwiftUI app and the Python gateway that connects them to the boat, and tested it all with ArduPilot SITL.',
     stack: ['React', 'Vite', 'Mantine', 'Mapbox GL', 'SwiftUI', 'Python', 'FastAPI', 'MAVLink'],
@@ -42,9 +51,13 @@ export const featured: Project[] = [
   {
     id: 'harmonylens',
     name: 'HarmonyLens',
-    short: 'A device and iOS app that transcribe conversations.',
+    short: 'A device and iOS app for relationship coaching.',
+    what: 'Relationship coaching for couples.',
+    did: 'I built the device that sits in the room, the server behind it and the iPhone app.',
+    tools: ['React Native', 'Node.js', 'Raspberry Pi', 'Claude API'],
+    close: { video: 'close-harmonylens', alt: 'The app writing down a conversation as two people talk', note: 'The live transcript during a session.' },
     summary:
-      'A hardware device and an iOS app, in TestFlight beta. I built the Raspberry Pi unit with its camera, microphone and speaker, the Node.js server that streams video and audio from it, and the React Native app that transcribes a conversation, tells the speakers apart and replies out loud.',
+      'Relationship coaching for couples, with a hardware device and an iOS app in TestFlight beta. I built the Raspberry Pi unit with its camera, microphone and speaker, the Node.js server that streams video and audio from it, and the React Native app that transcribes a conversation, tells the speakers apart and replies out loud.',
     stack: ['React Native', 'Expo', 'Node.js', 'WebSocket', 'RTSP', 'Raspberry Pi', 'Deepgram', 'Claude API', 'ElevenLabs'],
     image: '/projects/harmonylens.webp',
     imageAlt: 'HarmonyLens home page with the iPhone app',
@@ -56,6 +69,10 @@ export const featured: Project[] = [
     id: 'ascendant',
     name: 'Ascendant AI',
     short: 'Drone manufacturer website with an AI assistant.',
+    what: 'A drone manufacturer’s website.',
+    did: 'I built the site, its AI assistant and its online orders.',
+    tools: ['Next.js', 'TypeScript', 'Claude API', 'Stripe'],
+    close: { image: '/projects/ascendant-close.webp', alt: 'Ascendant AI home page', note: 'The home page of ascndx.ai.' },
     summary:
       'The website of a drone engineering and manufacturing company. Visitors can ask the assistant, book a call, find locations on a map and pay for an order. Covered by Vitest and Playwright tests.',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Claude API', 'Cal.com', 'Stripe', 'Leaflet'],
@@ -63,11 +80,16 @@ export const featured: Project[] = [
     imageAlt: 'Ascendant AI home page',
     imageSize: [1440, 900],
     links: [{ label: 'ascndx.ai', href: 'https://ascndx.ai' }],
+    caseStudy: '/work/ascendant-ai',
   },
   {
     id: 'moontower',
     name: 'Moontower',
     short: 'Product website for fleet telemetry.',
+    what: 'Telemetry for machines in the field.',
+    did: 'I built the product website and work on the interface of its dashboard.',
+    tools: ['Next.js', 'TypeScript', 'Claude API', 'Stripe'],
+    close: { video: 'close-moontower', alt: 'Moontower dashboard with speed, temperature and a survey track', note: 'The dashboard, with sample data.' },
     summary:
       'The product site for a fleet telemetry platform, with a Claude-powered assistant, demo booking, checkout and serverless contact forms. I also work on the interface of its dashboard.',
     stack: ['Next.js', 'TypeScript', 'Claude API', 'Cal.com', 'Stripe', 'Vercel'],
@@ -78,6 +100,7 @@ export const featured: Project[] = [
       { label: 'Try the live demo', href: 'https://demo.moontower.live' },
       { label: 'moontower.live', href: 'https://moontower.live' },
     ],
+    caseStudy: '/work/moontower',
     clip: {
       name: 'dashboard',
       label: 'Recording of the Moontower dashboard: alerts, a survey track, battery and temperature charts',
@@ -181,6 +204,7 @@ export const jobs = [
     place: 'Austin, TX',
     years: '2025 – Present',
     dates: 'Feb 2025 – Present',
+    result: 'Built the web app, iPhone app and gateway for an autonomous survey boat.',
     points: [
       'Built WaveDrone Control, the web app, iOS app and Python gateway for an autonomous survey boat.',
       'Developed HarmonyLens, a hardware device and React Native app in TestFlight beta.',
@@ -194,6 +218,7 @@ export const jobs = [
     place: 'Austin, TX, remote',
     years: '2023 – 2025',
     dates: 'Nov 2023 – Feb 2025',
+    result: 'Built the role APIs of a point-of-sale platform that runs in production.',
     points: [
       'Built role-catalog REST APIs in Node.js, Express and PostgreSQL for a multi-tenant point-of-sale platform in production.',
       'Delivered employee and store dashboards in React and TypeScript.',
@@ -205,6 +230,7 @@ export const jobs = [
     place: 'Istanbul, Turkey',
     years: '2022 – 2023',
     dates: '2022 – 2023',
+    result: 'Built reports and integrations in SAP for a national retail chain.',
     points: ['Developed back-end ABAP reports, enhancements and integrations for a national retail chain.'],
   },
   {
@@ -213,6 +239,7 @@ export const jobs = [
     place: 'Istanbul, Turkey',
     years: '2021 – 2022',
     dates: '2021 – 2022',
+    result: 'Moved SAP changes from development to test to production.',
     points: ['Moved transports between development, test and production, managed users and roles, and monitored system health.'],
   },
 ];

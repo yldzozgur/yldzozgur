@@ -3,7 +3,7 @@ title: "Optional chaining saved me from 40 null checks. Here's how."
 description: "Optional chaining (?.) is not just shorter code. It changes how you navigate uncertain data structures."
 pubDate: 2024-01-11
 tags: ["JavaScript"]
-draft: false
+draft: true
 ---
 
 Before optional chaining, accessing a deeply nested property meant a chain of `&&` checks or a try/catch wrapped around property access. Neither is pleasant. Optional chaining (`?.`) solves this cleanly, and once you understand how it works you will use it constantly.

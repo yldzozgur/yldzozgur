@@ -3,7 +3,7 @@ title: "Running tests in CI: the job that catches what code review misses."
 description: "Why automated tests in CI catch bugs that code review doesn't, and how to structure a test job that provides real signal."
 pubDate: 2025-06-05
 tags: ["CI-CD", "Testing"]
-draft: false
+draft: true
 ---
 
 Code review is good at catching logic errors that are visible in the diff. It is bad at catching regressions in code that the PR does not touch. Tests in CI catch both. That asymmetry is why CI tests matter even on teams with rigorous review cultures.

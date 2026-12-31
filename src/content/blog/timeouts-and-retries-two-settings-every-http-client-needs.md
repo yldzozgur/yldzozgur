@@ -3,7 +3,7 @@ title: "Timeouts and retries: the two settings every HTTP client needs."
 description: "Why timeouts and retries are mandatory for any HTTP client in production, how to set them correctly, and how to avoid making things worse."
 pubDate: 2025-08-07
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 An HTTP client without timeouts will hang forever if the server stops responding. An HTTP client without retries will fail on transient network errors that would have resolved if the request had been sent again. These are not edge cases. They are the normal failure modes of network communication.

@@ -3,7 +3,7 @@ title: "useMemo and useCallback: the optimization you're probably adding too ear
 description: "What useMemo and useCallback actually do, when they help, and why adding them everywhere makes your code slower and harder to read."
 pubDate: 2024-11-14
 tags: ["React"]
-draft: false
+draft: true
 ---
 
 `useMemo` and `useCallback` are optimization hooks. They are not utilities you reach for by default. Adding them throughout a codebase without measuring first is a common pattern that adds overhead, complicates code, and in many cases makes performance worse.

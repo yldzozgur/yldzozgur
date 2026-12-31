@@ -3,7 +3,7 @@ title: "docker-compose for Node + MongoDB: local dev without installing anything
 description: "A complete docker-compose setup for a Node.js API and MongoDB that gives every developer an identical local environment without installing Node or MongoDB on their machine."
 pubDate: 2024-10-10
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 The promise of Docker for local development: every developer runs the same versions of every dependency, with no "works on my machine" problems. This is the complete setup for a Node.js API with MongoDB.

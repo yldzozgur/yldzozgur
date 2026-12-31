@@ -3,7 +3,7 @@ title: "DNS: the lookup chain and the TTL that affects your deploys."
 description: "How DNS resolution works step by step, what TTL means in practice, and why DNS propagation can hold up your deployments."
 pubDate: 2025-11-03
 tags: ["DevOps", "Networking"]
-draft: false
+draft: true
 ---
 
 DNS is the phone book of the internet. You ask for a hostname, you get an IP address. The lookup chain behind that simple exchange has multiple steps, caches at every level, and TTL values that directly affect how quickly your infrastructure changes take effect.

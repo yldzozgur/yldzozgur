@@ -3,7 +3,7 @@ title: "Cold starts: what causes the delay and how to reduce it."
 description: "What happens during a serverless cold start, why it adds latency, and practical techniques to minimize the impact."
 pubDate: 2025-06-26
 tags: ["Vercel", "Performance"]
-draft: false
+draft: true
 ---
 
 A cold start is the delay that happens when a serverless function runs for the first time after a period of inactivity. For functions that handle user-facing requests, this delay is a latency spike that users feel. Understanding what causes it leads directly to how to fix it.

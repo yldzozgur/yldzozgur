@@ -3,7 +3,7 @@ title: "Secrets in env variables: why .env is not enough and what to do instead.
 description: "Environment variables are better than hardcoding secrets, but .env files have real risks. Here's the threat model and the patterns that actually protect secrets in production."
 pubDate: 2024-08-01
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 Environment variables are universally recommended for secrets. Most tutorials stop there. But "use environment variables" is incomplete advice — a `.env` file committed to git, logged to stdout, or world-readable on a server is no better than hardcoding the secret. Understanding the actual threats helps you apply the right protections.

@@ -3,7 +3,7 @@ title: "JSONB columns: flexible schema without breaking your relational model."
 description: "PostgreSQL's JSONB type stores structured JSON with binary indexing and full operator support. It adds flexibility for variable attributes without requiring a document database."
 pubDate: 2024-09-19
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 PostgreSQL offers two JSON types: `json` (stored as text, validated) and `jsonb` (stored as binary, indexable, and with operator support). In practice, always use `jsonb`. The binary format enables indexing and faster reads at the cost of slightly slower writes — a trade most applications should accept.

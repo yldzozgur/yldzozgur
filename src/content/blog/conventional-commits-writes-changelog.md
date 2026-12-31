@@ -3,7 +3,7 @@ title: "Conventional commits: the format that writes your changelog automaticall
 description: "How the Conventional Commits specification works, how to enforce it with tooling, and how to generate changelogs automatically."
 pubDate: 2025-06-19
 tags: ["Git", "Tooling"]
-draft: false
+draft: true
 ---
 
 A changelog that nobody updates is useless. A changelog generated from commit messages is always current. Conventional Commits is the convention that makes that generation possible.

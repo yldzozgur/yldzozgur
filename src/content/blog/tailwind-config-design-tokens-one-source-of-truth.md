@@ -3,7 +3,7 @@ title: "tailwind.config design tokens: one source of truth for colors and spacin
 description: "How to extend Tailwind's config with custom design tokens so your brand colors, spacing scale, and typography are defined once and used everywhere."
 pubDate: 2025-01-23
 tags: ["Tailwind", "CSS"]
-draft: false
+draft: true
 ---
 
 ## Why design tokens matter

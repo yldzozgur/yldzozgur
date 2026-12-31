@@ -3,7 +3,7 @@ title: "REST constraints: the 3 that actually change how you write code."
 description: "REST has six architectural constraints. Three of them directly shape how you design endpoints and handle state. Here's what they mean in practice."
 pubDate: 2024-05-30
 tags: ["REST-API"]
-draft: false
+draft: true
 ---
 
 REST (Representational State Transfer) is an architectural style defined by a set of constraints. Roy Fielding defined six of them in his 2000 dissertation. Most discussions stop at the surface level â€” "use nouns in URLs" and "return JSON" â€” without explaining the constraints that actually change how you design and implement an API.

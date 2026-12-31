@@ -3,7 +3,7 @@ title: "The assertNever trick: catching missing switch cases at compile time."
 description: "assertNever is a one-function pattern that turns incomplete switch statements from runtime bugs into compile errors."
 pubDate: 2024-03-11
 tags: ["TypeScript"]
-draft: false
+draft: true
 ---
 
 When you switch over a union type, TypeScript does not automatically warn you if you miss a case. You can have a union with five variants and a switch with four cases, and TypeScript will not complain. The `assertNever` pattern fixes this.

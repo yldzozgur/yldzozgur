@@ -3,7 +3,7 @@ title: "Generics without the abstract nonsense. One real example."
 description: "Generics let functions and types work with any type while preserving type information. One practical example makes them concrete."
 pubDate: 2024-02-08
 tags: ["TypeScript"]
-draft: false
+draft: true
 ---
 
 Most explanations of generics start with containers — a `Box<T>` or a `Stack<T>`. These examples are pedagogically correct but too abstract. Let's start with a problem that actually appears in real code.

@@ -3,7 +3,7 @@ title: "useState anti-patterns that cause re-renders you can't explain."
 description: "The most common useState mistakes that create unnecessary re-renders, stale state, and bugs that are hard to trace back to their source."
 pubDate: 2024-11-07
 tags: ["React"]
-draft: false
+draft: true
 ---
 
 `useState` looks simple. Most problems with it come not from misunderstanding the API but from patterns that seem fine in isolation and create subtle bugs at scale.

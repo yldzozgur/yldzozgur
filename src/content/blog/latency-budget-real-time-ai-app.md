@@ -3,7 +3,7 @@ title: "Latency budget in a real-time AI app: where the milliseconds go."
 description: "How to break down end-to-end latency in a real-time AI application and identify which hops to optimize first."
 pubDate: 2025-05-15
 tags: ["AI", "WebSocket"]
-draft: false
+draft: true
 ---
 
 When a user sends a message and nothing happens for three seconds, that feels broken. But where did those three seconds go? Without measuring each segment of the request path, optimization is guesswork.

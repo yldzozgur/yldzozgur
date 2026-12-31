@@ -3,7 +3,7 @@ title: "Spread syntax does two different things depending on where you put it."
 description: "The ... syntax is used in two fundamentally different ways in JavaScript. Knowing the difference makes destructuring and function signatures clearer."
 pubDate: 2024-01-29
 tags: ["JavaScript"]
-draft: false
+draft: true
 ---
 
 The `...` syntax in JavaScript is called spread in some contexts and rest in others. They use the same punctuation but do opposite things. Understanding both is essential because the same three dots can mean "spread this out" or "collect these together."

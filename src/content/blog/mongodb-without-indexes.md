@@ -3,7 +3,7 @@ title: "MongoDB without indexes is a full collection scan every time."
 description: "Without the right indexes, every query MongoDB runs reads every document in the collection. Here's how indexes work, how to create them, and how to verify they're being used."
 pubDate: 2024-08-12
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 A query against an unindexed field in MongoDB examines every document in the collection. For a collection with 1 million documents, a query that returns one result still reads all 1 million. This is called a collection scan (COLLSCAN), and it's why apps that work fine during development become slow after launch — development databases have hundreds of documents; production has millions.

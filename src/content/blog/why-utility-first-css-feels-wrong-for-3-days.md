@@ -3,7 +3,7 @@ title: "Why utility-first CSS feels wrong for 3 days and right forever after."
 description: "The mental shift required to write Tailwind CSS, why HTML with long class strings looks like a mistake at first, and why it stops feeling that way."
 pubDate: 2025-01-13
 tags: ["Tailwind", "CSS"]
-draft: false
+draft: true
 ---
 
 ## The first reaction

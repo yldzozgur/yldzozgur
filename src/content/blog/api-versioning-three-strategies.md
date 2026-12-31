@@ -3,7 +3,7 @@ title: "API versioning: 3 strategies, 1 that doesn't create maintenance debt."
 description: "API versioning is how you change your API without breaking existing clients. Here are three common strategies, their trade-offs, and the one that scales without accumulating maintenance burden."
 pubDate: 2024-06-10
 tags: ["REST-API"]
-draft: false
+draft: true
 ---
 
 Once clients depend on your API, you can't change it without breaking them. Versioning is how you introduce breaking changes while keeping existing clients working. There are three common approaches, each with different trade-offs.

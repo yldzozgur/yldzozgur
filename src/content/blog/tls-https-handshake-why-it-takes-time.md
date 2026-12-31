@@ -3,7 +3,7 @@ title: "TLS/HTTPS: what happens in the handshake and why it takes time."
 description: "A step-by-step look at the TLS handshake, what each round trip accomplishes, and how TLS 1.3 and session resumption reduce the cost."
 pubDate: 2025-10-30
 tags: ["Security", "HTTP"]
-draft: false
+draft: true
 ---
 
 Every HTTPS connection starts with a TLS handshake before a single byte of application data is exchanged. Understanding the handshake explains why the first request to a new server has higher latency, and why improvements like TLS 1.3 and session resumption matter.

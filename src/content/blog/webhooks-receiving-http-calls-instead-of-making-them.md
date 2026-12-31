@@ -3,7 +3,7 @@ title: "Webhooks: receiving HTTP calls instead of making them."
 description: "How webhooks work, how to implement a secure receiver, and the operational challenges involved in handling them reliably."
 pubDate: 2025-07-31
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 Most integrations follow a pull model: your application calls an API, the API returns data, your application does something with it. Webhooks reverse this. The external service calls your application when something happens. You do not poll. You listen.

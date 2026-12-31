@@ -8,7 +8,7 @@ const project = (p: (typeof featured)[number]) =>
 
 export const facts = `
 BASICS
-${profile.name}, ${profile.title}, ${profile.location}. More than three years of professional experience. Authorized to work in the U.S. without visa sponsorship.
+${profile.name}, ${profile.title}, ${profile.location}. Five years of professional experience. Authorized to work in the U.S. without visa sponsorship.
 Email: ${profile.email}. Book a 30-minute call: ${profile.booking}. GitHub: ${profile.github}. LinkedIn: ${profile.linkedin}. Resume: ${profile.resume}
 
 JOBS
@@ -32,5 +32,5 @@ Free consultations: ${consultations.map((c) => `${c.org} (${c.topic})`).join('; 
 Recommendations: ${recommendations.map((r) => `“${r.text}” ${r.name}, ${r.about}`).join(' ')}
 
 WRITING (page: /writing)
-More than 250 short posts, mostly about TypeScript, Node.js, React and databases.
+A dozen short posts about WebSockets, speech and audio, PostgreSQL and TypeScript APIs.
 `.trim();

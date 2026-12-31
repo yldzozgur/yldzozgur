@@ -3,7 +3,7 @@ title: "Caching LLM responses: what to cache, what not to, and the key design."
 description: "A practical guide to caching LLM API responses, including what makes a good cache key and when caching backfires."
 pubDate: 2025-05-19
 tags: ["AI", "Caching"]
-draft: false
+draft: true
 ---
 
 LLM API calls are expensive and slow. Caching the responses seems obvious. But LLM outputs are non-deterministic, prompts include dynamic context, and users ask the same question in a hundred different ways. Naive caching rarely works. Thoughtful caching can cut costs by 40-60% on the right workloads.

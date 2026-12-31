@@ -3,7 +3,7 @@ title: "Font loading: the FOUT/FOIT problem and the CSS that fixes it."
 description: "Why web fonts cause layout shift and invisible text, and how font-display, preload, and size-adjust solve it."
 pubDate: 2026-03-02
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Web fonts improve typography but they introduce a race condition: the browser needs to render text before the font has downloaded. How it handles that race determines whether users see a flash of unstyled text (FOUT) or invisible text (FOIT) before the font arrives.

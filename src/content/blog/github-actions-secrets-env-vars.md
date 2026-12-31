@@ -3,7 +3,7 @@ title: "GitHub Actions secrets: env variables that don't end up in your logs."
 description: "How GitHub Actions secrets work, how to use them safely in workflows, and common patterns for managing sensitive configuration in CI."
 pubDate: 2025-06-12
 tags: ["CI-CD", "GitHub"]
-draft: false
+draft: true
 ---
 
 Hardcoding an API key in a workflow file is a fast path to a security incident. GitHub Actions has a secrets system that keeps sensitive values out of logs, out of the repository, and accessible only to authorized workflows.

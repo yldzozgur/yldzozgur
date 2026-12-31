@@ -3,7 +3,7 @@ title: "HTTP 200 is not always success. The status codes that make a difference.
 description: "Using 200 for everything is technically wrong and makes error handling harder for API consumers. Here are the status codes worth using and what each one communicates."
 pubDate: 2024-06-06
 tags: ["REST-API"]
-draft: false
+draft: true
 ---
 
 Some APIs return 200 for everything â€” successful responses, errors, even "not found" â€” and put the real status in the response body. This forces every client to parse the response body before knowing whether the request succeeded. HTTP already has a mechanism for this: the status code. Use it.

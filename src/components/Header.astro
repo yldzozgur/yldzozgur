@@ -1,42 +1,90 @@
 ---
+import { profile } from '@/data/site';
 interface Props {
-  overlay?: boolean;
+  home?: boolean;
 }
-const { overlay = false } = Astro.props;
+const { home = false } = Astro.props;
 const { pathname } = Astro.url;
+// On the homepage the line follows the section on screen, elsewhere it marks the current page.
 const items = [
-  { href: '/work', label: 'Work' },
-  { href: '/about', label: 'About' },
-  { href: '/volunteering', label: 'Volunteering' },
-  { href: '/writing', label: 'Writing' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/work', label: 'Work', section: 'work' },
+  { href: '/about', label: 'About', section: 'experience' },
+  { href: '/volunteering', label: 'Volunteering', section: 'volunteering' },
+  { href: '/writing', label: 'Writing', section: 'writing' },
+  { href: '#contact', label: 'Contact', section: 'contact' },
 ];
 ---
 
-<header class:list={['site-header', { overlay }]}>
-  <div class="wide header-inner">
-    <a href="/" class="brand" aria-label="Ozgur Yildiz, home">OY</a>
-    <nav aria-label="Primary">
+<header class="site-header">
+  <div class="wide bar">
+    <a href="/" class="brand">{profile.name}</a>
+    <nav id="site-nav" aria-label="Primary" data-spy={home ? '' : undefined}>
       {items.map((i) => (
-        <a href={i.href} aria-current={pathname.startsWith(i.href) ? 'page' : undefined}>{i.label}</a>
+        <a href={i.href} data-section={i.section} aria-current={pathname.startsWith(i.href) ? 'page' : undefined}>{i.label}</a>
       ))}
     </nav>
+    <a class="btn signal call" href={profile.booking}>Book a call</a>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="a" d="M4 8h16" /><path class="b" d="M4 16h16" /></svg>
+    </button>
   </div>
 </header>
 
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const menu = document.getElementById('menu')!;
+  const nav = document.getElementById('site-nav')!;
+  const setOpen = (open: boolean) => {
+    menu.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('open', open);
+  };
+  menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && header.classList.contains('open')) {
+      setOpen(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (!header.contains(event.target as Node)) setOpen(false);
+  });
+
+  if (nav.dataset.spy !== undefined) {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a')];
+    const watch = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        links.find((a) => a.dataset.section === target.id)?.classList.toggle('here', isIntersecting);
+      }
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    for (const a of links) {
+      const section = document.getElementById(a.dataset.section!);
+      if (section) watch.observe(section);
+    }
+  }
+</script>
+
 <style>
-  .site-header { position: relative; z-index: 5; }
-  .site-header.overlay { position: absolute; inset: 0 0 auto; }
-  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
-  .brand { font-family: var(--font-display); font-weight: var(--brand-weight); font-size: 1.75rem; letter-spacing: -0.06em; line-height: 1; color: var(--ink); }
-  nav { display: flex; gap: clamp(1rem, 3vw, 2.5rem); }
-  nav a { color: var(--ink); font-weight: 500; padding-block: 0.6rem; }
-  a:hover, nav a[aria-current] { color: var(--accent); border-bottom-color: transparent; }
-  .overlay .brand { display: none; }
-  .overlay .header-inner { justify-content: flex-end; }
-  @media (max-width: 860px) { .overlay .header-inner { justify-content: center; } }
-  @media (max-width: 480px) {
-    nav { gap: 0.8rem; }
-    nav a { font-size: 0.9rem; }
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--border); }
+  .bar { display: flex; align-items: center; gap: clamp(1rem, 2.6vw, 2.25rem); height: var(--header); }
+  .brand { margin-right: auto; font-weight: 600; font-size: 1.125rem; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
+  nav { display: flex; gap: clamp(1rem, 2.4vw, 2rem); }
+  nav a { position: relative; padding-block: 0.6rem; border: 0; color: var(--ink); font-size: 1rem; }
+  nav a::after { content: ''; position: absolute; inset: auto 0 0.3rem; height: 2px; background: var(--signal); transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease; }
+  nav a:hover::after { background: var(--ink); transform: scaleX(1); }
+  nav a[aria-current]::after, nav a.here::after { background: var(--signal); transform: scaleX(1); }
+  .call { min-height: 2.6rem; padding: 0.5rem 1rem; font-size: 1rem; white-space: nowrap; }
+  #menu { display: none; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.7rem; border: 0; background: none; color: var(--ink); cursor: pointer; }
+  #menu path { fill: none; stroke: currentColor; stroke-width: 2; transform-origin: 12px 12px; transition: transform 0.2s ease; }
+  .open #menu .a { transform: translateY(4px) rotate(45deg); }
+  .open #menu .b { transform: translateY(-4px) rotate(-45deg); }
+  @media (max-width: 820px) {
+    #menu { display: grid; }
+    .bar { gap: 0.75rem; }
+    nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; gap: 0; padding: 0.5rem var(--gutter) 1.25rem; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .open nav { display: flex; }
+    nav a { padding-block: 0.85rem; border-bottom: 1px solid var(--border); font-size: 1.25rem; font-weight: 600; }
+    nav a:last-child { border: 0; }
+    nav a::after { inset: auto auto 0.6rem 0; width: 2rem; }
   }
 </style>

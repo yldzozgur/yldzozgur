@@ -3,7 +3,7 @@ title: "Mongoose validators: catching bad data before it reaches the database."
 description: "Mongoose schema validation runs before writes and can be customized beyond built-in types. Here's how built-in, custom, and async validators work and when to use each."
 pubDate: 2024-08-08
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 MongoDB accepts any document you send it. That flexibility is useful, but it means an application that doesn't validate input can store malformed data that causes errors later — in queries that assume a specific shape, in code that expects an email to be an email, or in reports that can't compute totals because a price field contains a string.

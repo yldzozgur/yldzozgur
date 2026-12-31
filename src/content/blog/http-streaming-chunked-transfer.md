@@ -3,7 +3,7 @@ title: "HTTP streaming: chunked transfer and what it enables."
 description: "Chunked transfer encoding lets servers send response data before they know the total size. Here's how it works and what patterns it unlocks."
 pubDate: 2026-05-18
 tags: ["HTTP", "Node.js"]
-draft: false
+draft: true
 ---
 
 A standard HTTP response sends a `Content-Length` header telling the client how many bytes to expect. This requires the server to know the full response size before sending anything. Chunked transfer encoding removes that requirement — the server can start sending data and keep sending until it's done, without knowing the total size upfront.

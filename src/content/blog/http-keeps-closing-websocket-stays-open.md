@@ -3,7 +3,7 @@ title: "HTTP keeps closing. WebSocket stays open. Here's why that changes everyt
 description: "The fundamental difference between HTTP's request-response model and WebSocket's persistent connection, and why persistent connections unlock real-time applications."
 pubDate: 2025-03-10
 tags: ["WebSocket", "Networking"]
-draft: false
+draft: true
 ---
 
 ## How HTTP works

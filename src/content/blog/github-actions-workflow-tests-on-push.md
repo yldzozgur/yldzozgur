@@ -3,7 +3,7 @@ title: "GitHub Actions: the workflow file that runs your tests on every push."
 description: "How to write a GitHub Actions workflow that runs your test suite on every push and pull request."
 pubDate: 2025-06-02
 tags: ["CI-CD", "GitHub"]
-draft: false
+draft: true
 ---
 
 GitHub Actions turns your repository into a CI system with no external services required. A YAML file in `.github/workflows/` is all it takes to run tests on every push.

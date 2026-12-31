@@ -3,7 +3,7 @@ title: "Closures are not magic. One example that makes them click forever."
 description: "Closures are the mechanism behind half of JavaScript's patterns. One concrete example explains them permanently."
 pubDate: 2024-01-15
 tags: ["JavaScript"]
-draft: false
+draft: true
 ---
 
 Every JavaScript developer has read a definition of closures. Something like: "a closure is a function that has access to its outer function's scope even after the outer function has returned." That definition is accurate and completely useless for building intuition.

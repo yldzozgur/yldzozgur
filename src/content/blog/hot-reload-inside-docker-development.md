@@ -3,7 +3,7 @@ title: "Hot reload inside Docker: keeping development fast."
 description: "How to get file-watching and hot module replacement working inside a Docker container using bind mounts, so you keep the benefits of containerization without losing developer speed."
 pubDate: 2024-10-24
 tags: ["Docker"]
-draft: false
+draft: true
 ---
 
 Running your development environment inside Docker is appealing for consistency, but the first thing developers notice is that hot reload stops working. You edit a file, nothing happens. You have to rebuild the image or restart the container manually. This defeats the purpose.

@@ -3,7 +3,7 @@ title: "Map and Set exist for a reason. Here's when arrays are the wrong choice.
 description: "Arrays are the default collection in JavaScript, but Map and Set are more correct for specific use cases. Here's when and why."
 pubDate: 2024-01-22
 tags: ["JavaScript"]
-draft: false
+draft: true
 ---
 
 Most JavaScript code reaches for arrays and plain objects by default. For many problems that is fine. But `Map` and `Set` exist because arrays and objects are genuinely wrong for some use cases, not just inefficient.

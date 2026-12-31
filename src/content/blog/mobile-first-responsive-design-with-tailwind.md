@@ -3,7 +3,7 @@ title: "Mobile-first responsive design with Tailwind: the breakpoints that matte
 description: "How Tailwind's breakpoint system works, why mobile-first means unprefixed classes apply to small screens, and which breakpoints to actually use."
 pubDate: 2025-01-16
 tags: ["Tailwind", "CSS", "Responsive Design"]
-draft: false
+draft: true
 ---
 
 ## Mobile-first means start small

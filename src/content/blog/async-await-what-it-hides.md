@@ -3,7 +3,7 @@ title: "You're using async/await without knowing what it hides."
 description: "async/await is syntactic sugar over Promises. Understanding what it compiles to explains every confusing behavior."
 pubDate: 2024-01-04
 tags: ["JavaScript"]
-draft: false
+draft: true
 ---
 
 `async/await` made asynchronous JavaScript readable. It also made it easy to write code that looks synchronous but has asynchronous footguns hidden inside. Most of those footguns come from not knowing what `async/await` actually compiles to.

@@ -3,7 +3,7 @@ title: "Database transactions: what ACID actually guarantees."
 description: "What ACID properties mean in practice, with concrete examples of what breaks when each guarantee is violated."
 pubDate: 2025-07-28
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 ACID is one of those acronyms that appears in every database tutorial but is rarely explained in terms of what actually happens to your data. Atomicity, Consistency, Isolation, Durability. Each property prevents a specific class of data corruption. Understanding what they guarantee tells you what you can rely on and what you cannot.

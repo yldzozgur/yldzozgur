@@ -3,7 +3,7 @@ title: "Health check endpoints: what belongs in them."
 description: "What health check endpoints should verify, the difference between liveness and readiness, and how to implement them correctly."
 pubDate: 2025-07-17
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 Every service that runs in a container orchestration platform needs health check endpoints. Kubernetes, ECS, and load balancers call these endpoints to decide whether to send traffic to an instance. A bad health check causes unnecessary restarts or, worse, routes traffic to broken instances.

@@ -3,7 +3,7 @@ title: "RAG: retrieval-augmented generation without the buzzwords."
 description: "What RAG is, how the pipeline works step by step, and when it is the right architecture for an LLM application."
 pubDate: 2025-08-21
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 RAG is a pattern for giving a language model access to information it was not trained on. The name is dense but the idea is simple: before generating a response, retrieve relevant documents and include them in the prompt. The model answers based on what it retrieved, not just what it learned during training.

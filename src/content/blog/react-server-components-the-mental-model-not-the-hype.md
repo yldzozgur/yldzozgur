@@ -3,7 +3,7 @@ title: "React Server Components: the mental model, not the hype."
 description: "What React Server Components actually are, how they differ from client components, and when to use each one."
 pubDate: 2025-10-02
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 React Server Components (RSC) arrived with significant hype and an equal amount of confusion. The confusion mostly comes from conflating them with server-side rendering, which they are not, and from unclear mental models about what "server" and "client" mean in this context.

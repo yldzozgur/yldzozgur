@@ -3,7 +3,7 @@ title: "Redis for session storage: faster than a database for ephemeral data."
 description: "Why Redis is a better session store than a relational database, how to set it up, and what operational concerns to keep in mind."
 pubDate: 2025-08-11
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 Sessions are the mechanism web applications use to maintain state across stateless HTTP requests. Every authenticated request needs to verify who the user is and what they are allowed to do. Where that session data lives affects every request's latency.

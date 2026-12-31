@@ -3,7 +3,7 @@ title: "require() vs import: they look the same and work completely differently.
 description: "CommonJS require() and ES module import are not interchangeable. Understanding the difference explains module compatibility issues and bundler behavior."
 pubDate: 2024-03-25
 tags: ["JavaScript", "Node.js"]
-draft: false
+draft: true
 ---
 
 `require()` and `import` both load modules, but they are different systems with different semantics. Mixing them incorrectly causes some of the most confusing errors in Node.js and bundled applications.

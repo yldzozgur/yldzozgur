@@ -3,7 +3,7 @@ title: "Relational modeling: when to normalize and when to stop."
 description: "Normalization removes redundancy but adds joins. The practical question is which normal form your schema should target and when denormalization is the right engineering tradeoff."
 pubDate: 2024-09-05
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 Normalization is taught as a virtue — the more normal forms you satisfy, the better your schema. In practice, fully normalized schemas can be slower to query and harder to work with. Understanding what each normal form actually eliminates helps you decide where to stop.

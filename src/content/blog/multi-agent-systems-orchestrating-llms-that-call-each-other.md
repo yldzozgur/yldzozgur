@@ -3,7 +3,7 @@ title: "Multi-agent systems: orchestrating LLMs that call each other."
 description: "What multi-agent LLM systems are, the patterns for structuring them, and the practical challenges of building reliable agent pipelines."
 pubDate: 2025-08-28
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 A single LLM call handles a bounded task: answer a question, summarize a document, generate code. Complex workflows exceed what a single call can do well - not because of context limits, but because they require multiple distinct capabilities, parallel execution, iterative refinement, or specialized models for different subtasks. Multi-agent systems address this by composing multiple LLM calls into a coordinated pipeline.

@@ -6,7 +6,8 @@ import { caseStudies } from '@/data/caseStudies';
 
 export const getStaticPaths = () => caseStudies.map((study) => ({ params: { slug: study.slug }, props: { study } }));
 const { study } = Astro.props;
-const other = caseStudies.find((c) => c.slug !== study.slug)!;
+const other = caseStudies[(caseStudies.indexOf(caseStudies.find((c) => c.slug === study.slug)!) + 1) % caseStudies.length];
+const shot = `shot-${study.slug.split('-')[0]}`;
 ---
 
 <BaseLayout title={`${study.name} | Ozgur Yildiz`} description={study.intro} image={study.image}>
@@ -15,7 +16,9 @@ const other = caseStudies.find((c) => c.slug !== study.slug)!;
       <h1>{study.name}</h1>
       <p>{study.intro}</p>
     </header>
-    <div class="wide"><img class="lead" src={study.image} alt={study.imageAlt} width={study.imageSize[0]} height={study.imageSize[1]} /></div>
+    <div class="wide lead" style={`--shot: ${shot}`}>
+      {study.clip ? <Clip {...study.clip} /> : <img src={study.image} alt={study.imageAlt} width={study.imageSize[0]} height={study.imageSize[1]} />}
+    </div>
 
     <div class="wide body">
       <dl>
@@ -34,7 +37,7 @@ const other = caseStudies.find((c) => c.slug !== study.slug)!;
                 ))}
               </ol>
             )}
-            {i === 1 && study.clip && <div class="clip"><Clip {...study.clip} /></div>}
+            {i === 1 && study.clip && <img class="photo" src={study.image} alt={study.imageAlt} width={study.imageSize[0]} height={study.imageSize[1]} loading="lazy" />}
           </>
         ))}
         <p class="next">Next: <a href={`/work/${other.slug}`}>{other.name} <Arrow /></a></p>
@@ -46,10 +49,11 @@ const other = caseStudies.find((c) => c.slug !== study.slug)!;
 <style>
   .head { padding-block: 4rem 2.5rem; }
   .head p { max-width: 40rem; margin-top: 1rem; font-size: 1.375rem; line-height: 1.45; color: var(--ink); }
-  .lead { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 62%; border-radius: var(--radius); }
+  .lead :global(video), .lead img { view-transition-name: var(--shot); }
+  .lead img, .photo { display: block; width: 100%; height: auto; border: 1px solid var(--border-strong); border-radius: var(--radius); }
   .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); padding-top: 3.5rem; }
   dl > div { padding-block: 0.9rem; border-top: 1px solid var(--border-strong); }
-  dt { font-weight: 500; }
+  dt { font-weight: 600; }
   dd { color: var(--ink-muted); }
   .text { max-width: 44rem; }
   .text h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-top: 3rem; }
@@ -58,17 +62,16 @@ const other = caseStudies.find((c) => c.slug !== study.slug)!;
   .flow { list-style: none; display: flex; margin-top: 2rem; }
   .flow li { display: flex; flex: 1 1 0; align-items: center; }
   .flow li:last-child { flex-grow: 0.72; }
-  .flow div { flex: 1; align-self: stretch; padding: 1rem; background: var(--bg-soft); border-radius: var(--radius-sm); }
+  .flow div { flex: 1; align-self: stretch; padding: 1rem; border: 1px solid var(--border-strong); border-radius: var(--radius); }
   .flow strong, .flow span { display: block; }
   .flow span { font-size: 0.9375rem; line-height: 1.4; margin-top: 0.25rem; color: var(--ink-muted); }
-  .flow em { flex: none; padding: 0 0.6rem 0.2rem; margin-inline: 0.3rem; font-style: normal; font-size: 0.8125rem; border-bottom: 2px solid var(--accent); }
-  .clip { margin-top: 2.5rem; }
+  .flow em { flex: none; padding: 0 0.6rem 0.2rem; margin-inline: 0.3rem; font: 400 0.75rem/1.5 var(--font-mono); border-bottom: 1px solid var(--ink); }
+  .photo { margin-top: 2.5rem; }
   .text .next { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-strong); }
   @media (max-width: 860px) {
     .body { grid-template-columns: minmax(0, 1fr); }
-    .lead { aspect-ratio: 4 / 3; }
     .flow { flex-direction: column; }
     .flow li { flex-direction: column; align-items: stretch; }
-    .flow em { align-self: flex-start; margin: 0 0 0 1rem; padding: 0.6rem 0.8rem; border: 0; border-left: 2px solid var(--accent); }
+    .flow em { align-self: flex-start; margin: 0 0 0 1rem; padding: 0.6rem 0.8rem; border: 0; border-left: 1px solid var(--ink); }
   }
 </style>

@@ -3,7 +3,7 @@ title: "The TypeScript pattern that made me stop using any everywhere."
 description: "unknown is the type-safe alternative to any. Combined with type guards, it handles dynamic data without sacrificing type safety."
 pubDate: 2024-03-21
 tags: ["TypeScript"]
-draft: false
+draft: true
 ---
 
 `any` is the escape hatch in TypeScript. It disables type checking for a value and everything that flows from it. It spreads: once something is `any`, accessing its properties gives you more `any`. It is infectious, and once it gets into your codebase it is hard to contain.

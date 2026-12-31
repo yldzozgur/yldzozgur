@@ -3,7 +3,7 @@ title: "Why setTimeout(fn, 0) doesn't run immediately."
 description: "setTimeout with a zero delay is not immediate. Understanding why requires understanding the event loop."
 pubDate: 2024-01-18
 tags: ["JavaScript"]
-draft: false
+draft: true
 ---
 
 ```js

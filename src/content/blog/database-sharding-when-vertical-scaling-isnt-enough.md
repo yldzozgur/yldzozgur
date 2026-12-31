@@ -3,7 +3,7 @@ title: "Database sharding: when vertical scaling isn't enough."
 description: "Sharding partitions data across multiple database instances. Here's how the partitioning strategies work and what operational complexity they introduce."
 pubDate: 2026-06-04
 tags: ["Databases", "Architecture"]
-draft: false
+draft: true
 ---
 
 Most databases can be scaled vertically — larger instance, more CPU, more RAM, faster storage — and this works well up to a point. Sharding is what happens after that point: splitting data across multiple database instances so that no single instance holds the entire dataset.

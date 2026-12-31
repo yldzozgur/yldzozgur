@@ -1,0 +1,107 @@
+---
+import Arrow from '@/components/Arrow.astro';
+import { featured } from '@/data/site';
+---
+
+<section id="work" class="wide projects">
+  <h2>Selected work</h2>
+  <div class="track">
+    {featured.map((p, i) => (
+      <article class:list={['project', { on: i === 0 }]} data-project style={`--shot: shot-${p.id}`}>
+        <div class="media">
+          <div class="shot">
+            {p.close!.video ? (
+              <video poster={`/videos/${p.close!.video}.webp`} width="1096" height="640" muted loop playsinline preload="none" aria-label={p.close!.alt}>
+                <source src={`/videos/${p.close!.video}.webm`} type="video/webm" />
+                <source src={`/videos/${p.close!.video}.mp4`} type="video/mp4" />
+              </video>
+            ) : <img src={p.close!.image} alt={p.close!.alt} width="1440" height="840" loading="lazy" />}
+          </div>
+          <div class="under">
+            <p>{p.close!.note}</p>
+            {p.close!.video && <button type="button" class="stop">Pause</button>}
+          </div>
+        </div>
+        <div class="text">
+          <h3><a href={p.caseStudy}>{p.name}</a></h3>
+          <p class="what"><strong>{p.what}</strong> {p.did}</p>
+          <p class="mono tools">{p.tools!.join(' · ')}</p>
+          <p><a class="go" href={p.caseStudy} aria-label={`How I built ${p.name}`}>How I built it <Arrow /></a></p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="rest"><a class="go" href="/work">All projects <Arrow /></a></p>
+</section>
+
+<script>
+  const projects = [...document.querySelectorAll<HTMLElement>('[data-project]')];
+  const desktop = matchMedia('(min-width: 821px)');
+  let running = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const onScreen = new Set<Element>();
+  let active = projects[0];
+
+  function sync() {
+    for (const p of projects) {
+      p.classList.toggle('on', p === active);
+      const video = p.querySelector('video');
+      if (!video) continue;
+      const play = running && onScreen.has(p) && (!desktop.matches || p === active);
+      if (play) video.play().catch(() => {});
+      else video.pause();
+      p.querySelector('.stop')!.textContent = running ? 'Pause' : 'Play';
+    }
+  }
+  // Which project's words are in the middle of the screen
+  const middle = new IntersectionObserver((entries) => {
+    for (const entry of entries) if (entry.isIntersecting) active = entry.target.closest<HTMLElement>('[data-project]')!;
+    sync();
+  }, { rootMargin: '-50% 0px -49% 0px' });
+  const near = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const p = entry.target.closest('[data-project]')!;
+      if (entry.isIntersecting) onScreen.add(p);
+      else onScreen.delete(p);
+    }
+    sync();
+  }, { threshold: 0.2 });
+  for (const p of projects) {
+    middle.observe(p.querySelector('.text')!);
+    near.observe(p.querySelector('.shot')!);
+    p.querySelector('.stop')?.addEventListener('click', () => {
+      running = !running;
+      sync();
+    });
+  }
+  desktop.addEventListener('change', sync);
+</script>
+
+<style>
+  h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
+  h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+  h3 a { color: inherit; }
+  .what { margin-top: 1rem; max-width: 27rem; font-size: 1.1875rem; }
+  .what strong { display: block; }
+  .tools { margin: 1rem 0 1.5rem; }
+  .shot { border: 1px solid var(--border-strong); border-radius: var(--radius); overflow: hidden; background: var(--bg-soft); }
+  .on .shot { view-transition-name: var(--shot); }
+  .shot video, .shot img { display: block; width: 100%; height: auto; aspect-ratio: 1096 / 640; object-fit: cover; object-position: top; }
+  .under { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.75rem; font-size: 0.9375rem; }
+  .stop { padding: 0.6rem 0; border: 0; background: none; color: var(--ink); font: 400 0.8125rem/1.4 var(--font-mono); text-decoration: underline; text-underline-offset: 0.3em; cursor: pointer; }
+
+  @media (min-width: 821px) {
+    /* Every screen shares one sticky column, so only the words appear to move. */
+    .track { --stage: min(84vh, 44rem); display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); }
+    .project { display: contents; }
+    .text, .media { display: flex; flex-direction: column; justify-content: center; height: var(--stage); }
+    .text { grid-column: 1; }
+    .media { grid-column: 2; grid-row: 1 / span 4; position: sticky; top: calc((100vh + var(--header) - var(--stage)) / 2); opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s 0.45s; }
+    .on .media { opacity: 1; visibility: visible; transition: opacity 0.45s ease, visibility 0s; }
+  }
+  @media (max-width: 820px) {
+    .project { display: block; margin-top: 2rem; }
+    .project + .project { margin-top: 3.5rem; }
+    .text { margin-top: 0.75rem; }
+    .rest { margin-top: 3rem; }
+  }
+</style>

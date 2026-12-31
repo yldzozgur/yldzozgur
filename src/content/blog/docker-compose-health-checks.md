@@ -3,7 +3,7 @@ title: "Health checks in docker-compose: making containers wait for each other."
 description: "How to use healthcheck and condition: service_healthy to ensure dependent containers only start after their dependencies are actually ready, not just running."
 pubDate: 2024-10-28
 tags: ["Docker"]
-draft: false
+draft: true
 ---
 
 `depends_on` in docker-compose does not do what most people expect. It ensures containers start in order, but it does not wait for a container to be ready before starting the next one. A database container that appears "running" may still be initializing. Your API container starts, tries to connect, fails, and crashes.

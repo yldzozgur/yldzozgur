@@ -3,7 +3,7 @@ title: "Database connections in serverless: the problem and the solutions."
 description: "Why traditional database connection pooling breaks in serverless environments, and the patterns that actually work."
 pubDate: 2025-10-13
 tags: ["PostgreSQL", "Vercel"]
-draft: false
+draft: true
 ---
 
 PostgreSQL connections are expensive. Each one is a forked OS process on the database server, consuming memory and file descriptors. Traditional applications manage a small pool of connections and reuse them. Serverless functions break this model in a specific and painful way.

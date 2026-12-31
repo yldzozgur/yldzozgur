@@ -3,7 +3,7 @@ title: "React's core model: UI as a function of state. Everything follows from t
 description: "The single idea behind React's design: UI = f(state). Once you internalize this, useState, re-renders, and component composition all make sense as consequences of one principle."
 pubDate: 2024-11-04
 tags: ["React"]
-draft: false
+draft: true
 ---
 
 React's documentation has grown large, but the entire framework is built on one idea: **UI is a function of state**. Write it as `UI = f(state)`. If you understand this fully, the rest of React's behavior becomes predictable instead of surprising.

@@ -3,7 +3,7 @@ title: "Full-text search: when PostgreSQL is enough and when it isn't."
 description: "How PostgreSQL full-text search works, its real limitations, and what Elasticsearch and Typesense add that PostgreSQL can't."
 pubDate: 2026-02-19
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 Adding search to an application usually starts with the simplest thing: a `LIKE` query. Then you discover `LIKE '%term%'` can't use an index and scans the entire table. Then you learn about PostgreSQL's full-text search. Then you realize you need fuzzy matching, facets, and sub-100ms response times. The question is: where does PostgreSQL's full-text capability end?

@@ -3,7 +3,7 @@ title: "Schema versioning in MongoDB: migrations without downtime."
 description: "MongoDB's flexible schema doesn't eliminate the need for migrations — it changes how you do them. Here's the lazy migration pattern that updates documents without a big-bang script."
 pubDate: 2024-08-26
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 The common assumption is that MongoDB's schemaless nature means you never have to think about migrations. In practice, applications evolve, and data that was stored in one shape needs to be read in another. The difference from relational databases is that MongoDB lets you handle this gradually rather than with a blocking ALTER TABLE statement.

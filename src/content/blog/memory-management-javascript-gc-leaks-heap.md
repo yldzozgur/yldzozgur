@@ -3,7 +3,7 @@ title: "Memory management in JavaScript: GC, leaks, and the heap snapshot."
 description: "How JavaScript's garbage collector works, what causes memory leaks, and how to find them with a heap snapshot in Chrome DevTools."
 pubDate: 2026-01-22
 tags: ["Architecture"]
-draft: false
+draft: true
 ---
 
 JavaScript manages memory automatically. You allocate objects and the garbage collector frees them when they're no longer reachable. But "automatic" doesn't mean "perfect." Memory leaks in JavaScript are real, they happen in production, and they're subtle enough that most developers don't realize they've written one.

@@ -3,7 +3,7 @@ title: "Rate limiting without a third-party service: the pattern that holds up."
 description: "You don't need Redis or an external service to rate limit a Node.js API. Here's the in-process pattern that works for single-instance apps and the point where you need to upgrade."
 pubDate: 2024-05-23
 tags: ["Express", "Node.js"]
-draft: false
+draft: true
 ---
 
 Rate limiting prevents a single client from overwhelming your API with requests. The simplest implementation stores request counts in memory inside your process. For single-instance Node.js apps, this is completely sufficient and requires no external dependencies.

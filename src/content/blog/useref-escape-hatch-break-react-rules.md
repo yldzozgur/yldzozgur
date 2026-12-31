@@ -3,7 +3,7 @@ title: "useRef: the escape hatch that lets you break React's rules safely."
 description: "What useRef is for beyond DOM access, when to use it instead of useState, and the situations where mutating a ref is the correct solution."
 pubDate: 2024-11-18
 tags: ["React"]
-draft: false
+draft: true
 ---
 
 `useRef` is introduced in most React tutorials as "how you access DOM nodes." That use case is real, but it is the less interesting half of what `useRef` does. The more important use case is storing mutable values that persist across renders without triggering re-renders.

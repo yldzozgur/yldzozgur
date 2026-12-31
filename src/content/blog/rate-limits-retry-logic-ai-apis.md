@@ -3,7 +3,7 @@ title: "Rate limits and retry logic for AI APIs."
 description: "How OpenAI and other AI API rate limits work, and how to build retry logic that handles them without hammering the provider."
 pubDate: 2025-05-22
 tags: ["AI", "Node.js"]
-draft: false
+draft: true
 ---
 
 AI APIs have rate limits measured in two dimensions: requests per minute (RPM) and tokens per minute (TPM). Hit either one and you get a 429. Without retry logic, that means a failed user request. With naive retry logic, you make the problem worse.

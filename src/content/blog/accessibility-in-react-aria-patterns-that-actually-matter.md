@@ -3,7 +3,7 @@ title: "Accessibility in React: the ARIA patterns that actually matter."
 description: "The ARIA attributes and accessibility patterns that have the most impact on screen reader users, with React implementation examples."
 pubDate: 2025-09-15
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 Accessibility in React is often treated as an audit checkbox rather than a set of concrete implementation patterns. The gap between "passing a Lighthouse accessibility score" and "usable by a screen reader user" is large. These are the ARIA patterns that make an actual difference.

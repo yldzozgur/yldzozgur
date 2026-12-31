@@ -3,7 +3,7 @@ title: "Circuit breakers: stopping a cascade failure before it takes everything 
 description: "How the circuit breaker pattern prevents cascade failures in distributed systems, with a Node.js implementation."
 pubDate: 2025-12-18
 tags: ["Architecture", "Node.js"]
-draft: false
+draft: true
 ---
 
 When an external service starts failing, your service starts failing too. If you keep calling the failing service, you're wasting resources on calls that will fail, the failing service never gets breathing room to recover, and the cascading failures spread. A circuit breaker stops you from hammering a service that's already down.

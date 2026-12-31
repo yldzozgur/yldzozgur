@@ -3,7 +3,7 @@ title: "Controlled vs uncontrolled inputs: why mixing them causes unreproducible
 description: "The difference between controlled and uncontrolled form inputs in React, why switching between them causes warnings and bugs, and when to use each approach."
 pubDate: 2024-12-05
 tags: ["React"]
-draft: false
+draft: true
 ---
 
 React inputs come in two modes. Understanding the difference is necessary for writing form logic that behaves predictably.

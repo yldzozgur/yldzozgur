@@ -6,7 +6,7 @@ export async function GET(context) {
 
   return rss({
     title: 'Ozgur Yildiz | Writing',
-    description: 'Notes on TypeScript, Node.js, React, and shipping real software.',
+    description: 'Notes on WebSockets, speech and audio, PostgreSQL and TypeScript APIs.',
     site: context.site,
     items: posts
       .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())

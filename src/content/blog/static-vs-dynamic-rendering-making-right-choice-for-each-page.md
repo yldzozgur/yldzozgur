@@ -3,7 +3,7 @@ title: "Static vs dynamic rendering: making the right choice for each page."
 description: "The tradeoffs between static and dynamic rendering, what determines the right choice for a given page, and how modern frameworks handle the decision."
 pubDate: 2025-10-06
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 Every page in a web application has a rendering strategy. The choice between static and dynamic rendering affects performance, infrastructure cost, data freshness, and deployment complexity. Modern frameworks make both options available per page, but the decision still requires understanding the tradeoffs.

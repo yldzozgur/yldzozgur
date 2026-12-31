@@ -3,7 +3,7 @@ title: "interface vs type alias: the actual differences after years of use eithe
 description: "interface and type alias overlap almost completely. The real differences are declaration merging and expressiveness for complex types."
 pubDate: 2024-02-26
 tags: ["TypeScript"]
-draft: false
+draft: true
 ---
 
 One of the most common TypeScript questions is whether to use `interface` or `type`. The answer depends on understanding what they can and cannot do. They overlap significantly, but the differences matter in specific situations.

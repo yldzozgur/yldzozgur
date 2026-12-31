@@ -3,7 +3,7 @@ title: "Prompt injection: the security problem unique to LLM applications."
 description: "What prompt injection is, why it is hard to prevent, and the mitigations available for LLM application developers."
 pubDate: 2025-08-25
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 Prompt injection is an attack where user-supplied input causes an LLM to ignore its instructions and execute instructions from the attacker instead. It is the SQL injection of the LLM world - untrusted data ends up being interpreted as instructions, with potentially significant consequences.

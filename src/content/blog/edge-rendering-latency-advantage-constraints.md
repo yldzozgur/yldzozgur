@@ -3,7 +3,7 @@ title: "Edge rendering: the latency advantage and the constraints."
 description: "How edge rendering works, where it reduces latency, and what you give up compared to traditional server rendering."
 pubDate: 2025-10-09
 tags: ["Performance", "Vercel"]
-draft: false
+draft: true
 ---
 
 Edge rendering moves computation closer to the user by running code on servers distributed around the world instead of in a single data center. The latency advantage is real. So are the constraints.

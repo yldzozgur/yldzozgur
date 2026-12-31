@@ -3,7 +3,7 @@ title: "The aggregation pipeline: $match, $group, $project with a real example."
 description: "MongoDB's aggregation pipeline processes documents through stages. Walk through a real analytics query using $match, $group, and $project to understand how data flows between stages."
 pubDate: 2024-08-15
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 The aggregation pipeline is MongoDB's answer to SQL's GROUP BY, JOINs, and computed columns. Documents flow through a sequence of stages, each stage transforming the data, and the final stage produces the result. Understanding a few key stages unlocks most real-world aggregation needs.

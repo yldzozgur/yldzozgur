@@ -3,7 +3,7 @@ title: "Static typing in Java vs TypeScript, a beginner's side by side"
 description: "Both languages catch bugs before you run the code, but they handle it differently. A simple walkthrough using a small payment example."
 pubDate: 2026-05-14
 tags: ["typescript", "code-review", "tooling"]
-draft: false
+draft: true
 ---
 
 If you read some Java first and then read some TypeScript, the two can feel pretty similar. `List<User>` becomes `User[]`. `Map<K, V>` is `Map<K, V>` in both. So far so good.

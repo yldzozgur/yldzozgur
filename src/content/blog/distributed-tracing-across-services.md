@@ -3,7 +3,7 @@ title: "Distributed tracing: following a request across multiple services."
 description: "How distributed tracing tracks a request through multiple services using trace context propagation, and how to implement it with OpenTelemetry."
 pubDate: 2025-12-15
 tags: ["DevOps", "Monitoring"]
-draft: false
+draft: true
 ---
 
 When a request fails in a microservices system, which service is responsible? A user's checkout request might go through an API gateway, an auth service, an inventory service, and a payment service before completing. Without distributed tracing, debugging a cross-service failure is guesswork.

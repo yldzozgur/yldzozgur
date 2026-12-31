@@ -3,7 +3,7 @@ title: "Write-ahead logging: the mechanism behind database durability."
 description: "WAL is how PostgreSQL guarantees that committed transactions survive crashes. Understanding it explains database performance characteristics and replication."
 pubDate: 2026-06-08
 tags: ["PostgreSQL", "Databases"]
-draft: false
+draft: true
 ---
 
 When PostgreSQL confirms a transaction commit, it's making a promise: even if the server crashes immediately afterward, that data won't be lost. Write-ahead logging (WAL) is the mechanism that makes good on that promise.

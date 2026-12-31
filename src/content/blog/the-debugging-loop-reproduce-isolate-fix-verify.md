@@ -3,7 +3,7 @@ title: "The debugging loop: reproduce, isolate, fix, verify."
 description: "A structured approach to debugging that works across languages, systems, and types of bugs."
 pubDate: 2025-07-24
 tags: ["DevOps"]
-draft: false
+draft: true
 ---
 
 Debugging without a method is archaeology. You dig through code hoping to find something familiar that looks wrong. Sometimes it works. More often it wastes time and leaves you less certain than when you started.

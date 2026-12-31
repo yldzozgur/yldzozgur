@@ -3,7 +3,7 @@ title: "Web Workers: offloading computation without blocking the main thread."
 description: "How Web Workers move CPU-intensive tasks off the main thread, with examples for parsing, image processing, and communication patterns."
 pubDate: 2025-10-16
 tags: ["JavaScript", "Performance"]
-draft: false
+draft: true
 ---
 
 JavaScript is single-threaded. When your code is running, the browser cannot respond to user input, cannot repaint the screen, cannot do anything else. A 500ms computation freezes the UI for half a second. Web Workers solve this by running code on a separate thread.

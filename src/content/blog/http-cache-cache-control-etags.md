@@ -3,7 +3,7 @@ title: "The HTTP cache: Cache-Control, ETags, headers that prevent stale data."
 description: "How browser caching and CDN caching work through HTTP headers, and how to configure them correctly for different types of content."
 pubDate: 2025-10-23
 tags: ["HTTP", "Performance"]
-draft: false
+draft: true
 ---
 
 The fastest network request is the one that never happens. HTTP caching is the mechanism that makes this work, driven by headers that tell browsers and CDNs how long to hold onto responses.

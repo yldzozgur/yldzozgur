@@ -3,7 +3,7 @@ title: "Partial indexes: smaller, faster indexes for filtered queries."
 description: "A partial index only indexes rows that match a condition. For queries that always filter on a specific value, a partial index is smaller, faster, and cheaper to maintain."
 pubDate: 2026-06-18
 tags: ["PostgreSQL", "Performance"]
-draft: false
+draft: true
 ---
 
 A standard index covers every row in a table. A partial index covers only the rows that satisfy a WHERE clause. When your queries consistently filter by a particular condition, a partial index can be dramatically smaller than a full index — and smaller indexes fit in memory, have faster lookups, and impose less overhead on writes.

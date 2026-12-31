@@ -3,7 +3,7 @@ title: "XSS in React: the one dangerous prop and the headers that block the rest
 description: "React escapes output by default, but one escape hatch can reintroduce XSS. Understand dangerouslySetInnerHTML, when it's legitimate, and the HTTP headers that provide defense in depth."
 pubDate: 2024-07-29
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 React's default behavior escapes all values rendered in JSX, which eliminates the most common class of XSS. Most React developers work for years without thinking about XSS because the framework handles it. But there is one deliberate escape hatch that reintroduces the vulnerability, and it's used more often than it should be.

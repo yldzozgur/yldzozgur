@@ -3,7 +3,7 @@ title: "ws vs Socket.io: when the abstraction is worth the overhead."
 description: "ws is a minimal WebSocket library. Socket.io adds rooms, auto-reconnection, fallbacks, and events on top. What you get from each and when the tradeoffs make sense."
 pubDate: 2025-04-10
 tags: ["WebSocket", "Networking", "Node.js"]
-draft: false
+draft: true
 ---
 
 ## ws: minimal and explicit

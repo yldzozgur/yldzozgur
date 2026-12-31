@@ -3,7 +3,7 @@ title: "Docker volumes: why your data disappears and how to make it persist."
 description: "Containers have ephemeral storage — data written inside a container is lost when it's deleted. Volumes are how you make data survive container restarts and replacements."
 pubDate: 2024-10-14
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 A common Docker gotcha: you run a database container, populate it with data, stop the container, start it again — and the data is gone. Understanding why this happens and how to fix it with volumes is essential for any Docker-based development or deployment.

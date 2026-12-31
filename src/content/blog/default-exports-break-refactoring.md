@@ -3,7 +3,7 @@ title: "Default exports break refactoring. Named exports don't."
 description: "Default exports let consumers name imports anything they want. This creates invisible coupling that makes renaming and codebase searches unreliable."
 pubDate: 2024-01-25
 tags: ["JavaScript"]
-draft: false
+draft: true
 ---
 
 Every module bundler and JavaScript environment supports both default and named exports. Most style guides pick one and stick with it. Here is why named exports are the right choice for most code.

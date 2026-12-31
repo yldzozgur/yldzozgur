@@ -3,7 +3,7 @@ title: "Content Security Policy: the header that stops injected scripts cold."
 description: "How Content Security Policy works, how to write a CSP header, and how to deploy it without breaking your application."
 pubDate: 2025-11-17
 tags: ["Security"]
-draft: false
+draft: true
 ---
 
 Cross-site scripting (XSS) is one of the most common web vulnerabilities. An attacker injects a script into your page and it runs with full access to the DOM, cookies, and user data. Content Security Policy (CSP) is a browser mechanism that limits what scripts can run on your page, even if an attacker manages to inject one.
