@@ -12,6 +12,7 @@ export interface CaseStudy {
   link?: { label: string; href: string };
   demo?: { label: string; href: string };
   clips?: { name: string; label: string; caption: string; size?: [number, number] }[];
+  shots?: { images: { src: string; alt: string; size: [number, number] }[]; caption: string };
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -45,6 +46,13 @@ export const caseStudies: CaseStudy[] = [
         caption: 'A recorded survey by the boat, replayed on the map of the Moontower dashboard.',
       },
     ],
+    shots: {
+      images: [
+        { src: '/work/wavedrone-iphone-map.webp', alt: 'WaveDrone iPhone app: map with the boat, its route and live speed and heading', size: [600, 1305] },
+        { src: '/work/wavedrone-iphone-mission.webp', alt: 'WaveDrone iPhone app: mission screen with start, pause, return home and arm controls', size: [600, 1305] },
+      ],
+      caption: 'The iPhone app on the simulator, connected to ArduPilot’s simulated boat: the map and the mission screen.',
+    },
     sections: [
       {
         title: 'The problem',
