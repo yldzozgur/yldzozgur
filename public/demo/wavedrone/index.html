@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      // Picks light or dark before the first paint, so the page does not flash
+      // the wrong theme. Follows the device until the operator chooses.
+      try {
+        var saved = localStorage.getItem('mantine-color-scheme-value')
+        var dark = saved === 'dark' || ((!saved || saved === 'auto') && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.setAttribute('data-mantine-color-scheme', dark ? 'dark' : 'light')
+      } catch (e) {}
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WaveDrone Control</title>
+    <script type="module" crossorigin src="/demo/wavedrone/assets/index-BVedzD32.js"></script>
+    <link rel="stylesheet" crossorigin href="/demo/wavedrone/assets/index-DfIXyqc-.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

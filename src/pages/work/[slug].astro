@@ -21,6 +21,7 @@ const other = caseStudies.find((c) => c.slug !== study.slug)!;
       <dl>
         {study.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
         {study.link && <div><dt>Website</dt><dd><a href={study.link.href}>{study.link.label} <Arrow /></a></dd></div>}
+        {study.demo && <div><dt>Live demo</dt><dd><a href={study.demo.href}>{study.demo.label} <Arrow /></a></dd></div>}
       </dl>
       <div class="text">
         {study.sections.map((s, i) => (
@@ -34,7 +35,7 @@ const other = caseStudies.find((c) => c.slug !== study.slug)!;
                 ))}
               </ol>
             )}
-            {i === 1 && study.clip && <div class="clip"><Clip {...study.clip} /></div>}
+            {i === 1 && study.clips?.map((clip) => <div class="clip"><Clip {...clip} /></div>)}
           </>
         ))}
         <p class="next">Next: <a href={`/work/${other.slug}`}>{other.name} <Arrow /></a></p>
