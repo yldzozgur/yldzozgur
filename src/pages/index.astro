@@ -6,27 +6,24 @@ import { profile, featured, jobs } from '@/data/site';
 
 <BaseLayout overlayHeader title="Ozgur Yildiz | Full-Stack Software Engineer in Austin" description="Ozgur Yildiz builds web apps, iOS apps and the servers and devices behind them. Full-stack software engineer in Austin, Texas.">
   <section class="hero">
-    <img src="/projects/wavedrone-night.webp" width="1087" height="1217" alt="Orange WaveDrone survey boat on dark water" fetchpriority="high" />
-    <div class="wide words">
-      <h1>Ozgur<br />Yildiz<span class="stop"></span></h1>
-      <p class="role">{profile.title}</p>
-      <p>{profile.location}</p>
-    </div>
-    <div class="wide foot">
-      <a href="#work">Selected projects</a>
-      <a href="/work#wavedrone">WaveDrone Control</a>
+    <img src="/projects/austin.webp" width="1536" height="1024" alt="Illustration of the Austin skyline across Lady Bird Lake" fetchpriority="high" />
+    <div class="words">
+      <h1>{profile.name}</h1>
+      <p>{profile.title}<br />{profile.location}</p>
     </div>
   </section>
 
   <section class="wide block" id="work">
     <h2>Selected projects</h2>
-    <ul class="grid">
+    <ul class="strips">
       {featured.map((p) => (
-        <li>
+        <li class={p.id}>
           <a href={`/work#${p.id}`}>
-            <img src={p.image} alt={p.imageAlt} width={p.imageSize?.[0]} height={p.imageSize?.[1]} loading="lazy" />
-            <h3>{p.name} <Arrow /></h3>
-            <p>{p.short}</p>
+            <span class="text">
+              <h3>{p.name} <Arrow /></h3>
+              <span>{p.short}</span>
+            </span>
+            <img src={p.id === 'wavedrone' ? '/projects/wavedrone-boat.webp' : p.image} alt={p.imageAlt} loading="lazy" />
           </a>
         </li>
       ))}
@@ -35,52 +32,55 @@ import { profile, featured, jobs } from '@/data/site';
 
   <section class="wide block" id="experience">
     <h2>Experience</h2>
-    <ol class="line">
+    <ol class="years">
       {jobs.map((j) => (
-        <li><h3>{j.company}</h3><p>{j.role}</p><p class="years">{j.years}</p></li>
+        <li><span class="when">{j.years}</span><div><h3>{j.company}</h3><p>{j.role}</p></div></li>
       ))}
     </ol>
   </section>
 </BaseLayout>
 
 <style>
-  .hero { position: relative; min-height: min(820px, 100svh); display: flex; flex-direction: column; justify-content: center; background: #090c10; overflow: hidden; }
-  .hero > img { position: absolute; right: 0; top: 2.5rem; height: calc(100% - 2.5rem); width: min(66%, 1100px); object-fit: cover; object-position: 60% 0; mask: linear-gradient(to right, transparent, #000 42%), linear-gradient(transparent, #000 4rem); mask-composite: intersect; }
-  .hero::after { content: ''; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, var(--bg)); }
-  .words, .foot { position: relative; z-index: 1; }
-  h1 { font-size: clamp(3.5rem, 9.2vw, 8.25rem); line-height: 0.92; letter-spacing: -0.045em; }
-  .stop { display: inline-block; width: 0.17em; height: 0.17em; margin-left: 0.06em; background: var(--accent); }
-  .role { margin-top: 1.75rem; font-size: clamp(1.25rem, 2.2vw, 1.75rem); font-weight: 600; color: var(--ink); }
-  .words p + p { margin-top: 0.35rem; font-size: 1.125rem; }
-  .foot { position: absolute; inset: auto 0 1.75rem; display: flex; justify-content: space-between; gap: 1rem; font-weight: 500; }
-  .foot a { color: var(--ink); padding-block: 0.4rem; }
-  .foot a:last-child { border-bottom-color: var(--accent); }
+  .hero { position: relative; height: clamp(600px, 100svh, 960px); overflow: hidden; background: var(--sky); }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  .words { position: relative; padding: clamp(7rem, 17svh, 10rem) 1.25rem 0; text-align: center; }
+  h1 { font-size: clamp(3rem, 8vw, 7rem); line-height: 1; letter-spacing: -0.03em; }
+  .words p { margin-top: 1.25rem; font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.45; color: var(--ink); }
 
-  .block { padding-top: 6rem; scroll-margin-top: -2rem; }
-  h2 { display: flex; align-items: center; gap: 0.45em; font-size: clamp(1.75rem, 3.6vw, 3rem); }
-  h2::before { content: ''; width: 0.42em; height: 0.42em; background: var(--accent); }
+  .block { padding-top: 5.5rem; }
+  h2 { text-align: center; font-size: clamp(2rem, 4.4vw, 3.5rem); }
 
-  .grid { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 1.5rem; margin-top: 2.5rem; }
-  .grid a { display: block; color: var(--ink); border: 0; }
-  .grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 70%; }
-  .grid li:not(:first-child) img { object-position: top; }
-  .grid h3 { display: flex; justify-content: space-between; align-items: center; margin-top: 1.1rem; font-size: clamp(1.25rem, 2.2vw, 1.75rem); }
-  .grid p { margin-top: 0.35rem; font-size: 1.0625rem; }
-  .grid a:hover h3, .grid a:focus-visible h3 { color: var(--accent); }
+  .strips { list-style: none; display: grid; gap: 1rem; margin-top: 2.75rem; }
+  .strips li { border-radius: var(--radius); overflow: hidden; }
+  .strips a { position: relative; display: block; height: clamp(230px, 22vw, 300px); border: 0; color: inherit; }
+  .text { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; height: 100%; width: 42%; padding-left: clamp(1.5rem, 4vw, 3.5rem); font-size: 1.125rem; line-height: 1.45; }
+  .strips h3 { font-size: clamp(1.5rem, 2.8vw, 2.25rem); font-weight: 400; color: inherit; margin-bottom: 0.5rem; }
+  .strips .arrow { transition: transform 0.2s; }
+  .strips a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .strips img { position: absolute; right: clamp(1.5rem, 5vw, 5rem); top: clamp(1.5rem, 2.6vw, 2.25rem); width: 46%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 10px 10px 0 0; }
 
-  .line { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 3rem; border-top: 1px solid var(--ink-faint); }
-  .line li { position: relative; padding: 1.75rem 1rem 0 0; }
-  .line li::before { content: ''; position: absolute; top: -6px; left: 0; width: 11px; height: 11px; background: var(--accent); }
-  .line h3 { font-size: 1.375rem; }
-  .line p { margin-top: 0.3rem; }
-  .years { font-variant-numeric: tabular-nums; }
+  .wavedrone { background: #2d4c62; color: #fff; }
+  .wavedrone img { right: 0; top: 0; width: 64%; height: 100%; aspect-ratio: auto; border-radius: 0; object-position: 50% 47%; mask-image: linear-gradient(to right, transparent, #000 45%); -webkit-mask-image: linear-gradient(to right, transparent, #000 45%); }
+  .harmonylens { background: #ecd9c4; color: var(--ink); }
+  .ascendant { background: #cfdde4; color: var(--ink); }
+  .moontower { background: #1d3a2d; color: #fff; }
 
-  @media (max-width: 760px) {
-    .hero { min-height: 100svh; justify-content: flex-end; padding-bottom: 7rem; }
-    .hero > img { width: 100%; height: 66%; object-position: 58% 0; mask: linear-gradient(transparent, #000 4rem, #000 60%, transparent); }
-    .grid { grid-template-columns: minmax(0, 1fr); }
-    .line { grid-template-columns: minmax(0, 1fr); border-top: 0; border-left: 1px solid var(--ink-faint); margin-left: 5px; }
-    .line li { padding: 0 0 2rem 1.5rem; }
-    .line li::before { top: 0.45rem; left: -6px; }
+  .years { list-style: none; width: fit-content; margin: 2.75rem auto 0; }
+  .years li { display: grid; grid-template-columns: 8.5rem auto; gap: 4.5rem; position: relative; padding-bottom: 2rem; }
+  .years li::before { content: ''; position: absolute; left: calc(10.75rem - 6px); top: 0.5rem; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+  .years li:not(:last-child)::after { content: ''; position: absolute; left: calc(10.75rem - 1px); top: 1.1rem; bottom: -0.6rem; width: 2px; background: #9cc4a8; }
+  .when { white-space: nowrap; text-align: right; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+  .years h3 { font-size: 1.25rem; line-height: 1.4; }
+
+  @media (max-width: 700px) {
+    .hero img { object-position: 47% 100%; }
+    .strips a { height: auto; }
+    .text { width: auto; height: auto; padding: 1.75rem 1.5rem 1.25rem; }
+    .strips img, .wavedrone img { position: static; display: block; width: calc(100% - 3rem); height: auto; margin: 0 auto; }
+    .wavedrone img { width: 100%; aspect-ratio: 16 / 11; mask-image: linear-gradient(transparent, #000 30%); -webkit-mask-image: linear-gradient(transparent, #000 30%); }
+    .years li { grid-template-columns: 7.2rem auto; gap: 2.25rem; }
+    .years li::before { left: calc(8.325rem - 6px); }
+    .years li:not(:last-child)::after { left: calc(8.325rem - 1px); }
+    .when { font-size: 1rem; line-height: 1.75; }
   }
 </style>

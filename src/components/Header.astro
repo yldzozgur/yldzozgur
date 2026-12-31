@@ -31,6 +31,8 @@ const items = [
   nav { display: flex; gap: clamp(1rem, 3vw, 2.5rem); }
   nav a { color: var(--ink); font-weight: 500; padding-block: 0.6rem; }
   a:hover, nav a[aria-current] { color: var(--accent); border-bottom-color: transparent; }
+  .overlay .brand { display: none; }
+  .overlay .header-inner { justify-content: center; }
   @media (max-width: 480px) {
     nav { gap: 0.9rem; }
     nav a { font-size: 0.9375rem; }

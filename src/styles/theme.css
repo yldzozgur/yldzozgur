@@ -1,33 +1,34 @@
-/* Design 2, night: near-black water, one orange taken from the boat */
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap');
+/* Design 5, Austin: sage sky, oak green and a printed-poster skyline */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  color-scheme: dark;
-  --bg: #0b0d0e;
-  --bg-soft: #15181a;
-  --border: #25292b;
-  --border-strong: #3a3f42;
-  --ink: #f5f2ed;
-  --ink-muted: #b9b6b0;
-  --ink-faint: #96938d;
-  --accent: #ff6417;
-  --on-accent: #0b0d0e;
-  --pre-bg: #15181a;
+  color-scheme: light;
+  --bg: #fafaf7;
+  --bg-soft: #eef3ec;
+  --border: #dde5dc;
+  --border-strong: #bccabd;
+  --ink: #12382c;
+  --ink-muted: #42594f;
+  --ink-faint: #5f756b;
+  --sky: #d8ead9;
+  --accent: #17704f;
+  --on-accent: #ffffff;
+  --pre-bg: #12291f;
 
-  --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
-  --font-body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Outfit', 'Avenir Next', system-ui, sans-serif;
+  --font-body: 'Outfit', 'Avenir Next', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', Menlo, monospace;
-  --heading-weight: 700;
-  --heading-tracking: -0.02em;
-  --brand-weight: 800;
-  --radius: 0;
-  --radius-sm: 0;
+  --heading-weight: 400;
+  --heading-tracking: -0.015em;
+  --brand-weight: 500;
+  --radius: 16px;
+  --radius-sm: 8px;
 
   /* names used by the blog pages */
   --primary: var(--accent);
   --accent-dim: var(--accent);
   --bg-subtle: var(--bg-soft);
-  --bg-card: var(--bg-soft);
+  --bg-card: #fff;
   --link: var(--accent);
 
   --content-width: 80rem;
@@ -35,4 +36,5 @@
   --gutter: clamp(1.25rem, 4vw, 3rem);
 }
 
-h1, h2, .brand { font-stretch: 125%; }
+body { font-size: 17px; }
+h3 { font-weight: 500; }
