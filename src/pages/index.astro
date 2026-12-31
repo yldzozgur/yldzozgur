@@ -6,7 +6,15 @@ import { profile, featured, jobs } from '@/data/site';
 
 <BaseLayout overlayHeader title="Ozgur Yildiz | Full-Stack Software Engineer in Austin" description="Ozgur Yildiz builds web apps, iOS apps and the servers and devices behind them. Full-stack software engineer in Austin, Texas.">
   <section class="hero">
-    <img src="/projects/austin.webp" width="1536" height="1024" alt="Illustration of the Austin skyline across Lady Bird Lake" fetchpriority="high" />
+    <img
+      src="/projects/austin-2560.webp"
+      srcset="/projects/austin-1600.webp 1600w, /projects/austin-2560.webp 2560w, /projects/austin-3840.webp 3840w"
+      sizes="(max-width: 860px) 227vh, 120vw"
+      width="3840"
+      height="1693"
+      alt="Downtown Austin seen across Lady Bird Lake on a clear day"
+      fetchpriority="high"
+    />
     <div class="words">
       <h1>{profile.name}</h1>
       <p>{profile.title}<br />{profile.location}</p>
@@ -41,11 +49,12 @@ import { profile, featured, jobs } from '@/data/site';
 </BaseLayout>
 
 <style>
-  .hero { position: relative; height: clamp(600px, 100svh, 960px); overflow: hidden; background: var(--sky); }
-  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
-  .words { position: relative; padding: clamp(7rem, 17svh, 10rem) 1.25rem 0; text-align: center; }
-  h1 { font-size: clamp(3rem, 8vw, 7rem); line-height: 1; letter-spacing: -0.03em; }
-  .words p { margin-top: 1.25rem; font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.45; color: var(--ink); }
+  .hero { position: relative; height: clamp(560px, 52vw, 100svh); overflow: hidden; background: var(--sky); }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 100%; }
+  /* the open sky to the right of the tallest tower */
+  .words { position: absolute; left: 50%; right: clamp(1.25rem, 4vw, 3rem); top: clamp(5.5rem, 8.5vw, 10rem); }
+  h1 { font-size: clamp(3rem, 7.4vw, 8.5rem); line-height: 1; letter-spacing: -0.035em; white-space: nowrap; }
+  .words p { margin-top: 1.1rem; font-size: clamp(1.125rem, 1.8vw, 1.75rem); line-height: 1.4; color: var(--ink); }
 
   .block { padding-top: 5.5rem; }
   h2 { text-align: center; font-size: clamp(2rem, 4.4vw, 3.5rem); }
@@ -68,12 +77,16 @@ import { profile, featured, jobs } from '@/data/site';
   .years { list-style: none; width: fit-content; margin: 2.75rem auto 0; }
   .years li { display: grid; grid-template-columns: 8.5rem auto; gap: 4.5rem; position: relative; padding-bottom: 2rem; }
   .years li::before { content: ''; position: absolute; left: calc(10.75rem - 6px); top: 0.5rem; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
-  .years li:not(:last-child)::after { content: ''; position: absolute; left: calc(10.75rem - 1px); top: 1.1rem; bottom: -0.6rem; width: 2px; background: #9cc4a8; }
+  .years li:not(:last-child)::after { content: ''; position: absolute; left: calc(10.75rem - 1px); top: 1.1rem; bottom: -0.6rem; width: 2px; background: #9db8d6; }
   .when { white-space: nowrap; text-align: right; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
   .years h3 { font-size: 1.25rem; line-height: 1.4; }
 
+  @media (max-width: 860px) {
+    .hero { height: min(100svh, 860px); }
+    .hero img { object-position: 74% 100%; }
+    .words { inset: 7rem 1.25rem auto; text-align: center; }
+  }
   @media (max-width: 700px) {
-    .hero img { object-position: 64% 100%; }
     .strips a { height: auto; }
     .text { width: auto; height: auto; padding: 1.75rem 1.5rem 1.25rem; }
     .strips img, .wavedrone img { position: static; display: block; width: calc(100% - 3rem); height: auto; margin: 0 auto; }

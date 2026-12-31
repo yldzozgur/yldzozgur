@@ -1,4 +1,4 @@
-/* Design 5, Austin: sage sky, oak green and a printed-poster skyline */
+/* Design 5, Austin: clear sky, oak green and a real view of downtown */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
@@ -7,10 +7,10 @@
   --bg-soft: #eef3ec;
   --border: #dde5dc;
   --border-strong: #bccabd;
-  --ink: #12382c;
+  --ink: #0d3026;
   --ink-muted: #42594f;
   --ink-faint: #5f756b;
-  --sky: #d8ead9;
+  --sky: #cfe0f7;
   --accent: #17704f;
   --on-accent: #ffffff;
   --pre-bg: #12291f;
