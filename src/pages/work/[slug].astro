@@ -1,0 +1,71 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Arrow from '@/components/Arrow.astro';
+import { caseStudies } from '@/data/caseStudies';
+
+export const getStaticPaths = () => caseStudies.map((study) => ({ params: { slug: study.slug }, props: { study } }));
+const { study } = Astro.props;
+const other = caseStudies.find((c) => c.slug !== study.slug)!;
+---
+
+<BaseLayout title={`${study.name} | Ozgur Yildiz`} description={study.intro} image={study.image}>
+  <article>
+    <header class="wide head">
+      <h1>{study.name}</h1>
+      <p>{study.intro}</p>
+    </header>
+    <div class="wide"><img class="lead" src={study.image} alt={study.imageAlt} width={study.imageSize[0]} height={study.imageSize[1]} /></div>
+
+    <div class="wide body">
+      <dl>
+        {study.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        {study.link && <div><dt>Website</dt><dd><a href={study.link.href}>{study.link.label} <Arrow /></a></dd></div>}
+      </dl>
+      <div class="text">
+        {study.sections.map((s, i) => (
+          <>
+            <h2>{s.title}</h2>
+            {s.text.map((t) => <p>{t}</p>)}
+            {i === 1 && (
+              <ol class="flow">
+                {study.flow.map((f) => (
+                  <li><div><strong>{f.name}</strong><span>{f.detail}</span></div>{f.via && <em>{f.via}</em>}</li>
+                ))}
+              </ol>
+            )}
+          </>
+        ))}
+        <p class="next">Next: <a href={`/work/${other.slug}`}>{other.name} <Arrow /></a></p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .head { padding-block: 4rem 2.5rem; }
+  .head p { max-width: 40rem; margin-top: 1rem; font-size: 1.375rem; line-height: 1.45; color: var(--ink); }
+  .lead { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 62%; border-radius: var(--radius); }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); padding-top: 3.5rem; }
+  dl > div { padding-block: 0.9rem; border-top: 1px solid var(--border-strong); }
+  dt { font-weight: 500; }
+  dd { color: var(--ink-muted); }
+  .text { max-width: 44rem; }
+  .text h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-top: 3rem; }
+  .text h2:first-child { margin-top: 0; }
+  .text p { margin-top: 1rem; font-size: 1.125rem; line-height: 1.65; }
+  .flow { list-style: none; display: flex; margin-top: 2rem; }
+  .flow li { display: flex; flex: 1 1 0; align-items: center; }
+  .flow li:last-child { flex-grow: 0.72; }
+  .flow div { flex: 1; align-self: stretch; padding: 1rem; background: var(--bg-soft); border-radius: var(--radius-sm); }
+  .flow strong, .flow span { display: block; }
+  .flow span { font-size: 0.9375rem; line-height: 1.4; margin-top: 0.25rem; color: var(--ink-muted); }
+  .flow em { flex: none; padding: 0 0.6rem 0.2rem; margin-inline: 0.3rem; font-style: normal; font-size: 0.8125rem; border-bottom: 2px solid var(--accent); }
+  .text .next { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-strong); }
+  @media (max-width: 860px) {
+    .body { grid-template-columns: minmax(0, 1fr); }
+    .lead { aspect-ratio: 4 / 3; }
+    .flow { flex-direction: column; }
+    .flow li { flex-direction: column; align-items: stretch; }
+    .flow em { align-self: flex-start; margin: 0 0 0 1rem; padding: 0.6rem 0.8rem; border: 0; border-left: 2px solid var(--accent); }
+  }
+</style>

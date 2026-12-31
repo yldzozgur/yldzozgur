@@ -19,6 +19,7 @@ const demoNote = 'To try the open source demos, sign in with demo@demo.com and D
             <h3>{p.name}</h3>
             <p class="summary">{p.summary}</p>
             <p class="stack">{p.stack.join(', ')}</p>
+            {p.caseStudy && <p><a class="out" href={p.caseStudy}>How I built it</a></p>}
             {p.links.map((l) => <p><a class="out" href={l.href}>{l.label} <Arrow /></a></p>)}
           </div>
         </article>

@@ -4,26 +4,86 @@ import { profile } from '@/data/site';
 ---
 
 <footer class="site-footer" id="contact">
-  <div class="wide">
-    <h2>Contact</h2>
-    <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
-    <div class="links">
-      <a href={profile.github}>GitHub <Arrow /></a>
-      <a href={profile.linkedin}>LinkedIn <Arrow /></a>
-      <a href="/rss.xml">RSS</a>
+  <div class="wide contact">
+    <div>
+      <h2>Contact</h2>
+      <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <p>Pick a time that suits you, or write me a message. I read every one.</p>
+      <p class="actions">
+        <a class="button" href={profile.booking}>Book a 30-minute call</a>
+        <a href={profile.resume} download>Download resume</a>
+      </p>
+      <div class="links">
+        <a href={profile.github}>GitHub <Arrow /></a>
+        <a href={profile.linkedin}>LinkedIn <Arrow /></a>
+        <a href={profile.catchafire}>Catchafire <Arrow /></a>
+        <a href="/rss.xml">RSS</a>
+      </div>
     </div>
-    <p class="credit">Austin photo by <a href="https://unsplash.com/photos/a-body-of-water-surrounded-by-tall-buildings-TcjhiTwUTuw">David Phillips</a></p>
+    <form id="contact-form" novalidate>
+      <label>Name<input name="name" autocomplete="name" maxlength="120" required /></label>
+      <label>Email<input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+      <label>Message<textarea name="message" rows="4" maxlength="5000" required></textarea></label>
+      <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+      <button class="button" type="submit">Send message</button>
+      <p id="contact-status" role="status"></p>
+    </form>
   </div>
+  <p class="credit">Austin photo by <a href="https://unsplash.com/photos/a-body-of-water-surrounded-by-tall-buildings-TcjhiTwUTuw">David Phillips</a></p>
 </footer>
 
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const status = document.getElementById('contact-status')!;
+  const button = form.querySelector('button')!;
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.checkValidity()) {
+      status.textContent = 'Please fill in your name, a valid email address and a message.';
+      form.querySelector<HTMLElement>(':invalid')?.focus();
+      return;
+    }
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      status.textContent = 'Message sent. I’ll reply by email.';
+    } catch {
+      status.textContent = 'Your message wasn’t sent. Please email ozgur@yldzozgur.com instead.';
+    }
+    button.disabled = false;
+  });
+</script>
+
 <style>
-  .site-footer { margin-top: 6rem; padding-block: 4rem clamp(9rem, 20vw, 17rem); text-align: center; background: var(--sky) url('/projects/austin-2560.webp') 60% 100% / max(100%, 60rem) auto no-repeat; position: relative; isolation: isolate; }
-  .site-footer::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--sky) 48%, transparent 70%); }
+  .site-footer { position: relative; isolation: isolate; margin-top: 6rem; padding-block: 4.5rem clamp(12rem, 26vw, 24rem); background: var(--sky) url('/projects/austin-2560.webp') 60% 100% / max(100%, 60rem) auto no-repeat; }
+  .site-footer::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--sky) calc(100% - clamp(13rem, 27vw, 25rem)), transparent calc(100% - clamp(9rem, 17vw, 16rem))); }
+  .contact { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: start; }
   h2 { font-size: 1.5rem; }
-  a { color: var(--ink); }
-  .mail { display: inline-block; margin-top: 0.5rem; font-size: clamp(1.5rem, 5vw, 3.5rem); line-height: 1.2; letter-spacing: -0.02em; }
-  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 2rem; margin-top: 1rem; font-size: 1.125rem; }
+  a, p { color: var(--ink); }
+  p { max-width: 30rem; margin-top: 1rem; font-size: 1.125rem; }
+  .mail { display: inline-block; margin-top: 0.4rem; font-size: clamp(1.5rem, 3.4vw, 2.75rem); line-height: 1.2; letter-spacing: -0.02em; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.5rem; font-weight: 500; }
+  .actions a:not(.button) { border-bottom-color: currentColor; }
+  .button { display: inline-block; padding: 0.75rem 1.4rem; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 500 1.0625rem/1.4 var(--font-body); cursor: pointer; }
+  .button:hover { background: var(--accent); }
+  .button:disabled { opacity: 0.6; cursor: default; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; margin-top: 2rem; }
   .links a { padding-block: 0.5rem; }
-  .credit { position: absolute; right: 1rem; bottom: 0.75rem; padding: 0.2rem 0.6rem; font-size: 0.8125rem; color: #fff; background: rgb(10 30 40 / 0.6); border-radius: 6px; }
+  form { display: grid; gap: 1rem; padding: clamp(1.25rem, 2.6vw, 2rem); background: #fff; border-radius: var(--radius); }
+  label { display: grid; gap: 0.35rem; font-weight: 500; color: var(--ink); }
+  input, textarea { width: 100%; padding: 0.7rem 0.85rem; border: 1px solid #8fa39a; border-radius: var(--radius-sm); background: #fff; color: var(--ink); font: 400 1rem/1.5 var(--font-body); resize: vertical; }
+  form .button { justify-self: start; }
+  form p { margin: 0; min-height: 1.6em; font-size: 1rem; }
+  .trap { position: absolute; left: -9999px; }
+  .site-footer .credit { position: absolute; right: 1rem; bottom: 0.75rem; margin: 0; padding: 0.2rem 0.6rem; font-size: 0.8125rem; color: #fff; background: rgb(10 30 40 / 0.6); border-radius: 6px; }
   .credit a { color: inherit; text-decoration: underline; }
+  @media (max-width: 860px) { .contact { grid-template-columns: minmax(0, 1fr); } }
 </style>

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Arrow from '@/components/Arrow.astro';
-import { profile, featured, jobs } from '@/data/site';
+import { profile, featured, volunteer, jobs } from '@/data/site';
 ---
 
 <BaseLayout overlayHeader title="Ozgur Yildiz | Full-Stack Software Engineer in Austin" description="Ozgur Yildiz builds web apps, iOS apps and the servers and devices behind them. Full-stack software engineer in Austin, Texas.">
@@ -18,6 +18,7 @@ import { profile, featured, jobs } from '@/data/site';
     <div class="words">
       <h1>{profile.name}</h1>
       <p>{profile.title}<br />{profile.location}</p>
+      <p class="go"><a href={profile.booking}>Book a call</a><a href={profile.resume} download>Download resume</a></p>
     </div>
   </section>
 
@@ -26,7 +27,7 @@ import { profile, featured, jobs } from '@/data/site';
     <ul class="strips">
       {featured.map((p) => (
         <li class={p.id}>
-          <a href={`/work#${p.id}`}>
+          <a href={p.caseStudy ?? `/work#${p.id}`}>
             <span class="text">
               <h3>{p.name} <Arrow /></h3>
               <span>{p.short}</span>
@@ -46,15 +47,40 @@ import { profile, featured, jobs } from '@/data/site';
       ))}
     </ol>
   </section>
+
+  <section class="wide block" id="volunteering">
+    <h2>Volunteering</h2>
+    <div class="give">
+      <div class="catchafire">
+        <h3>Catchafire</h3>
+        <p>I help nonprofits with their websites through Catchafire: two projects and more than ten consultations so far. I’m now building a resource directory for the Ahmad Butler Foundation.</p>
+        <blockquote>“Ozgur was a pleasure to work with on our GIF animation project.”<cite>Alena M., CMMB</cite></blockquote>
+        <a class="profile" href={profile.catchafire}>See my Catchafire profile <Arrow /></a>
+      </div>
+      {volunteer.map((v) => (
+        <a class="site" href={`/work#${v.id}`}>
+          <img src={v.image} alt={v.imageAlt} width={v.imageSize?.[0]} height={v.imageSize?.[1]} loading="lazy" />
+          <h3>{v.name}</h3>
+          <p>{v.short}</p>
+        </a>
+      ))}
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
   .hero { position: relative; height: clamp(560px, 52vw, 100svh); overflow: hidden; background: var(--sky); }
   .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 100%; }
   /* the open sky to the right of the tallest tower */
-  .words { position: absolute; left: 50%; right: clamp(1.25rem, 4vw, 3rem); top: clamp(5.5rem, 8.5vw, 10rem); }
+  .words { position: absolute; left: 50%; right: clamp(1.25rem, 4vw, 3rem); top: clamp(5rem, 7vw, 8.5rem); }
   h1 { font-size: clamp(3rem, 7.4vw, 8.5rem); line-height: 1; letter-spacing: -0.035em; white-space: nowrap; }
   .words p { margin-top: 1.1rem; font-size: clamp(1.125rem, 1.8vw, 1.75rem); line-height: 1.4; color: var(--ink); }
+
+  .words .go { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; font-size: 1.0625rem; }
+  .go a { padding: 0.7rem 1.3rem; border: 1.5px solid var(--ink); border-radius: 999px; color: var(--ink); font-weight: 500; }
+  .go a { background: #fff; }
+  .go a:first-child { background: var(--ink); color: #fff; }
+  .go a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
   .block { padding-top: 5.5rem; }
   h2 { text-align: center; font-size: clamp(2rem, 4.4vw, 3.5rem); }
@@ -81,7 +107,23 @@ import { profile, featured, jobs } from '@/data/site';
   .when { white-space: nowrap; text-align: right; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
   .years h3 { font-size: 1.25rem; line-height: 1.4; }
 
+  .give { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.75rem; }
+  .catchafire { display: flex; flex-direction: column; padding: clamp(1.5rem, 2.6vw, 2.25rem); background: var(--ink); border-radius: var(--radius); }
+  .catchafire h3, .catchafire p, blockquote, .profile { color: #fff; }
+  .catchafire h3 { font-size: 1.75rem; font-weight: 400; }
+  .catchafire p { margin-top: 0.75rem; }
+  blockquote { margin-block: 1.5rem; font-size: 1.25rem; line-height: 1.4; }
+  cite { display: block; margin-top: 0.5rem; font-size: 1rem; font-style: normal; }
+  .profile { align-self: flex-start; margin-top: auto; font-weight: 500; border-bottom-color: currentColor; }
+  .site { color: var(--ink); border: 0; }
+  .site img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: var(--radius); }
+  .site h3 { margin-top: 1rem; }
+  .site p { margin-top: 0.3rem; }
+  .site:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+
   @media (max-width: 860px) {
+    .give { grid-template-columns: minmax(0, 1fr); }
+    .words .go { justify-content: center; }
     .hero { height: min(100svh, 860px); }
     .hero img { object-position: 74% 100%; }
     .words { inset: 7rem 1.25rem auto; text-align: center; }

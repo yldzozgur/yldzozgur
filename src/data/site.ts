@@ -6,6 +6,9 @@ export const profile = {
   email: 'ozgur@yldzozgur.com',
   github: 'https://github.com/yldzozgur',
   linkedin: 'https://linkedin.com/in/yldzozgur',
+  resume: '/Ozgur-Yildiz-Resume.pdf',
+  booking: 'https://calendar.app.google/v2vpsiPHGjs5vFVeA',
+  catchafire: 'https://yldzozgur.com/catchafire',
 };
 
 export interface Project {
@@ -18,6 +21,7 @@ export interface Project {
   imageAlt?: string;
   imageSize?: [number, number];
   links: { label: string; href: string }[];
+  caseStudy?: string;
 }
 
 export const featured: Project[] = [
@@ -32,6 +36,7 @@ export const featured: Project[] = [
     imageAlt: 'The orange WaveDrone survey boat on a lake, with its operator on the shore',
     imageSize: [1087, 830],
     links: [],
+    caseStudy: '/work/wavedrone-control',
   },
   {
     id: 'harmonylens',
@@ -44,6 +49,7 @@ export const featured: Project[] = [
     imageAlt: 'HarmonyLens home page with the iPhone app',
     imageSize: [1440, 900],
     links: [{ label: 'harmonylens.app', href: 'https://harmonylens.app' }],
+    caseStudy: '/work/harmonylens',
   },
   {
     id: 'ascendant',
