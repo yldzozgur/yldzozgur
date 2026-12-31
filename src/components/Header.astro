@@ -7,6 +7,7 @@ const { pathname } = Astro.url;
 const items = [
   { href: '/work', label: 'Work' },
   { href: '/about', label: 'About' },
+  { href: '/volunteering', label: 'Volunteering' },
   { href: '/writing', label: 'Writing' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -35,7 +36,7 @@ const items = [
   .overlay .header-inner { justify-content: flex-end; }
   @media (max-width: 860px) { .overlay .header-inner { justify-content: center; } }
   @media (max-width: 480px) {
-    nav { gap: 0.9rem; }
-    nav a { font-size: 0.9375rem; }
+    nav { gap: 0.8rem; }
+    nav a { font-size: 0.9rem; }
   }
 </style>

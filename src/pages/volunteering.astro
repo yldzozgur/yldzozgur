@@ -1,0 +1,68 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Arrow from '@/components/Arrow.astro';
+import Recommendations from '@/components/Recommendations.astro';
+import { profile } from '@/data/site';
+import { organizations, builds, consultations } from '@/data/volunteering';
+---
+
+<BaseLayout title="Volunteering | Ozgur Yildiz" description={`Websites, tools, teaching, advice and hands-on help for ${organizations} organizations, all as a volunteer.`}>
+  <section class="top">
+    <div class="wide">
+      <h1>Volunteering</h1>
+      <p>I build websites and tools, teach, answer questions and lend a hand in person, for organizations that do good work. So far that’s {organizations} of them.</p>
+      <a class="button" href={profile.catchafire}>See my Catchafire profile <Arrow /></a>
+    </div>
+  </section>
+
+  <section class="wide block">
+    <h2>What I do</h2>
+    <ul class="builds">
+      {builds.map((b) => (
+        <li id={b.id} class:list={{ pictured: b.image }}>
+          {b.image && <img src={b.image} alt={b.imageAlt} width="1440" height="900" loading="lazy" />}
+          <div>
+            <p class="when">{b.when}</p>
+            <h3>{b.org}</h3>
+            <p class="title">{b.title}</p>
+            <p>{b.text}</p>
+            {b.link && <a class="out" href={b.link.href}>{b.link.label} <Arrow /></a>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <Recommendations />
+
+  <section class="wide block advice">
+    <div>
+      <h2>Questions I’ve answered</h2>
+      <p>Nonprofits post a question on Catchafire, and I write back with an answer they can act on.</p>
+    </div>
+    <dl>{consultations.map((c) => <div><dt>{c.org}</dt><dd>{c.topic}</dd></div>)}</dl>
+  </section>
+</BaseLayout>
+
+<style>
+  .top { padding-block: 4rem 4.5rem; background: var(--warm); }
+  .top p { max-width: 42rem; margin-block: 1.5rem 2rem; font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.45; color: var(--ink); }
+  .button { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.9rem 1.6rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: 1.125rem; font-weight: 500; }
+  .button:hover { background: #fff; color: var(--ink); }
+  .block { padding-top: 5rem; }
+  .builds { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 2.5rem; }
+  .builds li { scroll-margin-top: 2rem; }
+  .builds li:not(.pictured) { border-top: 1px solid var(--border-strong); padding-top: 1.5rem; }
+  .builds li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .builds img { display: block; width: 100%; height: auto; border-radius: var(--radius); margin-bottom: 1.5rem; }
+  .when { font-size: 1rem; }
+  .builds h3 { margin-top: 0.2rem; font-size: 1.75rem; font-weight: 400; }
+  .title { margin-block: 0.4rem 0.8rem; color: var(--ink); font-weight: 500; }
+  .out { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.9rem; font-weight: 500; color: var(--ink); border-bottom-color: var(--accent); }
+  .advice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem clamp(1.5rem, 5vw, 5rem); }
+  .advice p { margin-top: 1rem; }
+  dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0.2rem 1.5rem; padding-block: 0.9rem; border-top: 1px solid var(--border-strong); }
+  dt { font-weight: 500; }
+  dd { color: var(--ink-muted); }
+  @media (max-width: 760px) { .builds, .advice, dl > div { grid-template-columns: minmax(0, 1fr); } }
+</style>

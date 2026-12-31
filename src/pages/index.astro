@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Arrow from '@/components/Arrow.astro';
-import { profile, featured, volunteer, jobs } from '@/data/site';
+import { profile, featured, jobs } from '@/data/site';
+import Recommendations from '@/components/Recommendations.astro';
+import { organizations, builds } from '@/data/volunteering';
 ---
 
 <BaseLayout overlayHeader title="Ozgur Yildiz | Full-Stack Software Engineer in Austin" description="Ozgur Yildiz builds web apps, iOS apps and the servers and devices behind them. Full-stack software engineer in Austin, Texas.">
@@ -39,6 +41,21 @@ import { profile, featured, volunteer, jobs } from '@/data/site';
     </ul>
   </section>
 
+  <section class="give" id="volunteering">
+    <div class="wide give-in">
+      <div>
+        <h2>I volunteer for {organizations} organizations</h2>
+        <p>Websites, a free Python course, a food pantry and a cold weather shelter in Austin, and plenty of written advice.</p>
+        <a class="all" href="/volunteering">See all my volunteer work <Arrow /></a>
+      </div>
+      <ul>
+        {builds.map((b) => (
+          <li><a href={`/volunteering#${b.id}`}><strong>{b.org}</strong><span>{b.title}</span><Arrow /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section class="wide block" id="experience">
     <h2>Experience</h2>
     <ol class="years">
@@ -48,24 +65,7 @@ import { profile, featured, volunteer, jobs } from '@/data/site';
     </ol>
   </section>
 
-  <section class="wide block" id="volunteering">
-    <h2>Volunteering</h2>
-    <div class="give">
-      <div class="catchafire">
-        <h3>Catchafire</h3>
-        <p>I help nonprofits with their websites through Catchafire: two projects and more than ten consultations so far. I’m now building a resource directory for the Ahmad Butler Foundation.</p>
-        <blockquote>“Ozgur was a pleasure to work with on our GIF animation project.”<cite>Alena M., CMMB</cite></blockquote>
-        <a class="profile" href={profile.catchafire}>See my Catchafire profile <Arrow /></a>
-      </div>
-      {volunteer.map((v) => (
-        <a class="site" href={`/work#${v.id}`}>
-          <img src={v.image} alt={v.imageAlt} width={v.imageSize?.[0]} height={v.imageSize?.[1]} loading="lazy" />
-          <h3>{v.name}</h3>
-          <p>{v.short}</p>
-        </a>
-      ))}
-    </div>
-  </section>
+  <Recommendations />
 </BaseLayout>
 
 <style>
@@ -107,22 +107,22 @@ import { profile, featured, volunteer, jobs } from '@/data/site';
   .when { white-space: nowrap; text-align: right; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
   .years h3 { font-size: 1.25rem; line-height: 1.4; }
 
-  .give { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.75rem; }
-  .catchafire { display: flex; flex-direction: column; padding: clamp(1.5rem, 2.6vw, 2.25rem); background: var(--ink); border-radius: var(--radius); }
-  .catchafire h3, .catchafire p, blockquote, .profile { color: #fff; }
-  .catchafire h3 { font-size: 1.75rem; font-weight: 400; }
-  .catchafire p { margin-top: 0.75rem; }
-  blockquote { margin-block: 1.5rem; font-size: 1.25rem; line-height: 1.4; }
-  cite { display: block; margin-top: 0.5rem; font-size: 1rem; font-style: normal; }
-  .profile { align-self: flex-start; margin-top: auto; font-weight: 500; border-bottom-color: currentColor; }
-  .site { color: var(--ink); border: 0; }
-  .site img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: var(--radius); }
-  .site h3 { margin-top: 1rem; }
-  .site p { margin-top: 0.3rem; }
-  .site:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .give { margin-top: 6rem; padding-block: clamp(3.5rem, 7vw, 6.5rem); background: var(--warm); }
+  .give-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: center; }
+  .give h2 { text-align: left; font-size: clamp(2.5rem, 5.4vw, 5rem); line-height: 1.02; letter-spacing: -0.03em; }
+  .give p { max-width: 30rem; margin-block: 1.5rem 2rem; font-size: 1.25rem; line-height: 1.45; color: var(--ink); }
+  .all { display: inline-flex; align-items: center; gap: 0.6rem; padding: 1.1rem 2rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: 1.25rem; font-weight: 500; }
+  .all:hover { background: #fff; color: var(--ink); border-bottom-color: transparent; }
+  .give ul { list-style: none; border-bottom: 1.5px solid var(--ink); }
+  .give li { border-top: 1.5px solid var(--ink); }
+  .give li a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.1rem 1rem; align-items: center; padding-block: 0.95rem; border: 0; color: var(--ink); }
+  .give strong { font-size: 1.25rem; font-weight: 500; line-height: 1.3; color: inherit; }
+  .give li span { grid-row: 2; }
+  .give li a :global(svg) { grid-area: 1 / 2 / 3 / 3; font-size: 1.4rem; }
+  .give li a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 
   @media (max-width: 860px) {
-    .give { grid-template-columns: minmax(0, 1fr); }
+    .give-in { grid-template-columns: minmax(0, 1fr); }
     .words .go { justify-content: center; }
     .hero { height: min(100svh, 860px); }
     .hero img { object-position: 74% 100%; }

@@ -1,0 +1,29 @@
+---
+import Arrow from '@/components/Arrow.astro';
+import { recommendations, recommendationsUrl } from '@/data/volunteering';
+---
+
+<section class="wide said">
+  <h2>What people say</h2>
+  <div class="quotes">
+    {recommendations.map((r) => (
+      <figure>
+        <blockquote>“{r.text}”</blockquote>
+        <figcaption>{r.name}<span>{r.about}</span></figcaption>
+      </figure>
+    ))}
+  </div>
+  <a class="more" href={recommendationsUrl}>Read the full recommendations on LinkedIn <Arrow /></a>
+</section>
+
+<style>
+  .said { padding-top: 5.5rem; text-align: center; }
+  .quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2.5rem; text-align: left; }
+  figure { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: clamp(1.75rem, 3.6vw, 3.25rem); background: var(--ink); border-radius: var(--radius); }
+  blockquote { font-size: clamp(1.5rem, 2.7vw, 2.25rem); line-height: 1.25; letter-spacing: -0.01em; color: #fff; }
+  figcaption { font-weight: 500; color: #fff; }
+  figcaption span { display: block; font-weight: 400; color: var(--sky); }
+  .more { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 2rem; padding: 0.8rem 1.5rem; border: 1.5px solid var(--ink); border-radius: 999px; font-weight: 500; color: var(--ink); }
+  .more:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  @media (max-width: 760px) { .quotes { grid-template-columns: minmax(0, 1fr); } }
+</style>
