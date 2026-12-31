@@ -45,7 +45,7 @@ export const featured: Project[] = [
     image: '/projects/wavedrone.webp',
     imageAlt: 'The orange WaveDrone survey boat on a lake, with its operator on the shore',
     imageSize: [1087, 830],
-    links: [],
+    links: [{ label: 'Try the live demo', href: '/demo/wavedrone/' }],
     caseStudy: '/work/wavedrone-control',
   },
   {

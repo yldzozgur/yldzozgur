@@ -26,7 +26,7 @@ import { featured } from '@/data/site';
           <h3><a href={p.caseStudy}>{p.name}</a></h3>
           <p class="what"><strong>{p.what}</strong> {p.did}</p>
           <p class="mono tools">{p.tools!.join(' · ')}</p>
-          <p><a class="go" href={p.caseStudy} aria-label={`How I built ${p.name}`}>How I built it <Arrow /></a></p>
+          <p><a class="go" href={p.caseStudy} aria-label={`How I built it: ${p.name}`}>How I built it <Arrow /></a>{p.links[0] && <a class="go also" href={p.links[0].href}>{p.links[0].label} <Arrow /></a>}</p>
         </div>
       </article>
     ))}
@@ -83,6 +83,7 @@ import { featured } from '@/data/site';
   .what { margin-top: 1rem; max-width: 27rem; font-size: 1.1875rem; }
   .what strong { display: block; }
   .tools { margin: 1rem 0 1.5rem; }
+  .also { margin-left: 1.5rem; }
   .shot { border: 1px solid var(--border-strong); border-radius: var(--radius); overflow: hidden; background: var(--bg-soft); }
   .on .shot { view-transition-name: var(--shot); }
   .shot video, .shot img { display: block; width: 100%; height: auto; aspect-ratio: 1096 / 640; object-fit: cover; object-position: top; }

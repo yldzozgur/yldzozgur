@@ -17,13 +17,14 @@ const shot = `shot-${study.slug.split('-')[0]}`;
       <p>{study.intro}</p>
     </header>
     <div class="wide lead" style={`--shot: ${shot}`}>
-      {study.clip ? <Clip {...study.clip} /> : <img src={study.image} alt={study.imageAlt} width={study.imageSize[0]} height={study.imageSize[1]} />}
+      {study.clips ? <Clip {...study.clips[0]} /> : <img src={study.image} alt={study.imageAlt} width={study.imageSize[0]} height={study.imageSize[1]} />}
     </div>
 
     <div class="wide body">
       <dl>
         {study.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
         {study.link && <div><dt>Website</dt><dd><a href={study.link.href}>{study.link.label} <Arrow /></a></dd></div>}
+        {study.demo && <div><dt>Live demo</dt><dd><a href={study.demo.href}>{study.demo.label} <Arrow /></a></dd></div>}
       </dl>
       <div class="text">
         {study.sections.map((s, i) => (
@@ -37,7 +38,14 @@ const shot = `shot-${study.slug.split('-')[0]}`;
                 ))}
               </ol>
             )}
-            {i === 1 && study.clip && <img class="photo" src={study.image} alt={study.imageAlt} width={study.imageSize[0]} height={study.imageSize[1]} loading="lazy" />}
+            {i === 1 && study.clips?.slice(1).map((clip) => <div class="clip"><Clip {...clip} /></div>)}
+            {i === 1 && study.shots && (
+              <figure class="clip shots">
+                <div>{study.shots.images.map((img) => <img src={img.src} alt={img.alt} width={img.size[0]} height={img.size[1]} loading="lazy" decoding="async" />)}</div>
+                <figcaption>{study.shots.caption}</figcaption>
+              </figure>
+            )}
+            {i === 1 && study.clips && <img class="photo" src={study.image} alt={study.imageAlt} width={study.imageSize[0]} height={study.imageSize[1]} loading="lazy" />}
           </>
         ))}
         <p class="next">Next: <a href={`/work/${other.slug}`}>{other.name} <Arrow /></a></p>
@@ -67,6 +75,11 @@ const shot = `shot-${study.slug.split('-')[0]}`;
   .flow span { font-size: 0.9375rem; line-height: 1.4; margin-top: 0.25rem; color: var(--ink-muted); }
   .flow em { flex: none; padding: 0 0.6rem 0.2rem; margin-inline: 0.3rem; font: 400 0.75rem/1.5 var(--font-mono); border-bottom: 1px solid var(--ink); }
   .photo { margin-top: 2.5rem; }
+  .clip { margin-top: 2.5rem; }
+  .shots { margin-inline: 0; }
+  .shots div { display: flex; gap: 1.25rem; }
+  .shots img { min-width: 0; flex: 0 1 15rem; height: auto; border-radius: 2rem; background: var(--bg-soft); }
+  .shots figcaption { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.45; color: var(--ink-muted); }
   .text .next { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-strong); }
   @media (max-width: 860px) {
     .body { grid-template-columns: minmax(0, 1fr); }

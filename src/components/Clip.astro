@@ -4,12 +4,15 @@ interface Props {
   name: string;
   label: string;
   caption?: string;
+  /* The recording's own size; a phone recording is tall. */
+  size?: [number, number];
 }
-const { name, label, caption } = Astro.props;
+const { name, label, caption, size = [1440, 900] } = Astro.props;
+const tall = size[1] > size[0];
 ---
 
-<figure>
-  <video src={`/videos/${name}.mp4`} poster={`/videos/${name}.webp`} width="1440" height="900" aria-label={label} muted loop playsinline controls preload="none"></video>
+<figure class:list={{ tall }}>
+  <video src={`/videos/${name}.mp4`} poster={`/videos/${name}.webp`} width={size[0]} height={size[1]} aria-label={label} muted loop playsinline controls preload="none"></video>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
@@ -41,5 +44,7 @@ const { name, label, caption } = Astro.props;
 <style>
   figure { margin: 0; }
   video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: var(--radius); border: 1px solid var(--border-strong); background: var(--bg-soft); }
+  .tall { max-width: 17rem; }
+  .tall video { aspect-ratio: auto; border-radius: 2rem; }
   figcaption { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.45; color: var(--ink-muted); }
 </style>
